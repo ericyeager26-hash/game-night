@@ -449,6 +449,71 @@ table.tb{width:100%;border-collapse:collapse;font-size:.85rem}
 .svtile{min-height:2.9rem;font-size:.95rem;padding:.25rem .5rem}.svtile .e{font-size:1.45rem}
 .svtiles,.svboard{gap:.35rem}
 
+/* ---------- v2: game pieces ---------- */
+.pc{--ps:2.6rem;position:relative;display:inline-block;width:var(--ps);height:calc(var(--ps)*1.18);flex:none;vertical-align:middle}
+.pc .base{position:absolute;left:6%;right:6%;bottom:0;height:24%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.75),var(--pc) 45%,rgba(0,0,0,.55) 120%);box-shadow:0 .12rem .25rem rgba(0,0,0,.55),inset 0 -.08rem 0 rgba(0,0,0,.35)}
+.pc.fig .f{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);font-size:calc(var(--ps)*.74);line-height:1;filter:drop-shadow(0 .12rem .08rem rgba(0,0,0,.5))}
+.pc.fig .cape{position:absolute;left:18%;right:18%;bottom:14%;height:55%;background:linear-gradient(180deg,#ef4444,#991b1b);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);border-radius:.2rem}
+.pc.pawn .body{position:absolute;left:22%;right:22%;bottom:14%;height:50%;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%,rgba(0,0,0,.35)),var(--pc);clip-path:polygon(32% 0,68% 0,100% 100%,0 100%)}
+.pc.pawn .ph{position:absolute;left:50%;top:0;transform:translateX(-50%);width:62%;aspect-ratio:1;border-radius:50%;background:var(--pc) center 30%/cover;box-shadow:0 0 0 .12rem #fff,0 .1rem .2rem rgba(0,0,0,.5)}
+.pc.pawn .ph.em{display:grid;place-items:center;font-size:calc(var(--ps)*.4);line-height:1}
+.pc.fx-gold .base{background:radial-gradient(ellipse at 50% 30%,#fff7c2,#ffc62b 45%,#8a5a00 120%);box-shadow:0 0 .6rem #ffd34d,0 .12rem .25rem rgba(0,0,0,.55)}
+.pc.fx-gold .f{filter:drop-shadow(0 0 .25rem #ffd34d) sepia(.6) saturate(2.2) hue-rotate(-12deg)}
+.pc.fx-rainbow .base{background:conic-gradient(#ff3d7f,#ffc62b,#35e07c,#2fd6ff,#8b5cff,#ff3d7f);animation:spin 3s linear infinite}
+.pc.fx-fire .f{filter:drop-shadow(0 0 .3rem #ff8a2b) hue-rotate(-20deg) saturate(1.6)}
+.pc.fx-fire .base{background:radial-gradient(ellipse at 50% 30%,#ffe07a,#ff5a1f 50%,#7f1d1d 120%);box-shadow:0 0 .7rem #ff8a2b}
+.pc.lg{--ps:4.2rem}.pc.xl{--ps:6.5rem}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+.tok .pc{--ps:calc(var(--cs)*1.05)}
+.tok{transform:translate(-50%,-88%)}
+.tok.act .pc{animation:bob .6s infinite;filter:drop-shadow(0 0 .45rem #ffd34d)}
+.zone .ztok .pc{--ps:1.7rem}
+.zone .ztok .act .pc{animation:bob .6s infinite;filter:drop-shadow(0 0 .4rem #ffd34d)}
+.zone .ztok .ko .pc{filter:grayscale(1);opacity:.5}
+.pcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.5rem}
+.pcopt{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem .3rem;border-radius:1rem;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .12rem var(--line);position:relative}
+.pcopt .pc{--ps:3.3rem}
+.pcopt.on{background:rgba(255,198,43,.25);box-shadow:inset 0 0 0 .2rem var(--gold)}
+.pcopt.locked .pc{filter:grayscale(.8) brightness(.6)}
+.pcopt .pn{font:700 .75rem/1.1 var(--body);text-align:center}
+.pcopt .pl{position:absolute;top:.2rem;right:.25rem;font:800 .65rem var(--body);background:rgba(0,0,0,.55);padding:.1rem .3rem;border-radius:.4rem}
+.pieces{display:flex;flex-wrap:wrap;gap:.5rem}
+.pieces .pcbtn{display:flex;align-items:center;gap:.4rem;padding:.35rem .7rem .35rem .4rem;border-radius:1rem;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .12rem var(--line)}
+.pieces .pcbtn .pc{--ps:2.4rem}
+/* ---------- v2: board roads & candy ---------- */
+.sp.candy{background:radial-gradient(circle at 35% 30%,#fff,#ff8fd0 35%,#e11d74);box-shadow:0 0 0 .15rem #fff,0 0 .9rem #ff5fb2;animation:candyGlow 1.6s ease-in-out infinite}
+@keyframes candyGlow{50%{box-shadow:0 0 0 .15rem #fff,0 0 1.6rem #ff5fb2}}
+/* ---------- v2: how to play ---------- */
+.dlg.wide{width:min(96vw,46rem)}
+.howto{display:flex;flex-direction:column;gap:.45rem;text-align:left;max-height:58vh;overflow:auto}
+.hstep{display:flex;align-items:center;gap:.7rem;padding:.45rem .7rem;border-radius:.9rem;background:rgba(255,255,255,.08);font-size:1rem;line-height:1.3;animation:popIn .35s both}
+.hstep .he{font-size:1.7rem;flex:none;width:2.2rem;text-align:center}
+/* ---------- v2: prize shop ---------- */
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem .3rem .3rem;border-radius:2rem;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .12rem var(--line)}
+.chip.on{background:rgba(255,198,43,.25);box-shadow:inset 0 0 0 .18rem var(--gold)}
+.chip .av{width:2rem;height:2rem;font-size:1.2rem}
+.chip .tix{font:400 .95rem var(--disp);color:var(--gold)}
+.prizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.55rem;margin-top:.5rem}
+.prize{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.7rem .5rem;border-radius:1rem;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 .12rem rgba(255,198,43,.45);text-align:center}
+.prize .pe{font-size:2.3rem;line-height:1}
+.prize .pe .pc{--ps:2.8rem}
+.prize .pn{font:700 .85rem/1.15 var(--body)}
+.prize .pcost{font:400 1.05rem var(--disp);color:var(--gold)}
+.prize.cant{opacity:.5}
+.coupon{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;border-radius:.9rem;margin-top:.4rem;background:repeating-linear-gradient(90deg,rgba(255,198,43,.18) 0 .6rem,rgba(255,198,43,.1) .6rem 1.2rem);box-shadow:inset 0 0 0 .14rem rgba(255,198,43,.6)}
+.coupon .ce{font-size:2rem}
+.ticker{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font:400 1rem/1.2 var(--disp);color:var(--gold);text-shadow:0 0 .5rem rgba(255,198,43,.5)}
+.tixrow{font:400 .95rem var(--disp);color:var(--gold)}
+.tytok .pc{--ps:1.5rem;margin:-.3rem -.12rem 0}
+.tytok.act .pc{animation:bob .6s infinite;filter:drop-shadow(0 0 .3rem #ffd34d)}
+/* ---------- v2: organic island map ---------- */
+.brmap{display:block!important;inset:2%!important}
+.brroads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brmap .zone{position:absolute;width:25%;height:23%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.3),rgba(255,255,255,.1) 70%)}
+.brmap .zone .zem{font-size:1.7rem}
+.brmap .zone.storm{background:linear-gradient(160deg,rgba(124,58,237,.88),rgba(76,29,149,.92))}
+.brmap .zone.sel{background:rgba(255,255,255,.32)}
+
 #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;cursor:pointer;
   background:radial-gradient(ellipse at 50% 60%,#2a1670,#07051a 70%);transition:opacity .6s,transform .6s}
 #splash.go{opacity:0;transform:scale(1.15);pointer-events:none}
@@ -467,7 +532,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:.85rem}
    CORE ENGINE — utilities, randomness, session control, storage,
    players & tiers, audio, voice, effects, UI kit
    ===================================================================== */
-const APP = { name: 'Yeager Family Game Night', version: '1.0.0', schema: 1, content: 'core-2026.12' };
+const APP = { name: 'Yeager Family Game Night', version: '2.0.0', built: 'Dec 7, 2026', schema: 1, content: 'core-2026.12' };
 
 /* ---------- utilities ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -533,7 +598,7 @@ const Store = {
       schema: APP.schema, created: now(), updated: now(),
       players: defaultPlayers(),
       settings: {
-        sound: true, music: false, volume: 0.8, musicVolume: 0.35, reducedMotion: false,
+        sound: true, music: true, volume: 0.8, musicVolume: 0.5, candy: true, candyMax: 3, prizes: true, reducedMotion: false,
         readAloud: 'little', announcer: true, timers: true, adaptive: true, physical: true,
         seasonal: 'auto', privacyTipSeen: false, voiceRate: 1, hints: true, pace: 'normal'
       },
@@ -624,6 +689,7 @@ function normalizePlayer(p) {
   p.stats = p.stats || {};
   for (const k in s) { if (p.stats[k] === undefined) p.stats[k] = s[k]; else if (typeof s[k] === 'object') for (const j in s[k]) if (p.stats[k][j] === undefined) p.stats[k][j] = s[k][j]; }
   if (!p.form) p.form = []; if (p.adapt == null) p.adapt = 0; if (p.xp == null) p.xp = 0;
+  if (p.tickets == null) p.tickets = 0; if (!p.piece) p.piece = 'minime'; if (p.qBoost == null) p.qBoost = 0; if (!Array.isArray(p.unlocks)) p.unlocks = [];
   if (!TIERS[p.tier]) p.tier = 'adult';
   return p;
 }
@@ -631,7 +697,7 @@ function defaultPlayers() {
   return [
     mkPlayer({ id: 'p-eric', name: 'Eric', nick: 'Dad', tier: 'adult', tierMode: 'manual', avatar: '🦁', color: '#1f8a55' }),
     mkPlayer({ id: 'p-meghan', name: 'Meghan', nick: 'Mom', tier: 'adult', tierMode: 'manual', avatar: '🦄', color: '#ff3d7f' }),
-    mkPlayer({ id: 'p-jordy', name: 'Jordy', age: 8, tierMode: 'auto', avatar: '🐯', color: '#2f7bff' }),
+    mkPlayer({ id: 'p-jordy', name: 'Jordy', age: 8, tierMode: 'auto', qBoost: 1, avatar: '🐯', color: '#2f7bff' }),
     mkPlayer({ id: 'p-mack', name: 'Mack', age: 5, tierMode: 'auto', avatar: '🦖', color: '#ff8a2b' })
   ];
 }
@@ -639,15 +705,15 @@ function playerAge(p) { if (p.age == null || p.age === '') return null; return M
 function tierForAge(a) { if (a == null) return 'adult'; if (a <= 6) return 'little'; if (a <= 9) return 'kid'; if (a <= 12) return 'tween'; if (a <= 17) return 'teen'; return 'adult'; }
 function tierOf(p) { return TIERS[p.tierMode === 'auto' ? tierForAge(playerAge(p)) : p.tier] || TIERS.adult; }
 function adaptOn(p) { return Store.s.adaptive && p.adaptive !== false; }
-function qDifficulty(p) { const t = tierOf(p); let d = t.d + (adaptOn(p) ? p.adapt : 0); return clamp(Math.round(d), 1, 5); }
+function qDifficulty(p) { const t = tierOf(p); let d = t.d + (p.qBoost || 0) + (adaptOn(p) ? p.adapt : 0); return clamp(Math.round(d), 1, 5); }
 function mgLevel(p) { const t = tierOf(p); return clamp(t.mg * (1 + (adaptOn(p) ? 0.12 * p.adapt : 0)), 0.4, 1.35); }
 function answerTime(p) { const t = tierOf(p); return Math.round(t.t * (adaptOn(p) && p.adapt < 0 ? 1.2 : 1)); }
 function recordForm(p, ok) {
   p.form.push(ok ? 1 : 0); if (p.form.length > 12) p.form.shift();
-  if (!adaptOn(p) || p.form.length < 8) return;
+  if (!adaptOn(p) || p.form.length < 6) return;
   const acc = sum(p.form) / p.form.length;
   const before = p.adapt;
-  if (acc >= 0.83) p.adapt = clamp(p.adapt + 0.5, -1, 1);
+  if (acc >= 0.8) p.adapt = clamp(p.adapt + 0.5, -1, 1.5);
   else if (acc <= 0.34) p.adapt = clamp(p.adapt - 0.5, -1, 1);
   else p.adapt = p.adapt > 0 ? Math.max(0, p.adapt - 0.25) : Math.min(0, p.adapt + 0.25);
   if (before !== p.adapt) p.form = p.form.slice(-4);
@@ -704,7 +770,7 @@ const Sound = {
       const ch = this.nbuf.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
     } catch (e) { this.ctx = null; }
   },
-  unlock() { this.init(); if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => { }); },
+  unlock() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { } this.init(); if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => { }); },
   vol() { if (!this.out) return; const s = Store.s; this.out.gain.value = s.sound ? s.volume : 0; this.mus.gain.value = s.music ? s.musicVolume * s.volume * 0.5 : 0; },
   tone(f, o = {}) {
     const c = this.ctx; if (!c || !Store.s.sound) return;
@@ -758,20 +824,7 @@ const Sound = {
       case 'tension': this.tone(110, { d: 1.2, type: 'sawtooth', v: .05, to: 220 }); break;
     }
   },
-  musicStart() {
-    if (!this.ctx || this.musicTimer) return;
-    const prog = [[262, 330, 392], [220, 262, 330], [175, 220, 262], [196, 247, 294]];
-    let step = 0; const beat = 0.2;
-    this.musicTimer = setInterval(() => {
-      if (!Store.s.music || !this.ctx || this.ctx.state !== 'running') return;
-      const ch = prog[Math.floor(step / 8) % 4], i = step % 8;
-      const o = { dest: this.mus, type: 'triangle', v: .22, d: beat * .9 };
-      if (i === 0 || i === 4) this.tone(ch[0] / 2, Object.assign({}, o, { type: 'sine', v: .35, d: beat * 1.8 }));
-      this.tone(ch[[0, 1, 2, 1, 2, 1, 0, 2][i]] * 2, o);
-      if (i % 2 === 0) { const c = this.ctx, st = c.currentTime; const src = c.createBufferSource(); src.buffer = this.nbuf; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000; const g = c.createGain(); g.gain.setValueAtTime(.08, st); g.gain.exponentialRampToValueAtTime(.0001, st + .05); src.connect(f); f.connect(g); g.connect(this.mus); src.start(st); src.stop(st + .06); }
-      step++;
-    }, beat * 1000);
-  }
+  musicStart() { Music.play(Music.want || 'menu'); }
 };
 
 /* ---------- voice: read-aloud & announcer (device text-to-speech, optional) ---------- */
@@ -790,7 +843,7 @@ const Voice = {
       const u = new SpeechSynthesisUtterance(String(text).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ''));
       if (!this.voice) this.pickVoice(); if (this.voice) u.voice = this.voice;
       u.rate = (o.rate || 1) * (Store.s.voiceRate || 1); u.pitch = o.pitch || (o.announce ? 1.05 : 1); u.volume = Store.s.sound ? 1 : 0;
-      speechSynthesis.speak(u);
+      speechSynthesis.speak(u); if (typeof Music !== 'undefined') Music.duck(600 + String(text).length * 75);
     } catch (e) { }
   },
   announce(text) { this.say(text, { announce: true, rate: 1.05 }); },
@@ -987,8 +1040,8 @@ const Game = {
   active: null, modes: {},
   register(id, def) { this.modes[id] = def; },
   async run(id, fn) {
-    Session.abort(); UI.closeOv(); this.active = id; Wake.on();
-    try { await fn(); }
+    Session.abort(); UI.closeOv(); this.active = id; Wake.on(); Music.forMode(id);
+    try { await HowTo.first(id); await fn(); }
     catch (e) { if (!isAbort(e)) { reportError(e); Home.show(); } }
     finally { if (this.active === id) { this.active = null; Wake.off(); } }
   },
@@ -1000,11 +1053,15 @@ async function pauseMenu(onSaveExit) {
   const v = await UI.choose({
     title: 'Paused', icon: '⏸️', options: [
       { label: 'Resume', v: 'resume', cls: 'green' },
+      { label: 'How to play', em: '❔', v: 'how', cls: 'ghost' },
       { label: Store.s.sound ? 'Sound: On' : 'Sound: Off', v: 'sound', cls: 'ghost' },
+      { label: Store.s.music ? 'Music: On' : 'Music: Off', em: '🎵', v: 'music', cls: 'ghost' },
       { label: 'Save & Exit', v: 'exit', cls: 'gold' },
       { label: 'Quit (no save)', v: 'quit', cls: 'red' }]
   });
   if (v === 'sound') { Store.s.sound = !Store.s.sound; Store.save(); Sound.vol(); return pauseMenu(onSaveExit); }
+  if (v === 'music') { Store.s.music = !Store.s.music; Store.save(); Sound.vol(); if (Store.s.music) Music.play(Music.want || 'menu'); else Music.stop(); return pauseMenu(onSaveExit); }
+  if (v === 'how') { await HowTo.show(Game.active === 'derby' ? 'baseball' : Game.active); return pauseMenu(onSaveExit); }
   if (v === 'exit') { onSaveExit && onSaveExit(); Game.quit(); UI.toast('Game saved — tap Resume on the main menu anytime.', '💾'); Home.show(); }
   if (v === 'quit') { const ok = await UI.holdConfirm({ title: 'Quit this game?', msg: 'This game will be thrown away (your career stats so far are kept).', label: 'Hold to quit' }); if (ok) { Saved.clear(); Game.quit(); Home.show(); } else return pauseMenu(onSaveExit); }
 }
@@ -1659,6 +1716,144 @@ QDATA.family.push(
   [0, "What kind of animal is the hero of Jordy's story?", ['A chicken', 'A cow', 'A pig', 'A goat'], { any: 1, e: ['🐔', '🐮', '🐷', '🐐'] }],
   [0, 'What color is Jordy\'s hair?', ['Red', 'Black', 'Blonde', 'Brown'], { any: 1, e: ['🔴', '⚫', '🟡', '🟤'] }],
   [0, 'Which MLB team does Jordy like to play as in MLB The Show?', ['Phillies', 'Yankees', 'Mets', 'Red Sox'], { any: 1, e: ['🔔', '🗽', '🍎', '🧦'] }]
+);
+/* ---------- pack 2026.12c: tougher questions for big kids (Jordy asked for harder!) ---------- */
+QDATA.mlb.push(
+  [3, 'Which Phillies slugger is nicknamed "Schwarbs"?', ['Kyle Schwarber', 'Bryce Harper', 'J.T. Realmuto', 'Trea Turner']],
+  [3, 'What jersey number does Bryce Harper wear for the Phillies?', ['3', '34', '99', '7']],
+  [4, 'Which Phillies pitcher threw a perfect game in 2010?', ['Roy Halladay', 'Cole Hamels', 'Cliff Lee', 'Aaron Nola']],
+  [4, 'Who holds the MLB record for most career home runs?', ['Barry Bonds', 'Hank Aaron', 'Babe Ruth', 'Albert Pujols']],
+  [4, 'Jackie Robinson broke baseball\'s color barrier in 1947 with which team?', ['Brooklyn Dodgers', 'New York Yankees', 'Boston Red Sox', 'Chicago Cubs']],
+  [3, 'On Jackie Robinson Day, what number does every MLB player wear?', ['42', '1', '24', '99']],
+  [4, 'Which pitcher has the most strikeouts in MLB history?', ['Nolan Ryan', 'Randy Johnson', 'Roger Clemens', 'Clayton Kershaw']],
+  [3, 'Striking out all three batters in an inning on just 9 pitches is called…', ['An immaculate inning', 'A perfect game', 'A golden sombrero', 'A hat trick']],
+  [3, 'A batter who strikes out 4 times in one game gets the…', ['Golden sombrero', 'Silver slugger', 'Gold glove', 'Triple crown']],
+  [4, 'What does "ERA" stand for in pitching stats?', ['Earned run average', 'Extra runs allowed', 'Every run added', 'Error rate average']],
+  [3, 'Which team plays home games at Fenway Park?', ['Boston Red Sox', 'New York Yankees', 'Chicago Cubs', 'Philadelphia Phillies']],
+  [3, 'Which ballpark has ivy growing on its outfield walls?', ['Wrigley Field', 'Fenway Park', 'Dodger Stadium', 'Yankee Stadium']],
+  [4, 'What is the award for the best fielder at each position called?', ['Gold Glove', 'Silver Slugger', 'Cy Young', 'Golden Bat']],
+  [4, 'The Cy Young Award goes to the best…', ['Pitcher', 'Hitter', 'Rookie', 'Manager']]
+);
+QDATA.bbrules.push(
+  [3, 'Runner on first, less than 2 outs, ground ball to the shortstop. Best play?', ['Throw to second to start a double play', 'Throw home', 'Hold the ball', 'Throw to third']],
+  [3, 'With 2 outs, when should base runners take off on a batted ball?', ['Right away, on any contact', 'Only on fly balls', 'Only after it lands', 'Never']],
+  [3, 'The first baseman steps on the bag with the ball before the runner gets there. Does he need to tag the runner too?', ['No, touching the base is enough', 'Yes, always', 'Only if it\'s close', 'Only in the playoffs']],
+  [3, 'A shortstop going back and an outfielder coming in both chase a pop-up. Who gets priority?', ['The outfielder', 'The shortstop', 'The pitcher', 'Whoever is taller']],
+  [3, 'On a pop-up, what should a fielder\'s first step usually be?', ['A step back', 'A step forward', 'A jump', 'Sit down']],
+  [3, 'Bases loaded, less than 2 outs, ground ball to the third baseman. Quickest out?', ['Step on third or throw home for the force', 'Throw to first', 'Throw to second', 'Throw to the outfield']],
+  [3, 'What is the cutoff man for?', ['Relaying a long outfield throw to the right base', 'Cutting the grass', 'Catching foul balls', 'Calling time-out']],
+  [4, 'The infield fly rule stops fielders from…', ['Dropping an easy pop-up on purpose to get a double play', 'Hitting too many home runs', 'Throwing too fast', 'Bunting with 2 strikes']],
+  [3, 'What should a pitcher focus on most?', ['Throwing strikes', 'Throwing as high as possible', 'Watching the crowd', 'Throwing to first every time']],
+  [3, 'After a bad pitch, what\'s the smartest thing a pitcher can do?', ['Breathe and focus on the next pitch', 'Get mad at the umpire', 'Rush the next pitch', 'Walk off the mound']],
+  [3, 'When batting, where should your weight be before you swing?', ['Back, then step into the pitch', 'All on your front foot', 'On your tiptoes', 'It doesn\'t matter']],
+  [4, 'How far apart are the bases in Major League Baseball?', ['90 feet', '60 feet', '100 feet', '75 feet']],
+  [4, 'How far is the pitcher\'s rubber from home plate in MLB?', ['60 feet, 6 inches', '50 feet', '66 feet', '90 feet']],
+  [3, 'A catcher drops strike three and first base is empty. What can the batter do?', ['Run to first', 'Nothing, he\'s out', 'Go to second', 'Take a free walk']],
+  [4, 'What is a sacrifice fly?', ['A caught fly ball that lets a runner tag up and score', 'A bunt that moves a runner', 'A dropped fly ball', 'A home run']],
+  [3, 'Runner on second, single to the outfield. Where should the outfielder usually throw?', ['Toward home, through the cutoff man', 'First base', 'Second base', 'The dugout']],
+  [4, 'A runner is caught between two bases and the fielders chase him back and forth. What is that called?', ['A rundown (pickle)', 'A double play', 'A balk', 'A squeeze']]
+);
+QDATA.school.push(
+  [3, 'What is 9 × 6?', ['54', '56', '45', '63']], [3, 'What is 72 ÷ 8?', ['9', '8', '7', '12']],
+  [3, 'What is 456 + 378?', ['834', '824', '734', '844']], [3, 'What is 703 − 248?', ['455', '465', '555', '545']], [3, 'What is 81 ÷ 9?', ['9', '8', '7', '11']],
+  [3, 'Jordy has 4 bags with 6 baseballs in each. How many baseballs?', ['24', '10', '20', '28']],
+  [3, '48 cookies are shared equally by 6 kids. How many does each kid get?', ['8', '6', '7', '9']],
+  [3, 'Round 467 to the nearest hundred.', ['500', '400', '470', '460']],
+  [3, 'Which is the same as 3 × 7?', ['7 × 3', '3 + 7', '7 − 3', '37']],
+  [3, 'A baseball game has 9 innings. How many innings are in 3 games?', ['27', '12', '18', '36']],
+  [3, 'What is half of 250?', ['125', '150', '120', '105']], [3, 'What is 8 × 0?', ['0', '8', '1', '80']],
+  [3, 'What is 15 × 4?', ['60', '45', '64', '54']], [3, 'What number is 10 times bigger than 35?', ['350', '45', '3,500', '305']],
+  [3, 'Which fraction is the biggest?', ['3/4', '1/4', '2/4', '1/3']],
+  [3, 'A hot dog costs $3. How much do 7 hot dogs cost?', ['$21', '$10', '$24', '$18']],
+  [3, 'What is 600 + 250 + 150?', ['1,000', '900', '1,100', '950']],
+  [3, 'You have 32 stickers and give away 9. How many are left?', ['23', '24', '22', '41']],
+  [3, 'Which number is odd?', ['347', '348', '350', '352']],
+  [3, 'What is the perimeter of a square with 5-inch sides?', ['20 inches', '25 inches', '10 inches', '15 inches']],
+  [3, 'How many minutes are in 2 hours?', ['120', '100', '60', '200']],
+  [4, 'What is 25 × 8?', ['200', '180', '225', '160']], [4, 'What is 144 ÷ 12?', ['12', '11', '14', '10']],
+  [4, 'Which number is a multiple of both 3 and 4?', ['24', '18', '20', '15']]
+);
+QDATA.marvel.push(
+  [3, 'What metal is Captain America\'s shield made of in the movies?', ['Vibranium', 'Adamantium', 'Gold', 'Steel']],
+  [3, 'Who is Spider-Man\'s aunt?', ['Aunt May', 'Aunt Jenny', 'Aunt Sally', 'Aunt Martha']],
+  [4, 'What is the name of Tony Stark\'s AI helper in the first Iron Man movies?', ['J.A.R.V.I.S.', 'F.R.I.D.A.Y.', 'Ultron', 'K.A.R.E.N.']],
+  [3, 'Who becomes Ant-Man in the 2015 movie?', ['Scott Lang', 'Peter Parker', 'Sam Wilson', 'Bruce Banner']],
+  [4, 'On which planet is the Soul Stone hidden?', ['Vormir', 'Xandar', 'Titan', 'Asgard']],
+  [3, 'What was Doctor Strange\'s job before he learned magic?', ['Surgeon', 'Pilot', 'Teacher', 'Lawyer']],
+  [3, 'What is the Hulk\'s name when he isn\'t green?', ['Bruce Banner', 'Tony Stark', 'Steve Rogers', 'Clint Barton']]
+);
+QDATA.minecraft.push(
+  [3, 'What\'s the weakest pickaxe that mines diamond ore so it drops a diamond?', ['Iron', 'Stone', 'Wood', 'Gold']],
+  [4, 'What do you combine to craft an Eye of Ender?', ['Ender pearl + blaze powder', 'Diamond + gold', 'Slimeball + string', 'Redstone + glass']],
+  [3, 'What happens if you stare right at an Enderman?', ['It gets angry and attacks', 'It gives you a gift', 'It turns into a block', 'It falls asleep']],
+  [4, 'What do villagers use as money when you trade with them?', ['Emeralds', 'Diamonds', 'Gold nuggets', 'Iron bars']],
+  [4, 'What\'s the fewest obsidian blocks you need for a Nether portal (no corners)?', ['10', '14', '8', '12']],
+  [4, 'Which mob is blind and hunts by sound in the Deep Dark?', ['The Warden', 'The Wither', 'A Ghast', 'A Phantom']],
+  [3, 'Which mob shoots fireballs in the Nether and cries?', ['Ghast', 'Blaze', 'Piglin', 'Strider']],
+  [3, 'What do you use to make a bed?', ['Wool and wooden planks', 'Feathers and string', 'Leather and sticks', 'Cotton and stone']]
+);
+QDATA.fortnite.push(
+  [3, 'What does the storm do in Fortnite?', ['Shrinks the safe zone and hurts players outside it', 'Gives free loot', 'Makes everyone fly', 'Builds walls']],
+  [4, 'Fans call the default Fortnite character by what name?', ['Jonesy', 'Peely', 'Drift', 'Midas']],
+  [3, 'What do you use to build walls, ramps and floors?', ['Wood, brick and metal', 'Coins', 'Gems', 'Snow']],
+  [3, 'Which fish heals you when you eat it?', ['Flopper', 'Shark', 'Goldfish', 'Pufferfish']],
+  [3, 'What color are shield potions?', ['Blue', 'Red', 'Green', 'Purple']],
+  [3, 'What is a "Victory Royale"?', ['Winning the match, last one standing', 'Finding a chest', 'A dance', 'Landing first']],
+  [4, 'Which loot color is the rarest of these?', ['Gold (Legendary)', 'Purple (Epic)', 'Blue (Rare)', 'Green (Uncommon)']]
+);
+QDATA.mario.push(
+  [3, 'In Mario Kart, who does the spiny blue shell go after?', ['The racer in first place', 'The racer in last place', 'Everyone', 'Only Bowser']],
+  [4, 'Bowser\'s son often wears a bandana with a big mouth drawn on it. Who is he?', ['Bowser Jr.', 'Kamek', 'Dry Bones', 'Larry']],
+  [3, 'What does a Fire Flower let Mario do?', ['Throw fireballs', 'Fly', 'Turn invisible', 'Swim faster']],
+  [3, 'In Mario Kart, what trick gives you a speed boost around corners?', ['Drifting', 'Braking', 'Jumping off the track', 'Driving backwards']],
+  [4, 'Which magical Koopa rides a broom and raised baby Bowser?', ['Kamek', 'Boo', 'Lakitu', 'Wario']],
+  [3, 'What does a Super Star do for Mario?', ['Makes him invincible for a short time', 'Makes him tiny', 'Gives him a cape', 'Slows time']]
+);
+QDATA.dinos.push(
+  [4, 'In which time period did T. rex live?', ['Cretaceous', 'Jurassic', 'Triassic', 'Ice Age']],
+  [3, 'Which flying reptile lived with dinosaurs but was NOT a dinosaur?', ['Pteranodon', 'Velociraptor', 'Stegosaurus', 'Allosaurus']],
+  [4, 'In Jurassic World, what is the name of Owen\'s smartest raptor?', ['Blue', 'Delta', 'Echo', 'Charlie']],
+  [3, 'Which giant sea reptile leaps out of the lagoon in Jurassic World?', ['Mosasaurus', 'Megalodon', 'Plesiosaur', 'Kraken']],
+  [3, 'Which dinosaur had plates on its back and spikes on its tail?', ['Stegosaurus', 'Triceratops', 'Brachiosaurus', 'Ankylosaurus']],
+  [4, 'Which dinosaur had a club on its tail?', ['Ankylosaurus', 'Stegosaurus', 'Parasaurolophus', 'Spinosaurus']],
+  [3, 'What do we call a dinosaur that only ate plants?', ['Herbivore', 'Carnivore', 'Omnivore', 'Insectivore']]
+);
+QDATA.space.push(
+  [3, 'What is the closest star to Earth?', ['The Sun', 'The North Star', 'Sirius', 'Alpha Centauri']],
+  [3, 'About how long does Earth take to go around the Sun?', ['365 days', '24 hours', '30 days', '10 years']],
+  [3, 'What force pulls things down toward the ground?', ['Gravity', 'Magnetism', 'Wind', 'Friction']],
+  [4, 'Which planet spins on its side?', ['Uranus', 'Neptune', 'Mars', 'Venus']],
+  [4, 'What causes day and night on Earth?', ['Earth spinning', 'The Sun turning off', 'The Moon blocking the Sun', 'Clouds']]
+);
+QDATA.geo.push(
+  [3, 'On which continent is Egypt?', ['Africa', 'Asia', 'Europe', 'South America']],
+  [4, 'What is the capital of Wisconsin, the Packers\' home state?', ['Madison', 'Milwaukee', 'Green Bay', 'Appleton']],
+  [3, 'Which U.S. state is the biggest?', ['Alaska', 'Texas', 'California', 'Montana']],
+  [4, 'Which Great Lake does Green Bay sit on?', ['Lake Michigan', 'Lake Erie', 'Lake Superior', 'Lake Ontario']]
+);
+QDATA.science.push(
+  [3, 'Water freezes at what temperature in Fahrenheit?', ['32°F', '0°F', '100°F', '212°F']],
+  [3, 'What are the three main states of matter?', ['Solid, liquid, gas', 'Hot, cold, warm', 'Big, small, medium', 'Rock, paper, scissors']],
+  [3, 'Which animal is a mammal?', ['Whale', 'Shark', 'Salmon', 'Octopus']],
+  [4, 'What makes a curveball curve?', ['Spin pushing on the air', 'Magnets', 'Only gravity', 'The wind']],
+  [4, 'Water boils at what temperature in Fahrenheit?', ['212°F', '100°F', '32°F', '180°F']]
+);
+QDATA.nfl.push(
+  [3, 'How many players does each NFL team have on the field at once?', ['11', '9', '10', '12']],
+  [3, 'How long is an NFL field from goal line to goal line?', ['100 yards', '50 yards', '120 yards', '80 yards']],
+  [4, 'Which position snaps the ball to the quarterback?', ['Center', 'Guard', 'Tight end', 'Fullback']]
+);
+QDATA.packers.push(
+  [3, 'Which Packers quarterback won Super Bowl XLV?', ['Aaron Rodgers', 'Brett Favre', 'Jordan Love', 'Bart Starr']],
+  [4, 'Which Packers QB started 297 regular-season games in a row?', ['Brett Favre', 'Aaron Rodgers', 'Bart Starr', 'Lynn Dickey']]
+);
+QDATA.riddles.push(
+  [3, 'If you have it, you want to share it. If you share it, you don\'t have it. What is it?', ['A secret', 'A cookie', 'A ball', 'A friend']],
+  [4, 'A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?', ['5 cents', '10 cents', '1 cent', '15 cents']],
+  [3, 'Which month has 28 days?', ['All of them', 'February', 'None', 'June']],
+  [3, 'What comes next: 2, 4, 8, 16, …?', ['32', '18', '24', '20']],
+  [3, 'What comes next: 1, 4, 9, 16, …?', ['25', '20', '23', '32']],
+  [3, 'What has to be broken before you can use it?', ['An egg', 'A promise', 'A bat', 'A window']]
 );
 const QBANK = [];
 (function buildBank() {
@@ -2487,8 +2682,9 @@ const Progress = {
       if (place === 0 && placements[0].length > 1 && placements.length > 1) s.teamWins = (s.teamWins || 0) + 1;
       if (place === 0) { s.wins++; m.w++; s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak); } else s.streak = 0;
       p.xp += 50 + ([70, 35, 20][place] || 0) + (xp[pid] || 0);
+      const tix = TICKETS_BY_PLACE[place] || 1; Prizes.award(pid, tix);
       const after = levelFromXP(p.xp);
-      news.push({ p, place, levelUp: after > before ? after : 0, ach: this.checkAch(p) });
+      news.push({ p, place, tix, levelUp: after > before ? after : 0, ach: this.checkAch(p) });
     });
     Store.data.gamesLog.push({ t: now(), mode, placements, summary });
     Night.record(mode, placements);
@@ -2518,9 +2714,11 @@ async function showResults({ title, mode, rows, placements, again, summary = '',
     <div class="podium">${podOrder.map((p, i) => { const pl = placeOf(p.id); const r = rows.find(x => x.id === p.id) || {}; return `<div class="pod p${pl + 1}" style="animation-delay:${.3 + i * .25}s">${pl === 0 ? '<div class="crown">👑</div>' : ''}${avatarHTML(p, 'xl')}<div class="disp" style="font-size:1.5rem">${esc(p.name)}</div><div class="pill">${esc(r.main || '')}</div><div class="blk" style="height:${h[pl] || '4rem'}">${pl + 1}</div></div>`; }).join('')}</div>
     ${order.length > 4 ? `<div class="row c">${order.slice(4).map(p => `<span class="pill">${placeOf(p.id) + 1}. ${esc(p.name)} · ${esc((rows.find(x => x.id === p.id) || {}).main || '')}</span>`).join('')}</div>` : ''}
     ${summary ? `<div class="mut" style="text-align:center">${esc(summary)}</div>` : ''}
-    <div class="row c">${again ? '<button class="btn gold big" data-a="again">🔁 Play again</button>' : ''}<button class="btn green" data-a="night">🌙 Game Night standings</button><button class="btn ghost" data-a="home">🏠 Main menu</button></div>`);
+    <div class="ticker">${news.map(n => `<span>${esc(n.p.name)} +${n.tix}🎟️</span>`).join('')}</div>
+    <div class="row c">${again ? '<button class="btn gold big" data-a="again">🔁 Play again</button>' : ''}<button class="btn green" data-a="night">🌙 Game Night standings</button><button class="btn ghost" data-a="shop">🎁 Prize Shop</button><button class="btn ghost" data-a="home">🏠 Main menu</button></div>`);
   Sound.sfx('fanfare'); setTimeout(() => Sound.sfx('crowd'), 400); FX.confetti(220); FX.fireworks(4);
-  bind(scr, { again: () => again(), home: () => Home.show(), night: () => NightScreen.show() });
+  bind(scr, { again: () => again(), home: () => Home.show(), night: () => NightScreen.show(), shop: () => PrizeShop.show() });
+  Music.play('menu');
   await Session.sleep(1500).catch(() => { });
   Progress.celebrate(news).catch(() => { });
 }
@@ -2553,8 +2751,8 @@ const MODE_NAMES = { royale: 'Battle Royale', showdown: 'Ultimate Showdown', foo
 const NightScreen = {
   show() {
     const n = Night.get(), rows = Night.standings();
-    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">🌙 Game Night</h1></div>
-      ${!n ? `<div class="panel" style="text-align:center"><div style="font-size:4rem">🌙</div><div class="disp" style="font-size:1.6rem">No game night in progress</div><p class="mut">It starts automatically when you finish your first game. Every game earns points: 1st = 5, 2nd = 3, 3rd = 2, everyone else = 1. At the end of the night the champion is crowned — and last place spins the <b>Wheel of Unfortune</b>!</p></div>` : `
+    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">🌙 Game Night</h1><button class="btn small ghost" data-a="how">❔ How it works</button><button class="btn small gold" data-a="shop">🎁 Prize Shop</button></div>
+      ${!n ? `<div class="panel" style="text-align:center"><div style="font-size:4rem">🌙</div><div class="disp" style="font-size:1.6rem">No game night in progress</div><p class="mut">It starts automatically when you finish your first game. Every game earns points: 1st = 5, 2nd = 3, 3rd = 2, everyone else = 1. At the end of the night the champion is crowned — spins the <b>🎁 Prize Wheel</b> for a real prize, and last place spins the <b>Wheel of Unfortune</b>! Every game also earns 🎟️ Prize Tickets.</p></div>` : `
       <div class="cols"><div class="panel"><div class="sect">Tonight's standings</div>
         ${rows.map((r, i) => `<div class="score" style="margin-top:.4rem"><span class="rk">${i + 1}</span>${avatarHTML(r.p)}<span class="nm grow">${esc(r.p.name)}</span><span class="disp gold" style="font-size:1.5rem">${r.pts}</span></div>`).join('')}
       </div><div class="panel"><div class="sect">Games played (${n.games.length})</div>
@@ -2563,7 +2761,7 @@ const NightScreen = {
       </div></div>
       <div class="row c"><button class="btn gold big" data-a="end" ${n.games.length ? '' : 'disabled'}>👑 End the Night & crown the champ</button><button class="btn ghost" data-a="reset">Throw out tonight</button></div>`}`, 'scroll');
     bind(scr, {
-      home: () => Home.show(),
+      home: () => Home.show(), how: () => HowTo.show('night'), shop: () => PrizeShop.show(),
       end: () => Game.run('night', () => endNight()),
       reset: async () => { if (await UI.holdConfirm({ title: 'Throw out tonight?', msg: 'Tonight\'s standings will be cleared. Career stats are kept.', label: 'Hold to clear' })) { Store.data.night = null; Store.save(); this.show(); } }
     });
@@ -2577,16 +2775,18 @@ async function endNight() {
   UI.wipe();
   UI.screen(`<div class="podium" style="flex-direction:column;align-items:center;justify-content:center"><div class="disp chrome" style="font-size:3rem">And the Champion of the Night is…</div></div>`);
   Sound.sfx('drumroll'); await Session.sleep(2200);
-  champs.forEach(c => { c.p.stats.nightWins = (c.p.stats.nightWins || 0) + 1; c.p.xp += 100; Progress.checkAch(c.p).forEach(a => UI.toast(`${c.p.name} unlocked: ${a.n}!`, a.em, 'ach')); });
+  champs.forEach(c => { c.p.stats.nightWins = (c.p.stats.nightWins || 0) + 1; c.p.xp += 100; Prizes.award(c.p.id, 10); Progress.checkAch(c.p).forEach(a => UI.toast(`${c.p.name} unlocked: ${a.n}!`, a.em, 'ach')); });
   Store.data.records.nights = (Store.data.records.nights || []).concat([{ t: now(), champs: champs.map(c => c.p.id), standings: rows.map(r => [r.p.id, r.pts]) }]).slice(-200);
   Store.save();
   const scr = UI.screen(`<div class="podium" style="flex-direction:column;align-items:center;justify-content:center;gap:.6rem">
     <div class="crown" style="font-size:5rem">👑</div><div class="row c">${champs.map(c => avatarHTML(c.p, 'xl')).join('')}</div>
     <div class="disp chrome" style="font-size:3.4rem">${champs.map(c => esc(c.p.name)).join(' & ')}!</div>
-    <div class="pill" style="font-size:1.1rem">${top} game-night points · +100 XP</div>
-    <div class="row c" style="margin-top:.6rem"><button class="btn gold big" data-a="next">${losers.length ? '🎡 Now… the Wheel of Unfortune' : '🏠 Finish'}</button></div></div>`);
+    <div class="pill" style="font-size:1.1rem">${top} game-night points · +100 XP · +10 🎟️</div>
+    <div class="row c" style="margin-top:.6rem"><button class="btn gold big" data-a="next">${Store.s.prizes ? '🎁 Spin the PRIZE WHEEL!' : losers.length ? '🎡 Now… the Wheel of Unfortune' : '🏠 Finish'}</button></div></div>`);
   Sound.sfx('fanfare'); FX.confetti(260); FX.fireworks(6); Voice.announce(`Your champion of the night: ${champs.map(c => c.p.name).join(' and ')}!`);
   await Session.wait(done => bind(scr, { next: done }));
+  for (const c of champs) await Prizes.wheel(c.p);
+  if (losers.length && Store.s.prizes) await UI.card({ icon: '🎡', title: 'And now…', html: 'Time for the <b>Wheel of Unfortune</b>! 😬', btn: '😬 Here we go' });
   for (const l of losers) await unfortune(l.p, champs[0].p);
   Store.data.night = null; Store.save();
   UI.toast('Game night saved to the record book. See you next time!', '🌙');
@@ -2619,6 +2819,413 @@ async function unfortune(p, champ) {
   Store.data.gamesLog.push({ t: now(), mode: 'unfortune', placements: [[p.id]], summary: pick });
 }
 
+/* ===== extras.js ===== */
+'use strict';
+/* =====================================================================
+   EXTRAS (v2) — How-to-play guides, background music, game pieces,
+   candy prizes, prize tickets & the Prize Shop, one-time upgrades
+   ===================================================================== */
+
+/* ---------- HOW TO PLAY ---------- */
+const HOWTO = {
+  general: { em: '📺', n: 'How Game Night works', steps: [
+    ['📱', 'One phone runs the show. Mirror it to the TV (Control Center → Screen Mirroring → Apple TV).'],
+    ['🤝', 'Pass the phone to whoever\'s turn it is. Everyone plays one turn each round.'],
+    ['🎂', 'Everyone gets questions at their own level. Same points for everyone.'],
+    ['🎟️', 'Every game earns Prize Tickets: 1st = 5, 2nd = 3, 3rd = 2, everyone else = 1. Spend them in the Prize Shop!'],
+    ['🌙', 'Finish a few games, then tap Game Night → End the Night. The champ spins the Prize Wheel, and last place spins the Wheel of Unfortune.'],
+    ['🍬', 'Candy spaces: land on one and grab ONE piece of real candy (parents set the limit in Settings).']] },
+  showdown: { em: '🏆', n: 'Ultimate Family Showdown', steps: [
+    ['🎲', 'On your turn, tap Roll and your game piece moves along the path.'],
+    ['⭐', 'Goal: collect the most STARS. Reach the star space with 20 coins to buy one. Then it moves!'],
+    ['🪙', 'Blue spaces give coins. Red spaces take some away. Each space does something different. Watch the sign that pops up.'],
+    ['🔀', 'At a fork you pick a path. Gold dashed paths are shortcuts, but they\'re risky (bosses, steals and more).'],
+    ['🍬', 'Land on a CANDY space and you win a real piece of candy!'],
+    ['🧠', 'Trivia, duels, act-it-out and boss battles use questions and games at your own level.'],
+    ['🏁', 'After the last round comes the Final Showdown bonus stars. Most stars wins (coins break ties).']] },
+  tycoon: { em: '🏘️', n: 'Family Tycoon', steps: [
+    ['🎲', 'Roll two dice and move your game piece around the board. Doubles = roll again (3 doubles = Timeout!).'],
+    ['🏠', 'Land on an empty street to BUY it, or try a Trivia Deal for half price.'],
+    ['💰', 'Land on someone else\'s street and you pay them rent.'],
+    ['🌈', 'Own every street of one color = double rent, and you can build houses (the 5th is a hotel).'],
+    ['🍿', 'Taxes go in the Free Snack Bar pot. Land there to grab it all, plus a real piece of candy!'],
+    ['⏳', 'Timeout: pay $50, use a card, answer a question, or roll doubles to get out.'],
+    ['🏆', 'Richest player when the rounds run out wins (or the last one not bankrupt).']] },
+  royale: { em: '🪂', n: 'Family Battle Royale', steps: [
+    ['🚌', 'Everyone drops onto the island from the Battle Bus. Pick your landing spot.'],
+    ['🏃', 'Each turn: MOVE to a connected spot, SEARCH for loot, or BATTLE someone in your spot.'],
+    ['⚔️', 'Battles are trivia or mini-games at your own level. The loser loses 35 energy (shield first).'],
+    ['🌪️', 'The storm closes in from the beaches. End a round in the storm and you lose energy.'],
+    ['📦', 'Supply drops have legendary loot, plus a real piece of candy for whoever grabs it!'],
+    ['🔄', 'Knocked out? Try a Reboot challenge, or send gifts as a spectator.'],
+    ['👑', 'Last one standing wins a Victory Royale!']] },
+  football: { em: '🏈', n: 'Football Stadium', steps: [
+    ['🤝', 'Two teams. Every round, EVERY player runs one play, alternating teams.'],
+    ['📋', 'Call a play: Run is safe, Deep Bomb is a big gain or big trouble, and Trick Plays are pure magic.'],
+    ['🎯', 'Win the quick challenge (trivia or a mini-game) to make the play work.'],
+    ['🙌', 'Risky plays can be intercepted. Then the other team gets a chance to grab it!'],
+    ['🏈', 'Reach the end zone for a touchdown, then kick the extra point or go for two.'],
+    ['🏆', 'Most points after the last round wins.']] },
+  baseball: { em: '⚾', n: 'Baseball Diamond', steps: [
+    ['⚾', 'Every round, every player bats once. Teams take turns at-bat.'],
+    ['🧠', 'Pick your swing: contact, power or bunt. Then win the timing challenge or question.'],
+    ['🏃', 'Singles, doubles, triples and home runs move your runners around the bases.'],
+    ['❌', '3 outs and that side is retired until the next round.'],
+    ['💥', 'Home Run Derby: everyone gets one big swing per round. Most homers wins!']] },
+  wildcards: { em: '🃏', n: 'Wild Card Madness', steps: [
+    ['🃏', 'Draw a card on your turn and do what it says: questions, challenges, power-ups and chaos.'],
+    ['⚡', 'Power cards can steal, swap, double or block. Save them for the perfect moment.'],
+    ['🏆', 'Most points at the end wins.']] },
+  gameshow: { em: '🎤', n: 'Game Show Studio', steps: [
+    ['📋', 'Family Survey: guess the most popular answers. 3 strikes and the other side can steal!'],
+    ['🎡', 'Trivia Blitz: spin for a category and answer fast. Wager it all in the final round.'],
+    ['🔲', 'Category Board: pick a category and a point value. Harder = more points.'],
+    ['🎭', 'Charades: act it out, no talking! Your team guesses before time runs out.']] },
+  arcade: { em: '🕹️', n: 'Mini-Game Arcade', steps: [
+    ['🕹️', 'Quick tap-and-timing games. Each player takes a turn on the same game.'],
+    ['📏', 'The game speeds up or slows down for each age, and scores are fair out of 100.'],
+    ['🏆', 'Highest score wins the round.']] },
+  night: { em: '🌙', n: 'Game Night, prizes & wheels', steps: [
+    ['🌙', 'Every game counts toward tonight\'s standings: 1st = 5, 2nd = 3, 3rd = 2, everyone else = 1.'],
+    ['👑', 'End the Night: the champion spins the PRIZE WHEEL and picks a real prize.'],
+    ['🎡', 'Last place spins the Wheel of Unfortune, but always gets to choose between two.'],
+    ['🎟️', 'Prize Tickets add up over time. Spend them in the Prize Shop (a parent approves real-life prizes).']] }
+};
+HOWTO.derby = HOWTO.baseball; HOWTO.charades = HOWTO.gameshow;
+const HowTo = {
+  html(h) { return `<div class="howto">${h.steps.map(([e, t], i) => `<div class="hstep" style="animation-delay:${i * .08}s"><span class="he">${e}</span><span>${esc(t)}</span></div>`).join('')}</div>`; },
+  async show(id) {
+    const h = HOWTO[id] || HOWTO.general;
+    for (; ;) {
+      const v = await UI.choose({ title: `How to play: ${h.n}`, icon: h.em, msg: this.html(h), cls: 'dlg wide', options: [{ label: 'Read it to me', em: '🔊', v: 'read', cls: 'ghost' }, { label: 'Got it!', em: '👍', v: 'ok', cls: 'gold' }] });
+      if (v !== 'read') { Voice.stop(); return; }
+      Voice.say(h.steps.map(s => s[1]).join(' '), { rate: .95 });
+    }
+  },
+  /* first time a mode is played on this device, show its guide automatically */
+  async first(id) {
+    if (!HOWTO[id]) return; const seen = Store.data.seenHow || (Store.data.seenHow = {});
+    if (seen[id]) return; seen[id] = now(); Store.save(); await this.show(id);
+  }
+};
+
+/* ---------- MUSIC: original synthesized themes, scheduled ahead on the audio clock ---------- */
+const NOTE_ST = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
+const QUAL = { '': [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11], sus: [0, 5, 7] };
+const SCALES = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10] };
+const MUSIC = {
+  menu: { n: 'Game Night Theme', bpm: 116, key: 'C', scale: 'major', lead: 'square', lv: .09,
+    prog: ['C', 'Am', 'F', 'G', 'C', 'Em', 'F', 'G7'],
+    mel: ['5.565.3.1.3.5...', '6.676.3.1.3.6...', '4.454.1.6.5.4...', '5...7...9.7.5...', '1.3.5.8...7.8...', '7.5.3.5.7...5...', '6.8.6.4.6...5.4.', '2.4.5.7.9.......'],
+    bass: 'R..R..5.R..R5.O.', kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', chord: '..c...c...c...c.' },
+  board: { n: 'Board Game Bounce', bpm: 128, key: 'F', scale: 'major', lead: 'square', lv: .08,
+    prog: ['F', 'Bb', 'C', 'F', 'Dm', 'Bb', 'C7', 'F'],
+    mel: ['1.3.5.3.8.5.3...', '4.6.8.6.4...2...', '5.7.9.7.5.3.2...', '1.....3.5.......', '6.8.6.5.3.5.6...', '4.6.4.2.4.6.8...', '7.5.2.5.7.9.7...', '8.......5.3.1...'],
+    bass: 'R...5...R...5...', kick: 'x.......x.......', snare: '....x.......x...', hat: '..x...x...x...x.', chord: '..c...c...c.c.c.' },
+  sports: { n: 'Stadium Anthem', bpm: 132, key: 'D', scale: 'major', lead: 'sawtooth', lv: .06,
+    prog: ['D', 'D', 'G', 'A', 'Bm', 'G', 'A', 'D'],
+    mel: ['1..1..1.3...5...', '8.......5.......', '6..6..6.4...8...', '7.......5.......', '6..6..6.8...9...', '8.......6.......', '7..7..7.9...a...', '8...............'],
+    bass: 'R.R.R.R.R.R.R.R.', kick: 'x.x...x.x.x...x.', snare: '....x.......x..x', hat: 'x.x.x.x.x.x.x.x.', chord: 'c...............' },
+  organ: { n: 'Ballpark Organ', bpm: 120, key: 'C', scale: 'major', lead: 'square', lv: .08, organ: true,
+    prog: ['C', 'F', 'G', 'C', 'Am', 'F', 'G7', 'C'],
+    mel: ['1.3.5.8.5.3.1...', '4.6.8.9.8.6.4...', '5.7.9.7.5.7.9...', '8...5...3...1...', '3.3.5.8.6.5.3...', '4.4.6.8.6.4.1...', '2.4.5.7.9.7.5...', '8.......1.......'],
+    bass: 'R.......5.......', kick: 'x.......x.......', snare: '....x.......x...', hat: '................', chord: 'C...............' },
+  royale: { n: 'Storm Run', bpm: 124, key: 'A', scale: 'minor', lead: 'sawtooth', lv: .05,
+    prog: ['Am', 'F', 'C', 'G'],
+    mel: ['1.1.5.1.8.7.5...', '6.6.3.6.8.6.3...', '3.3.5.3.7.5.3...', '7.7.2.7.9.7.4...'],
+    bass: 'R.O.R.O.R.O.R.O.', kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'xxxxxxxxxxxxxxxx', chord: 'c.......c.......' },
+  tycoon: { n: 'Money Town Swing', bpm: 104, key: 'F', scale: 'major', lead: 'triangle', lv: .13, swing: .22,
+    prog: ['Fmaj7', 'Dm7', 'Gm7', 'C7'],
+    mel: ['3...5.3.7.......', '6...8.6.5.......', '2...4.2.8.......', '7...5.2.5.......'],
+    bass: 'R...3...5...6...', kick: 'x.......x.......', snare: '................', hat: 'x...x.x.x...x.x.', chord: '..c.....c.....c.' },
+  show: { n: 'Studio Lights', bpm: 118, key: 'G', scale: 'major', lead: 'square', lv: .07,
+    prog: ['G', 'Em', 'C', 'D'],
+    mel: ['8.8.5.3.5...8.9.', '6.6.3.1.3...6.5.', '4.4.1.6.8...6.5.', '5.5.2.7.9...7...'],
+    bass: 'R.O.R.O.R.O.R.O.', kick: 'x...x...x...x...', snare: '....x.......x...', hat: '..x...x...x...x.', chord: '.c...c...c...c..' },
+  xmas: { n: 'Snowy Sleigh Ride', bpm: 132, key: 'C', scale: 'major', lead: 'triangle', lv: .13, bells: true,
+    prog: ['C', 'F', 'G', 'C', 'Am', 'F', 'G7', 'C'],
+    mel: ['5.3.5.8.....5.3.', '4.6.8.6.4.......', '2.5.7.5.9.....7.', '8.......5.3.1...', '3.5.6.8.6.5.3...', '4.6.8.6.4.6.8...', '9.7.5.4.2.4.5...', '8.......8.......'],
+    bass: 'R...5...R...5...', kick: 'x.......x.......', snare: '....x.......x...', hat: 'xxxxxxxxxxxxxxxx', chord: '..c...c...c...c.' }
+};
+const MODE_MUSIC = { showdown: 'board', tycoon: 'tycoon', royale: 'royale', football: 'sports', baseball: 'organ', derby: 'organ', wildcards: 'board', gameshow: 'show', arcade: 'show', night: 'show' };
+const Music = {
+  want: 'menu', cur: null, timer: null, step: 0, next: 0, duckUntil: 0,
+  pick(name) { return name === 'menu' && typeof Seasonal !== 'undefined' && Seasonal.isXmas() ? 'xmas' : name; },
+  play(name) {
+    this.want = name; if (!Store.s.music) return this.stop();
+    Sound.init(); if (!Sound.ctx) return;
+    const t = this.pick(name); if (!MUSIC[t]) return;
+    if (this.cur !== t) { this.cur = t; this.step = 0; this.next = 0; }
+    if (!this.timer) this.timer = setInterval(() => this.tick(), 30);
+  },
+  stop() { clearInterval(this.timer); this.timer = null; this.cur = null; },
+  forMode(id) { this.play(MODE_MUSIC[id] || 'menu'); },
+  duck(ms) { this.duckUntil = Math.max(this.duckUntil, performance.now() + ms); },
+  midi(m) { return 440 * Math.pow(2, (m - 69) / 12); },
+  chord(sym) { const m = /^([A-G][b#]?)(.*)$/.exec(sym); return { r: NOTE_ST[m[1]], iv: QUAL[m[2]] || QUAL[''] }; },
+  tone(f, t, d, type, v, dest) {
+    const c = Sound.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.setValueAtTime(v, t + Math.max(0.013, d * 0.55)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(dest || Sound.mus); o.start(t); o.stop(t + d + 0.03);
+  },
+  noise(t, d, f, type, v) {
+    const c = Sound.ctx, s = c.createBufferSource(); s.buffer = Sound.nbuf; const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f;
+    const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(fl); fl.connect(g); g.connect(Sound.mus); s.start(t, Math.random()); s.stop(t + d + 0.02);
+  },
+  tick() {
+    const c = Sound.ctx; if (!c || c.state !== 'running' || !Store.s.music || !this.cur) return;
+    // gentle ducking while the announcer talks
+    const target = performance.now() < this.duckUntil ? 0.35 : 1;
+    const base = Store.s.music ? Store.s.musicVolume * Store.s.volume * 0.5 : 0;
+    if (Sound.mus) Sound.mus.gain.setTargetAtTime(base * target * (Store.s.sound ? 1 : 0), c.currentTime, 0.15);
+    const th = MUSIC[this.cur], spb = 60 / th.bpm / 4;
+    if (this.next < c.currentTime) this.next = c.currentTime + 0.05;
+    while (this.next < c.currentTime + 0.16) {
+      const sw = th.swing ? (this.step % 2 ? 1 - th.swing : 1 + th.swing) : 1;
+      try { this.playStep(th, this.step, this.next, spb); } catch (e) { }
+      this.next += spb * sw; this.step++;
+    }
+  },
+  playStep(th, step, t, spb) {
+    const bar = Math.floor(step / 16), pos = step % 16, ch = this.chord(th.prog[bar % th.prog.length]);
+    const key = NOTE_ST[th.key], sc = SCALES[th.scale];
+    // drums
+    if (th.kick[pos] === 'x') { this.tone(150, t, 0.16, 'sine', 0.5); this.tone(60, t, 0.14, 'sine', 0.35); }
+    if (th.snare[pos] === 'x') this.noise(t, 0.12, 1800, 'bandpass', 0.22);
+    if (th.hat[pos] === 'x') this.noise(t, th.bells ? 0.09 : 0.04, th.bells ? 9000 : 7500, 'highpass', th.bells ? (pos % 4 === 0 ? 0.14 : 0.08) : 0.06);
+    // bass (low note for the TV + octave up so phone speakers can hear it)
+    const b = th.bass[pos];
+    if (b && b !== '.') {
+      const iv = { R: 0, 3: ch.iv[1], 5: 7, 6: 9, O: 12 }[b] || 0; const m = 36 + ch.r + iv, d = spb * (th.bass[pos + 1] === '.' ? 1.8 : 0.9);
+      this.tone(this.midi(m), t, d, 'triangle', 0.34); this.tone(this.midi(m + 12), t, d, 'triangle', 0.1);
+    }
+    // chords: short stabs, or a held organ chord
+    const cc = th.chord[pos];
+    if (cc === 'c' || cc === 'C') {
+      const d = cc === 'C' ? spb * 15 : spb * 1.3, v = th.organ ? 0.045 : 0.05;
+      ch.iv.slice(0, 4).forEach(iv => { const f = this.midi(60 + ch.r + iv); this.tone(f, t, d, th.organ ? 'square' : 'triangle', v); });
+    }
+    // melody
+    const line = th.mel[bar % th.mel.length], tok = line[pos];
+    if (tok && tok !== '.' && tok !== '-') {
+      const dg = tok === 'a' ? 10 : +tok; if (!dg) return;
+      const oct = Math.floor((dg - 1) / 7), idx = (dg - 1) % 7, base = key <= 5 ? 72 : 60;
+      const m = base + key + sc[idx] + 12 * oct;
+      let len = 1; while (pos + len < 16 && line[pos + len] === '.') len++;
+      const d = spb * len * 0.92;
+      this.tone(this.midi(m), t, d, th.lead, th.lv);
+      if (th.organ) this.tone(this.midi(m + 12), t, d, 'sine', th.lv * 0.6);
+      if (th.bells) this.tone(this.midi(m + 24), t, Math.min(d, 0.25), 'sine', 0.04);
+    }
+  }
+};
+
+/* ---------- GAME PIECES ---------- */
+const PIECES = [
+  // people
+  { id: 'minime', n: 'Mini Me', em: '', k: 'pawn', g: 'people', d: 'Your photo on a game pawn' },
+  { id: 'hero', n: 'Super Hero', em: '🦸', g: 'people' }, { id: 'ninja', n: 'Ninja', em: '🥷', g: 'people' },
+  { id: 'wizard', n: 'Wizard', em: '🧙', g: 'people' }, { id: 'astro', n: 'Astronaut', em: '🧑‍🚀', g: 'people' },
+  { id: 'cowboy', n: 'Cowboy', em: '🤠', g: 'people' }, { id: 'redrocket', n: 'Red Rocket', em: '🧑‍🦰', g: 'people' },
+  { id: 'chef', n: 'Top Chef', em: '🧑‍🍳', g: 'people' }, { id: 'firefighter', n: 'Firefighter', em: '🧑‍🚒', g: 'people' },
+  { id: 'king', n: 'King', em: '🤴', g: 'people' }, { id: 'queen', n: 'Queen', em: '👸', g: 'people' },
+  { id: 'elf', n: 'Elf', em: '🧝', g: 'people' }, { id: 'santa', n: 'Santa', em: '🎅', g: 'people' },
+  // characters
+  { id: 'superchicken', n: 'Super Chicken', em: '🐔', g: 'char', fx: 'cape' }, { id: 'trex', n: 'T-Rex', em: '🦖', g: 'char' },
+  { id: 'robot', n: 'Robot', em: '🤖', g: 'char' }, { id: 'unicorn', n: 'Unicorn', em: '🦄', g: 'char' },
+  { id: 'panda', n: 'Panda Master', em: '🐼', g: 'char' }, { id: 'samo', n: 'Samo the Sheep', em: '🐑', g: 'char' },
+  { id: 'llama', n: 'Party Llama', em: '🦙', g: 'char' }, { id: 'shark', n: 'Shark', em: '🦈', g: 'char' },
+  { id: 'alien', n: 'Alien', em: '👽', g: 'char' }, { id: 'ghost', n: 'Friendly Ghost', em: '👻', g: 'char' },
+  { id: 'monkey', n: 'Monkey', em: '🐵', g: 'char' }, { id: 'frog', n: 'Frog', em: '🐸', g: 'char' },
+  { id: 'snowman', n: 'Snowman', em: '⛄', g: 'char' }, { id: 'tiger', n: 'Tiger', em: '🐯', g: 'char' },
+  // things
+  { id: 'cheesehead', n: 'Cheesehead', em: '🧀', g: 'thing' }, { id: 'pigskin', n: 'Pigskin', em: '🏈', g: 'thing' },
+  { id: 'fastball', n: 'Fastball', em: '⚾', g: 'thing' }, { id: 'racecar', n: 'Race Car', em: '🏎️', g: 'thing' },
+  { id: 'rocket', n: 'Rocket', em: '🚀', g: 'thing' }, { id: 'pizza', n: 'Pizza Pal', em: '🍕', g: 'thing' },
+  { id: 'ufo', n: 'UFO', em: '🛸', g: 'thing' }, { id: 'tophat', n: 'Top Hat', em: '🎩', g: 'thing' },
+  // legendary (unlock with Prize Tickets)
+  { id: 'golddragon', n: 'Golden Dragon', em: '🐉', g: 'legend', fx: 'gold', cost: 20 },
+  { id: 'rainbow', n: 'Rainbow Unicorn', em: '🦄', g: 'legend', fx: 'rainbow', cost: 15 },
+  { id: 'diamond', n: 'Diamond Giant', em: '💎', g: 'legend', fx: 'gold', cost: 25 },
+  { id: 'crownking', n: 'Crown Champion', em: '👑', g: 'legend', fx: 'gold', cost: 15 },
+  { id: 'phoenix', n: 'Fire Phoenix', em: '🦅', g: 'legend', fx: 'fire', cost: 20 },
+  { id: 'chickengold', n: 'Golden Super Chicken', em: '🐔', g: 'legend', fx: 'gold cape', cost: 30 }
+];
+const PIECE = Object.fromEntries(PIECES.map(x => [x.id, x]));
+const PIECE_GROUPS = { people: '🧑 People', char: '🐾 Characters', thing: '🎲 Classic pieces', legend: '✨ Legendary (unlock with 🎟️)' };
+const Pieces = {
+  of(p) { return PIECE[p.piece] || PIECE.minime; },
+  owned(p, pc) { return !pc.cost || ((p.unlocks || []).includes(pc.id)); },
+  html(p, cls = '') {
+    const pc = this.of(p), ph = p.usePhoto !== false && Photos.of(p.id);
+    const fx = (pc.fx || '').split(' ').filter(Boolean).map(f => 'fx-' + f).join(' ');
+    if (pc.k === 'pawn') {
+      const head = ph ? `<span class="ph" style="background-image:url('${ph}')"></span>` : `<span class="ph em">${esc(p.avatar)}</span>`;
+      return `<span class="pc pawn ${cls}" style="--pc:${esc(p.color)}" title="${esc(p.name)}"><span class="base"></span><span class="body"></span>${head}</span>`;
+    }
+    return `<span class="pc fig ${fx} ${cls}" style="--pc:${esc(p.color)}" title="${esc(p.name)}"><span class="base"></span>${(pc.fx || '').includes('cape') ? '<span class="cape"></span>' : ''}<span class="f">${pc.em}</span></span>`;
+  },
+  preview(p, id) { const keep = p.piece; p.piece = id; const h = this.html(p); p.piece = keep; return h; },
+  /* piece chooser: resolves when closed */
+  pick(p) {
+    return Session.wait(done => {
+      const draw = () => {
+        const st = UI.ov(`<div class="hdr">${avatarHTML(p)}<div class="ttl">${esc(p.name)}, pick your game piece!</div><button class="btn small gold" data-x>Done ✓</button></div>
+          <div class="body" style="overflow-y:auto">${Object.entries(PIECE_GROUPS).map(([g, gn]) => `<div class="sect">${gn}</div><div class="pcgrid">${PIECES.filter(x => x.g === g).map(x => {
+            const own = this.owned(p, x); return `<button class="pcopt ${p.piece === x.id ? 'on' : ''} ${own ? '' : 'locked'}" data-pc="${x.id}">${this.preview(p, x.id)}<span class="pn">${esc(x.n)}</span>${own ? '' : `<span class="pl">🔒 ${x.cost}🎟️</span>`}</button>`;
+          }).join('')}</div>`).join('')}<div class="mut" style="text-align:center;font-size:.85rem">${esc(p.name)} has <b>${p.tickets || 0} 🎟️</b> · Legendary pieces unlock in the 🎁 Prize Shop.</div></div>`, 'full');
+        st.addEventListener('click', e => {
+          if (e.target.closest('[data-x]')) { Sound.sfx('select'); UI.closeOv(); done(true); return; }
+          const b = e.target.closest('[data-pc]'); if (!b) return; const x = PIECE[b.dataset.pc];
+          if (!this.owned(p, x)) { Sound.sfx('wrong'); UI.toast(`${x.n} unlocks in the Prize Shop for ${x.cost} tickets.`, '🔒'); return; }
+          p.piece = x.id; Store.save(); Sound.sfx('sparkle'); FX.emoji(x.em || '⭐', 8); draw();
+        });
+      };
+      draw();
+    });
+  }
+};
+
+/* ---------- CANDY PRIZES (real candy from the candy bowl, limited per night) ---------- */
+const Candy = {
+  today() { const d = new Date(Date.now() - 5 * 3600e3); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; },
+  log() { let l = Store.data.candyLog; if (!l || l.d !== this.today()) l = Store.data.candyLog = { d: this.today(), n: {} }; return l; },
+  left(pid) { return Math.max(0, (Store.s.candyMax || 3) - (this.log().n[pid] || 0)); },
+  /* returns true if candy was awarded; caller can give a consolation prize otherwise */
+  async give(pid, where = '') {
+    if (!Store.s.candy) return false;
+    const p = P(pid); if (!p) return false;
+    if (!this.left(pid)) { await UI.card({ icon: '🫙', title: 'Candy jar is empty!', html: `${esc(p.name)} already won ${Store.s.candyMax} candy prizes tonight, so here's a bonus instead!`, ms: 3500 }); return false; }
+    const l = this.log(); l.n[pid] = (l.n[pid] || 0) + 1; Store.save();
+    Sound.sfx('star'); setTimeout(() => Sound.sfx('crowd'), 300); FX.emoji('🍬', 22); FX.confetti(90, { colors: ['#ff3d7f', '#ffc62b', '#35e07c', '#2fd6ff', '#fff'] });
+    Voice.announce(`Candy stop! ${p.name} wins a piece of candy!`);
+    await UI.card({ icon: '🍬', title: 'CANDY STOP!', html: `${avatarHTML(p, 'xl')}<br><b style="font-size:1.5rem">${esc(p.name)}</b>, go grab <b>ONE</b> piece of candy from the candy bowl! 🍭${where ? `<br><span class="mut">${esc(where)}</span>` : ''}<br><span class="mut" style="font-size:.9rem">Candy prize ${l.n[pid]} of ${Store.s.candyMax} tonight</span>`, btn: 'Got it! 😋' });
+    return true;
+  }
+};
+
+/* ---------- PRIZE TICKETS, PRIZE SHOP & COUPONS ---------- */
+const PRIZE_DEFAULTS = [
+  { id: 'candy', w: 'Candy', n: 'A piece of candy', em: '🍬', cost: 3, who: 'all' },
+  { id: 'crown', w: 'Crown', n: 'Wear the champion crown at dinner', em: '👑', cost: 4, who: 'all' },
+  { id: 'firstgame', w: '1st Game Pick', n: 'Pick the first game next game night', em: '🎲', cost: 5, who: 'all' },
+  { id: 'dj', w: 'Car DJ', n: 'Be the car DJ for a day', em: '🎶', cost: 6, who: 'all' },
+  { id: 'games15', w: 'Game Time', n: '15 extra minutes of video games', em: '🎮', cost: 8, who: 'kids' },
+  { id: 'breakfast', w: 'Breakfast', n: 'Pick Saturday breakfast', em: '🥞', cost: 8, who: 'all' },
+  { id: 'dessert', w: 'Dessert', n: 'Dessert of your choice', em: '🍦', cost: 10, who: 'all' },
+  { id: 'late15', w: 'Stay Up Late', n: 'Stay up 15 minutes later', em: '🌙', cost: 10, who: 'kids' },
+  { id: 'catch', w: 'Backyard Ball', n: '20 minutes of backyard ball with Mom or Dad', em: '⚾', cost: 10, who: 'kids' },
+  { id: 'movie', w: 'Movie Pick', n: 'Pick the family movie', em: '🎬', cost: 12, who: 'all' },
+  { id: 'chorepass', w: 'Chore Pass', n: 'Skip-a-chore pass', em: '🧹', cost: 12, who: 'all' },
+  { id: 'dinner', w: 'Dinner Pick', n: 'Pick dinner one night', em: '🍕', cost: 15, who: 'all' },
+  { id: 'kidsclear', w: 'Kids Clear', n: 'Kids clear the table', em: '🍽️', cost: 8, who: 'adults' },
+  { id: 'backrub', w: 'Back Rub', n: '5-minute back rub', em: '💆', cost: 10, who: 'adults' },
+  { id: 'sleepin', w: 'Sleep In', n: 'Sleep in on Saturday', em: '😴', cost: 20, who: 'adults' },
+  { id: 'golden', w: 'Golden Ticket', n: 'GOLDEN TICKET: one big "yes" (parents decide)', em: '🎟️', cost: 30, who: 'kids' }
+];
+const TICKETS_BY_PLACE = [5, 3, 2];
+const Prizes = {
+  list() { const s = Store.data.prizeCfg || {}; return PRIZE_DEFAULTS.map(x => Object.assign({}, x, s[x.id] || {})).concat(Store.data.customPrizes || []).filter(x => !x.off); },
+  allForEdit() { const s = Store.data.prizeCfg || {}; return PRIZE_DEFAULTS.map(x => Object.assign({}, x, s[x.id] || {}, { builtin: true })).concat((Store.data.customPrizes || []).map(x => Object.assign({}, x, { custom: true }))); },
+  isKid(p) { const t = tierOf(p).id; return t === 'little' || t === 'kid' || t === 'tween' || t === 'teen'; },
+  forPlayer(p) { const kid = this.isKid(p); return this.list().filter(x => x.who === 'all' || (kid ? x.who === 'kids' : x.who === 'adults')); },
+  award(pid, n) { const p = P(pid); if (!p || !n) return; p.tickets = (p.tickets || 0) + n; },
+  coupon(pid, x, how) { (Store.data.coupons || (Store.data.coupons = [])).push({ id: uid('c'), pid, n: x.n, em: x.em, t: now(), how, used: false }); Store.save(); },
+  open(pid) { return (Store.data.coupons || []).filter(c => !c.used && (!pid || c.pid === pid)); },
+  /* the champion's prize wheel: land on a prize, then choose it or 10 tickets */
+  async wheel(p) {
+    if (!Store.s.prizes) return;
+    const pool = RNG.shuffle(this.forPlayer(p).filter(x => x.cost <= 15)).slice(0, 6);
+    const segs = pool.map((x, i) => ({ label: x.w || x.n.split(' ').slice(0, 2).join(' ').slice(0, 13), em: x.em, k: x.id, x, c: ['#ff3d7f', '#2f7bff', '#ffc62b', '#35e07c', '#8b5cff', '#ff8a2b'][i % 6] }))
+      .concat([{ label: '+10 Tickets', em: '🎟️', k: 't10', c: '#14b8e6' }, { label: 'JACKPOT', em: '💰', k: 'jack', c: '#c9a400' }]);
+    await UI.card({ icon: '🎁', title: 'THE PRIZE WHEEL', html: `${avatarHTML(p, 'xl')}<br>Champion <b>${esc(p.name)}</b> spins for a REAL prize!`, btn: '🎡 Spin it!' });
+    const seg = await UI.wheel(`${p.name}'s Prize Wheel`, RNG.shuffle(segs));
+    if (seg.k === 't10') { this.award(p.id, 10); Store.save(); Sound.sfx('coin'); FX.emoji('🎟️', 16); await UI.card({ icon: '🎟️', title: '+10 PRIZE TICKETS!', html: `${esc(p.name)} now has <b>${p.tickets}</b> tickets for the Prize Shop.` }); return; }
+    if (seg.k === 'jack') {
+      const two = RNG.shuffle(this.forPlayer(p).filter(x => x.cost > 10)).slice(0, 2);
+      const pick = await UI.choose({ title: '💰 JACKPOT! 💰', msg: `${esc(p.name)}, pick a BIG prize!`, cols: 1, options: two.map((x, i) => ({ label: x.n, em: x.em, v: x, cls: i ? 'green' : 'gold' })).concat([{ label: '+20 Prize Tickets', em: '🎟️', v: 't20', cls: 'ghost' }]) });
+      if (pick === 't20') { this.award(p.id, 20); Store.save(); await UI.card({ icon: '🎟️', title: '+20 TICKETS!', html: `${esc(p.name)} now has <b>${p.tickets}</b> tickets.` }); return; }
+      this.coupon(p.id, pick, 'Jackpot on the Prize Wheel'); Sound.sfx('fanfare'); FX.confetti(200);
+      await UI.card({ icon: pick.em, title: `${p.name} wins…`, html: `<span class="disp" style="font-size:2rem">${esc(pick.n)}</span><br><span class="mut">Saved as a coupon in the 🎁 Prize Shop → Prize Locker.</span>`, btn: '🎉 Woo-hoo!' }); return;
+    }
+    const v = await UI.choose({ title: `${seg.x.em} ${seg.x.n}!`, msg: `${esc(p.name)}, take the prize, or swap it for 10 Prize Tickets?`, options: [{ label: 'Take the prize!', em: seg.x.em, v: 'take', cls: 'gold' }, { label: '10 tickets instead', em: '🎟️', v: 'tix', cls: 'ghost' }] });
+    if (v === 'tix') { this.award(p.id, 10); Store.save(); await UI.card({ icon: '🎟️', title: '+10 TICKETS!', html: `${esc(p.name)} now has <b>${p.tickets}</b> tickets.` }); return; }
+    this.coupon(p.id, seg.x, 'Prize Wheel'); Sound.sfx('fanfare'); FX.confetti(160);
+    await UI.card({ icon: seg.x.em, title: `${p.name} wins!`, html: `<span class="disp" style="font-size:2rem">${esc(seg.x.n)}</span><br><span class="mut">Saved as a coupon in the 🎁 Prize Shop → Prize Locker.</span>`, btn: '🎉 Yes!' });
+  }
+};
+const PrizeShop = {
+  show(pidSel) {
+    const players = Store.data.players.filter(p => !p.guest || p.tickets);
+    const pid = pidSel && P(pidSel) ? pidSel : (players[0] || {}).id; const p = P(pid);
+    const coupons = Prizes.open();
+    const locked = PIECES.filter(x => x.cost && !Pieces.owned(p, x));
+    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">🎁 Prize Shop</h1><button class="btn small ghost" data-a="how">❔ How tickets work</button></div>
+      <div class="row c" style="gap:.4rem">${players.map(x => `<button class="chip ${x.id === pid ? 'on' : ''}" data-a="who" data-v="${x.id}">${avatarHTML(x)} <b>${esc(x.name)}</b> <span class="tix">${x.tickets || 0}🎟️</span></button>`).join('')}</div>
+      <div class="panel"><div class="sect">${esc(p.name)}'s prizes · you have <span class="gold">${p.tickets || 0} 🎟️</span></div>
+        <div class="prizes">${Prizes.forPlayer(p).sort((a, b) => a.cost - b.cost).map(x => `<button class="prize ${x.cost > (p.tickets || 0) ? 'cant' : ''}" data-a="buy" data-v="${x.id}"><span class="pe">${x.em}</span><span class="pn">${esc(x.n)}</span><span class="pcost">${x.cost} 🎟️</span></button>`).join('')}</div>
+        ${locked.length ? `<div class="sect" style="margin-top:.6rem">✨ Legendary game pieces</div><div class="prizes">${locked.map(x => `<button class="prize ${x.cost > (p.tickets || 0) ? 'cant' : ''}" data-a="piece" data-v="${x.id}"><span class="pe">${Pieces.preview(p, x.id)}</span><span class="pn">${esc(x.n)}</span><span class="pcost">${x.cost} 🎟️</span></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="panel"><div class="sect">🎟️ Prize Locker: prizes won and not used yet</div>
+        ${coupons.length ? coupons.map(c => `<div class="coupon"><span class="ce">${c.em}</span><div class="grow"><b>${esc(c.n)}</b><div class="mut" style="font-size:.8rem">${esc(pname(P(c.pid)))} · ${esc(c.how || '')} · ${new Date(c.t).toLocaleDateString()}</div></div><button class="btn small green" data-a="use" data-v="${c.id}">✅ Used it</button></div>`).join('') : '<p class="mut">No prizes waiting. Win games, collect tickets, and spend them here!</p>'}
+      </div>`, 'scroll');
+    bind(scr, {
+      home: () => Home.show(), how: () => HowTo.show('night'), who: v => this.show(v),
+      buy: async v => {
+        const x = Prizes.forPlayer(p).find(y => y.id === v); if (!x) return;
+        if ((p.tickets || 0) < x.cost) { Sound.sfx('wrong'); UI.toast(`${p.name} needs ${x.cost - (p.tickets || 0)} more tickets for that one.`, '🎟️'); return; }
+        const ok = await UI.holdConfirm({ title: `${x.em} ${x.n}`, msg: `Spend ${x.cost} of ${p.name}'s ${p.tickets} tickets? A grown-up holds the button to approve.`, label: '👍 Parent: hold to approve' });
+        if (!ok) return;
+        p.tickets -= x.cost; Prizes.coupon(p.id, x, 'Bought in the Prize Shop'); Sound.sfx('fanfare'); FX.confetti(140); FX.emoji(x.em, 14);
+        UI.toast(`${p.name} got: ${x.n}! It's in the Prize Locker.`, x.em, '', 4500); this.show(pid);
+      },
+      piece: async v => {
+        const x = PIECE[v]; if (!x) return;
+        if ((p.tickets || 0) < x.cost) { Sound.sfx('wrong'); UI.toast(`${p.name} needs ${x.cost - (p.tickets || 0)} more tickets.`, '🎟️'); return; }
+        if (!await UI.confirm(`Unlock the ${x.n} game piece for ${x.cost} tickets?`, 'Unlock it!')) return;
+        p.tickets -= x.cost; p.unlocks = (p.unlocks || []).concat([x.id]); p.piece = x.id; Store.save();
+        Sound.sfx('levelup'); FX.confetti(160); await UI.card({ icon: x.em, title: 'LEGENDARY PIECE UNLOCKED!', html: `${Pieces.html(p, 'xl')}<br><b>${esc(p.name)}</b> is now playing as the <b>${esc(x.n)}</b>!` }); this.show(pid);
+      },
+      use: async v => { const c = (Store.data.coupons || []).find(y => y.id === v); if (!c) return; if (!await UI.confirm(`Mark "${c.n}" as used?`, 'Used it ✅')) return; c.used = now(); Store.data.coupons = Store.data.coupons.filter(y => !y.used || now() - y.used < 90 * 864e5); Store.save(); this.show(pid); }
+    });
+  },
+  /* parents: turn prizes on/off, change prices, add your own */
+  editor() {
+    const items = Prizes.allForEdit();
+    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="back">⬅</button><h1 class="chrome">🎁 Prize Vault (parents)</h1><button class="btn small gold" data-a="add">＋ Add a prize</button></div>
+      <div class="panel"><div class="mut" style="margin-bottom:.4rem">Turn prizes on or off and set ticket prices. "Kids" prizes only show for players under 18; "Grown-ups" only for adults.</div>
+      ${items.map(x => `<div class="toggle"><span style="font-size:1.4rem">${x.em}</span><span class="grow" style="${x.off ? 'opacity:.45' : ''}">${esc(x.n)} <span class="mut" style="font-size:.75rem">${{ all: 'Everyone', kids: 'Kids', adults: 'Grown-ups' }[x.who] || ''}</span></span>
+        <button class="btn small ghost" data-a="dn" data-v="${x.id}">−</button><b style="min-width:3.2rem;text-align:center">${x.cost}🎟️</b><button class="btn small ghost" data-a="up" data-v="${x.id}">＋</button>
+        <button class="btn small ${x.off ? 'ghost' : 'green'}" data-a="tg" data-v="${x.id}">${x.off ? 'Off' : 'On'}</button>${x.custom ? `<button class="btn small red" data-a="del" data-v="${x.id}">🗑️</button>` : ''}</div>`).join('')}</div>`, 'scroll');
+    const cfg = () => Store.data.prizeCfg || (Store.data.prizeCfg = {});
+    const get = id => (Store.data.customPrizes || []).find(x => x.id === id) || (cfg()[id] || (cfg()[id] = {}));
+    const cur = id => items.find(x => x.id === id);
+    bind(scr, {
+      back: () => Screens.settings(),
+      up: v => { get(v).cost = Math.min(99, cur(v).cost + 1); Store.save(); this.editor(); },
+      dn: v => { get(v).cost = Math.max(1, cur(v).cost - 1); Store.save(); this.editor(); },
+      tg: v => { get(v).off = !cur(v).off; Store.save(); this.editor(); },
+      del: v => { Store.data.customPrizes = (Store.data.customPrizes || []).filter(x => x.id !== v); Store.save(); this.editor(); },
+      add: async () => {
+        const n = await Screens.textInput('New prize (what do they win?)', ''); if (!n) return;
+        const who = await UI.choose({ title: 'Who can get it?', options: [{ label: 'Everyone', v: 'all', cls: 'gold' }, { label: 'Kids', v: 'kids', cls: 'green' }, { label: 'Grown-ups', v: 'adults', cls: 'ghost' }] });
+        const c = await Screens.numberPad('How many tickets?', '10');
+        Store.data.customPrizes = (Store.data.customPrizes || []).concat([{ id: uid('z'), n: n.slice(0, 60), em: '🎁', cost: clamp(+c || 10, 1, 99), who }]); Store.save(); this.editor();
+      }
+    });
+  }
+};
+
+/* ---------- one-time upgrades for families who already have saved data ---------- */
+function runUpgrades() {
+  const d = Store.data; d.upgrades = d.upgrades || [];
+  const once = (id, fn) => { if (d.upgrades.includes(id)) return; try { fn(); } catch (e) { } d.upgrades.push(id); };
+  once('v2-jordy-harder', () => { const j = P('p-jordy'); if (j) j.qBoost = Math.max(1, j.qBoost || 0); });
+  once('v2-music-on', () => { d.settings.music = true; if (!d.settings.musicVolume || d.settings.musicVolume <= .35) d.settings.musicVolume = .5; });
+  once('v2-candy', () => { if (d.settings.candy == null) d.settings.candy = true; if (!d.settings.candyMax) d.settings.candyMax = 3; });
+  Store.save();
+}
+
 /* ===== showdown.js ===== */
 'use strict';
 /* =====================================================================
@@ -2646,20 +3253,36 @@ const SPACES = {
   multi: { em: '✖️', c: '#db2777', n: 'Coin Multiplier' },
   risk: { em: '🎲', c: '#b91c1c', n: 'Risk or Reward' },
   warp: { em: '🌀', c: '#0ea5e9', n: 'Surprise Shortcut' },
-  bonus: { em: '🌟', c: '#f59e0b', n: 'Bonus Round' }
+  bonus: { em: '🌟', c: '#f59e0b', n: 'Bonus Round' },
+  candy: { em: '🍬', c: '#ff5fb2', n: 'Candy Stop' }
 };
+/* board outlines (closed curves) — every theme gets its own fun-shaped path */
+const BOARD_SHAPES = {
+  football: t => [Math.cos(t), Math.sign(Math.sin(t)) * Math.pow(Math.abs(Math.sin(t)), 1.35)],
+  heart: (() => { const pts = [], R = .5, cx = .45, cy = -.35, d = Math.PI / 180; for (let a = -154; a <= 40; a += 4) pts.push([cx + R * Math.cos(a * d), cy + R * Math.sin(a * d)]); for (let k = 1; k < 10; k++) { const f = k / 10, a = [cx + R * Math.cos(40 * d), cy + R * Math.sin(40 * d)]; pts.push([a[0] * (1 - f), a[1] + (1.05 - a[1]) * f]); } pts.push([0, 1.05]); const right = pts.slice(); for (let i = right.length - 2; i >= 1; i--) pts.push([-right[i][0], right[i][1]]); return pts; })(),
+  star: t => { const r = 1 + .2 * Math.cos(5 * t); return [r * Math.cos(t - Math.PI / 2), r * Math.sin(t - Math.PI / 2)]; },
+  clover: t => { const r = 1 + .26 * Math.cos(3 * t); return [r * Math.cos(t + Math.PI / 2), r * Math.sin(t + Math.PI / 2)]; },
+  flower: t => { const r = 1 + .17 * Math.cos(4 * t + Math.PI / 4); return [r * Math.cos(t), r * Math.sin(t)]; },
+  peanut: t => { const r = 1 + .3 * Math.cos(2 * t); return [r * Math.cos(t), r * Math.sin(t)]; },
+  wave: t => [Math.cos(t), .7 * Math.sin(t) + .24 * Math.sin(3 * t)],
+  egg: t => [Math.cos(t), .85 * Math.sin(t) * (1 + .32 * Math.cos(t))],
+  plus: [[-.38, -1], [.38, -1], [.38, -.38], [1, -.38], [1, .38], [.38, .38], [.38, 1], [-.38, 1], [-.38, .38], [-1, .38], [-1, -.38], [-.38, -.38]],
+  tree: [[0, -1], [.5, -.42], [.3, -.36], [.76, .2], [.5, .27], [.95, .72], [.85, .86], [-.85, .86], [-.95, .72], [-.5, .27], [-.76, .2], [-.3, -.36], [-.5, -.42]],
+  blob: null
+};
+const BOARD_SHAPE_NAMES = { football: 'Football Field Loop', heart: 'Sweetheart Loop', star: 'Superstar', clover: 'Dino Footprint', flower: 'Flower Path', peanut: 'Peanut Path', wave: 'Wavy Track', egg: 'Golden Egg', plus: 'Block Cross', tree: 'Christmas Tree', blob: 'Island Trail' };
 const BOARDS = {
-  lambeau: { n: 'Lambeau Lane', bg: 'radial-gradient(circle at 50% 50%,#2f8a46,#0e3b24)', deco: ['🏈', '🧀', '📣', '🏟️'], boss: ['The Bear Blitz', '🐻'], cats: ['packers', 'nfl'] },
-  mushroom: { n: 'Mushroom Meadow', bg: 'radial-gradient(circle at 50% 40%,#4ade80,#14532d)', deco: ['🍄', '🌼', '☁️', '🪙'], boss: ['Big Bad Bullfrog', '🐸'], cats: ['mario'] },
-  blocks: { n: 'Block Canyon', bg: 'repeating-conic-gradient(#5b4a3a 0 25%,#4a3b2d 0 50%) 0 0/3rem 3rem', deco: ['⛏️', '🌲', '💎', '🐑'], boss: ['The Creep King', '💥'], cats: ['minecraft'] },
-  hero: { n: 'Hero City', bg: 'radial-gradient(circle at 50% 30%,#1e40af,#0b1026)', deco: ['🏙️', '⚡', '🛡️', '🦸'], boss: ['Dr. Doomsday', '🦹'], cats: ['marvel', 'movies'] },
-  candy: { n: 'Candy Kingdom', bg: 'radial-gradient(circle at 50% 50%,#f9a8d4,#9d174d)', deco: ['🍭', '🍩', '🧁', '🍬'], boss: ['The Sour Monster', '🍋'], cats: ['food'] },
-  winter: { n: 'Christmas Village', bg: 'radial-gradient(circle at 50% 30%,#93c5fd,#1e3a8a)', deco: ['🎄', '⛄', '🎁', '❄️'], boss: ['The Abominable Snowbeast', '❄️'], cats: ['christmas'] },
-  island: { n: 'Battle Island', bg: 'radial-gradient(circle at 50% 50%,#38bdf8,#075985)', deco: ['🏝️', '🪂', '🦙', '🌴'], boss: ['The Storm King', '🌪️'], cats: ['fortnite'] },
-  spooky: { n: 'Haunted Mansion', bg: 'radial-gradient(circle at 50% 40%,#5b21b6,#0f0a1f)', deco: ['👻', '🕸️', '🎃', '🦇'], boss: ['Count Cobweb', '🧛'], cats: ['holidays'] },
-  dino: { n: 'Jurassic Jungle', bg: 'radial-gradient(circle at 50% 50%,#65a30d,#1a2e05)', deco: ['🦕', '🌿', '🌋', '🥚'], boss: ['Rexy the Rampager', '🦖'], cats: ['dinos', 'animals'] },
-  farm: { n: "Super Chicken's Farm", bg: 'radial-gradient(circle at 50% 45%,#facc15,#7c2d12)', deco: ['🐔', '🌽', '🚜', '🥚'], boss: ['Farmer McStruddle', '🧑‍🌾'], cats: ['family', 'animals'] },
-  space: { n: 'Space Station', bg: 'radial-gradient(circle at 50% 50%,#312e81,#020617)', deco: ['🪐', '⭐', '🛸', '🌙'], boss: ['The Moon Monster', '👽'], cats: ['space', 'science'] }
+  lambeau: { n: 'Lambeau Lane', bg: 'radial-gradient(circle at 50% 50%,#2f8a46,#0e3b24)', deco: ['🏈', '🧀', '📣', '🏟️'], boss: ['The Bear Blitz', '🐻'], shapes: ['football', 'wave'], cats: ['packers', 'nfl'] },
+  mushroom: { n: 'Mushroom Meadow', bg: 'radial-gradient(circle at 50% 40%,#4ade80,#14532d)', deco: ['🍄', '🌼', '☁️', '🪙'], boss: ['Big Bad Bullfrog', '🐸'], shapes: ['flower', 'blob'], cats: ['mario'] },
+  blocks: { n: 'Block Canyon', bg: 'repeating-conic-gradient(#5b4a3a 0 25%,#4a3b2d 0 50%) 0 0/3rem 3rem', deco: ['⛏️', '🌲', '💎', '🐑'], boss: ['The Creep King', '💥'], shapes: ['plus', 'blob'], cats: ['minecraft'] },
+  hero: { n: 'Hero City', bg: 'radial-gradient(circle at 50% 30%,#1e40af,#0b1026)', deco: ['🏙️', '⚡', '🛡️', '🦸'], boss: ['Dr. Doomsday', '🦹'], shapes: ['star', 'wave'], cats: ['marvel', 'movies'] },
+  candy: { n: 'Candy Kingdom', bg: 'radial-gradient(circle at 50% 50%,#f9a8d4,#9d174d)', deco: ['🍭', '🍩', '🧁', '🍬'], boss: ['The Sour Monster', '🍋'], shapes: ['heart', 'flower'], cats: ['food'] },
+  winter: { n: 'Christmas Village', bg: 'radial-gradient(circle at 50% 30%,#93c5fd,#1e3a8a)', deco: ['🎄', '⛄', '🎁', '❄️'], boss: ['The Abominable Snowbeast', '❄️'], shapes: ['star', 'flower'], cats: ['christmas'] },
+  island: { n: 'Battle Island', bg: 'radial-gradient(circle at 50% 50%,#38bdf8,#075985)', deco: ['🏝️', '🪂', '🦙', '🌴'], boss: ['The Storm King', '🌪️'], shapes: ['blob', 'clover'], cats: ['fortnite'] },
+  spooky: { n: 'Haunted Mansion', bg: 'radial-gradient(circle at 50% 40%,#5b21b6,#0f0a1f)', deco: ['👻', '🕸️', '🎃', '🦇'], boss: ['Count Cobweb', '🧛'], shapes: ['peanut', 'blob'], cats: ['holidays'] },
+  dino: { n: 'Jurassic Jungle', bg: 'radial-gradient(circle at 50% 50%,#65a30d,#1a2e05)', deco: ['🦕', '🌿', '🌋', '🥚'], boss: ['Rexy the Rampager', '🦖'], shapes: ['clover', 'egg'], cats: ['dinos', 'animals'] },
+  farm: { n: "Super Chicken's Farm", bg: 'radial-gradient(circle at 50% 45%,#facc15,#7c2d12)', deco: ['🐔', '🌽', '🚜', '🥚'], boss: ['Farmer McStruddle', '🧑‍🌾'], shapes: ['egg', 'heart'], cats: ['family', 'animals'] },
+  space: { n: 'Space Station', bg: 'radial-gradient(circle at 50% 50%,#312e81,#020617)', deco: ['🪐', '⭐', '🛸', '🌙'], boss: ['The Moon Monster', '👽'], shapes: ['star', 'peanut'], cats: ['space', 'science'] }
 };
 const ITEMS = {
   dbl: { n: 'Double Dice', em: '🎲', d: 'Roll two dice this turn' },
@@ -2674,7 +3297,74 @@ const STAR_COST = 20;
 const SD = {
   S: null, el: null,
   /* ---------- procedural board ---------- */
-  genBoard(seed, cfg) {
+  /* v2 boards: a winding closed path in a theme shape, with curvy gold shortcuts across it */
+  genBoard(seed, cfg, theme) {
+    RNG.seed(seed);
+    const A = 1.7, SP = .118, th = BOARDS[theme] || {};
+    const first = RNG.pick(th.shapes || ['wave']), order = [first].concat((th.shapes || []).filter(x => x !== first), ['wave']);
+    let shape, pts, N, sp, per, cum, nodes;
+    for (shape of order) {
+    // 1. dense outline in unit space
+    pts = []; let def = BOARD_SHAPES[shape];
+    if (shape === 'blob') { const k = [2, 3, 4, 5].map(n => [n, RNG.r() * .14 + .03, RNG.r() * 6.28]); def = t => { const r = 1 + k.reduce((a, [n, amp, ph]) => a + amp * Math.cos(n * t + ph), 0); return [r * Math.cos(t), r * Math.sin(t)]; }; }
+    if (Array.isArray(def) && def.length <= 30) for (let it = 0; it < 3; it++) { const o = []; def.forEach((a, i) => { const b = def[(i + 1) % def.length]; o.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); }); def = o; }
+    if (Array.isArray(def)) { const sub = def.length > 30 ? 8 : 60; for (let i = 0; i < def.length; i++) { const a = def[i], b = def[(i + 1) % def.length]; for (let j = 0; j < sub; j++) pts.push([a[0] + (b[0] - a[0]) * j / sub, a[1] + (b[1] - a[1]) * j / sub]); } }
+    else for (let i = 0; i < 1600; i++) pts.push(def(i / 1600 * Math.PI * 2));
+    // 2. fit into the board (aspect space: width A, height 1), mild stretch to fill
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const BW = A * .9, BH = .84, sc = Math.min(BW / (x1 - x0), BH / (y1 - y0)), kx = Math.min(1.45, BW / ((x1 - x0) * sc)), ky = Math.min(1.25, BH / ((y1 - y0) * sc));
+    pts = pts.map(([x, y]) => [A / 2 + (x - (x0 + x1) / 2) * sc * kx, .5 + (y - (y0 + y1) / 2) * sc * ky]);
+    // 3. space the stops evenly along the path
+    cum = [0]; for (let i = 1; i <= pts.length; i++) { const a = pts[i - 1], b = pts[i % pts.length]; cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    per = cum[pts.length]; N = clamp(Math.round(per / SP), 24, 34); sp = per / N;
+    const off = RNG.r() * per, at = d => { d = ((d % per) + per) % per; let i = 1; while (cum[i] < d) i++; const a = pts[i - 1], b = pts[i % pts.length], f = (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+    // start at the bottom-most point so it always reads well
+    let best = 0; for (let i = 0; i < 48; i++) { const q = at(i / 48 * per); if (q[1] > at(best)[1] + .001) best = i / 48 * per; }
+    nodes = []; for (let i = 0; i < N; i++) { const [x, y] = at(best + i * sp); nodes.push({ i, x, y, next: [(i + 1) % N] }); }
+    let tight = false; for (let a = 0; a < N; a++) { const b = nodes[(a + 1) % N]; if (Math.hypot(nodes[a].x - b.x, nodes[a].y - b.y) < sp * .78) { tight = true; break; } }
+    for (let a = 0; a < N && !tight; a++) for (let b = a + 2; b < N; b++) if ((a || b !== N - 1) && Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y) < sp * .8) { tight = true; break; }
+    if (!tight) break;
+    }
+    const inside = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const far = (x, y, list, d) => list.every(n => Math.hypot(n.x - x, n.y - y) >= d);
+    const cx = sum(nodes.map(n => n.x)) / N, cy = sum(nodes.map(n => n.y)) / N;
+    // 4. one or two curvy shortcuts that cut across the middle
+    const want = RNG.pick([1, 2, 2]); let made = 0; const arcs = [];
+    for (let tries = 0; tries < 400 && made < want; tries++) {
+      const i = RNG.int(2, N - 3), k = RNG.int(Math.round(N / 4.5), Math.round(N / 2.2)), j = (i + k) % N; if (j < 2) continue;
+      const a = nodes[i], b = nodes[j]; if (a.fork || b.fork || nodes.some(n => n.next.includes(j) && n.i !== (j - 1 + N) % N)) continue;
+      const inArc = (x, s0, e0) => ((x - s0 + N) % N) > 0 && ((x - s0 + N) % N) < ((e0 - s0 + N) % N);
+      if (arcs.some(([s0, e0]) => (inArc(i, s0, e0) !== inArc(j, s0, e0)) || i === s0 || j === e0 || i === e0 || j === s0)) continue;
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, bend = .25 + RNG.r() * .3, qx = mx + (cx - mx) * bend, qy = my + (cy - my) * bend;
+      const len = Math.hypot(qx - a.x, qy - a.y) + Math.hypot(b.x - qx, b.y - qy), m = Math.round(len / sp) - 1;
+      if (m < 2 || m >= k - 2) continue;
+      const cand = []; let ok = true;
+      for (let s = 1; s <= m; s++) { const t = s / (m + 1), x = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * qx + t * t * b.x, y = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * qy + t * t * b.y; if (!inside(x, y) || !far(x, y, nodes, sp * .82) || !far(x, y, cand, sp * .82)) { ok = false; break; } cand.push({ x, y }); }
+      if (!ok) continue;
+      let prev = i; cand.forEach(c => { const n = { i: nodes.length, x: c.x, y: c.y, next: [], risky: true }; nodes.push(n); nodes[prev].next.push(n.i); prev = n.i; });
+      nodes[prev].next = [j]; a.fork = true; made++; arcs.push([i, j]);
+    }
+    // 5. space types
+    const w = cfg.weights;
+    nodes.forEach((n, i) => {
+      if (i === 0) { n.t = 'start'; return; }
+      if (n.next.length > 1) { n.t = 'coin'; n.fork = true; return; }
+      n.t = RNG.weighted(n.risky ? w.risky : w.main) || 'coin';
+    });
+    const risky = nodes.filter(n => n.risky); if (risky.length && !risky.some(n => n.t === 'boss') && w.risky.boss) RNG.pick(risky).t = 'boss';
+    for (let i = 2; i < N; i++) if (nodes[i].t === nodes[i - 1].t && nodes[i].t !== 'coin' && RNG.chance(.6)) nodes[i].t = 'coin';
+    if (cfg.candy) { const c1 = RNG.int(Math.round(N * .2), Math.round(N * .4)), c2 = c1 + Math.round(N / 2); [c1, c2].forEach(c => { for (let k = 0; k < N; k++) { const n = nodes[(c + k) % N]; if (n.i && !n.fork && n.t !== 'candy' && !nodes.some(m => m.next.length > 1 && m.next.includes(n.i))) { n.t = 'candy'; break; } } }); }
+    // 6. scenery, kept clear of the path
+    const deco = [];
+    for (let tries = 0; tries < 300 && deco.length < 14; tries++) { const x = .04 * A + RNG.r() * .92 * A, y = .06 + RNG.r() * .88; if (far(x, y, nodes, sp * .95) && far(x, y, deco.map(d => ({ x: d[0], y: d[1] })), .17)) deco.push([x, y, RNG.int(0, 3)]); }
+    // to fractions of the board
+    nodes.forEach(n => { n.x = +(n.x / A).toFixed(4); n.y = +n.y.toFixed(4); });
+    const board = { v: 2, shape, W: 11, H: 6, nodes, deco: deco.map(([x, y, k]) => [+(x / A).toFixed(4), +y.toFixed(4), k]), star: 0, mainN: N };
+    board.star = this.newStarSpot(board, 0);
+    RNG.seed(null);
+    return board;
+  },
+  genBoardV1(seed, cfg) {
     RNG.seed(seed);
     const W = RNG.int(9, 12), H = RNG.int(5, 6), nodes = [], idx = {};
     const add = (x, y, extra = {}) => { const i = nodes.length; nodes.push(Object.assign({ i, x, y, next: [] }, extra)); idx[x + ',' + y] = i; return i; };
@@ -2705,7 +3395,7 @@ const SD = {
     RNG.seed(null);
     return board;
   },
-  newStarSpot(b, avoid) { const cand = b.nodes.filter(n => n.i !== 0 && n.i !== avoid && !n.fork && Math.abs(n.i - avoid) > 3); return RNG.pick(cand).i; },
+  newStarSpot(b, avoid) { const cand = b.nodes.filter(n => n.i !== 0 && n.i !== avoid && !n.fork && n.t !== 'candy' && Math.abs(n.i - avoid) > 3); return RNG.pick(cand).i; },
   weights(cfg) {
     const t = cfg.trivia, ph = cfg.physical ? 1 : 0, mg = cfg.minis, ch = cfg.chaos;
     return {
@@ -2717,10 +3407,10 @@ const SD = {
   newGame(cfg) {
     const seed = cfg.seed || RNG.newSeed();
     const theme = cfg.theme === 'random' || !BOARDS[cfg.theme] ? RNG.pick(Object.keys(BOARDS)) : cfg.theme;
-    cfg.weights = this.weights(cfg);
+    cfg.weights = this.weights(cfg); if (cfg.candy == null) cfg.candy = Store.s.candy !== false;
     const S = {
       mode: 'showdown', v: 1, seed, theme, cfg, round: 1, turn: 0, rounds: cfg.rounds, roundStarted: false, roundMG: 0, last3: false, halfLast: null,
-      order: RNG.shuffle(cfg.players), board: this.genBoard(seed, cfg), players: {}, log: []
+      order: RNG.shuffle(cfg.players), board: this.genBoard(seed, cfg, theme), players: {}, log: []
     };
     if (cfg.teams) {
       // team mode: interleave turns A1, B1, A2, B2… and share one coin & star bank per team
@@ -2745,11 +3435,31 @@ const SD = {
   teamOf(pid) { const S = this.S; return S.teams ? S.teams[S.players[pid].team] : null; },
   save() { const S = this.S; if (!S) return; Saved.put('showdown', S, `Ultimate Showdown · Round ${S.round}/${S.rounds} · ${BOARDS[S.theme].n}`); },
   /* ---------- rendering ---------- */
+  pos(n) { const B = this.S.board; return B.v === 2 ? { x: n.x * 100, y: n.y * 100 } : { x: (n.x + .5) / B.W * 100, y: (n.y + .5) / B.H * 100 }; },
+  /* smooth Catmull-Rom roads (stroke widths are set in pixels on resize) */
+  roads(B) {
+    const P2 = n => [n.x * 100, n.y * 100];
+    const curve = (pts, closed) => {
+      const n = pts.length, g = i => closed ? pts[(i + n) % n] : pts[clamp(i, 0, n - 1)];
+      let d = `M${g(0)[0].toFixed(2)},${g(0)[1].toFixed(2)}`;
+      for (let i = 0; i < (closed ? n : n - 1); i++) {
+        const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += ` C${c1[0].toFixed(2)},${c1[1].toFixed(2)} ${c2[0].toFixed(2)},${c2[1].toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`;
+      }
+      return d + (closed ? 'Z' : '');
+    };
+    const main = curve(B.nodes.slice(0, B.mainN).map(P2), true);
+    const cuts = B.nodes.filter(n => n.fork).map(f => { const seq = [f]; let c = B.nodes[f.next[1]]; while (c && c.risky) { seq.push(c); c = B.nodes[c.next[0]]; } if (c) seq.push(c); return curve(seq.map(P2), false); });
+    const ve = 'vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+    return cuts.map(d => `<path d="${d}" ${ve} stroke="rgba(0,0,0,.35)" data-road="0.78"/><path d="${d}" ${ve} stroke="rgba(255,198,43,.55)" data-road="0.6"/><path d="${d}" ${ve} stroke="#fff3c4" stroke-opacity=".9" stroke-dasharray="6 9" data-road="0.12"/>`).join('')
+      + `<path d="${main}" ${ve} stroke="rgba(0,0,0,.38)" data-road="1.22"/><path d="${main}" ${ve} stroke="rgba(255,255,255,.28)" data-road="1.02"/><path d="${main}" ${ve} stroke="rgba(255,255,255,.55)" stroke-dasharray="2 10" data-road="0.1"/>`;
+  },
   build() {
     const S = this.S, B = S.board, th = BOARDS[S.theme];
     document.body.classList.toggle('theme-xmas', S.theme === 'winter');
     const scr = UI.screen(`
-      <div class="topbar"><button class="icon-btn" data-a="pause">⏸</button><h1 class="chrome" style="font-size:1.7rem">Ultimate Family Showdown</h1><span class="pill">${esc(th.n)} · Board #${S.seed}</span></div>
+      <div class="topbar"><button class="icon-btn" data-a="pause">⏸</button><h1 class="chrome" style="font-size:1.7rem">Ultimate Family Showdown</h1><span class="pill">${esc(th.n)}${B.v === 2 ? ' · ' + esc(BOARD_SHAPE_NAMES[B.shape] || '') : ''} · Board #${S.seed}</span></div>
       <div class="sd">
         <div class="boardwrap" style="--boardbg:${th.bg};background:${th.bg}"><div class="board" data-board></div></div>
         <div class="side"><div class="roundtag" data-round></div><div data-scores style="display:flex;flex-direction:column;gap:.4rem"></div><div data-act></div><div class="log" data-log></div></div>
@@ -2757,15 +3467,21 @@ const SD = {
     this.el = scr;
     bind(scr, { pause: () => pauseMenu(() => this.save()) });
     const bd = $('[data-board]', scr);
-    const pos = n => ({ x: (n.x + .5) / B.W * 100, y: (n.y + .5) / B.H * 100 });
+    const pos = n => this.pos(n);
     let lines = '';
-    B.nodes.forEach(n => n.next.forEach(j => { const a = pos(n), b = pos(B.nodes[j]); lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${B.nodes[j].risky || n.risky ? '#ffc62b' : 'rgba(255,255,255,.55)'}" stroke-width="${B.nodes[j].risky || n.risky ? .9 : 1.3}" stroke-dasharray="${B.nodes[j].risky ? '2 1.4' : ''}" stroke-linecap="round"/>`; }));
+    if (B.v === 2) lines = this.roads(B);
+    else B.nodes.forEach(n => n.next.forEach(j => { const a = pos(n), b = pos(B.nodes[j]); lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${B.nodes[j].risky || n.risky ? '#ffc62b' : 'rgba(255,255,255,.55)'}" stroke-width="${B.nodes[j].risky || n.risky ? .9 : 1.3}" stroke-dasharray="${B.nodes[j].risky ? '2 1.4' : ''}" stroke-linecap="round"/>`; }));
     bd.innerHTML = `<svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>
-      ${B.deco.map(([x, y, k]) => `<div class="deco" style="left:${(x + .5) / B.W * 100}%;top:${(y + .5) / B.H * 100}%">${th.deco[k]}</div>`).join('')}
-      ${B.nodes.map(n => { const p = pos(n), sp = SPACES[n.t]; return `<div class="sp ${n.t === 'start' ? 'start' : ''}" data-n="${n.i}" style="left:${p.x}%;top:${p.y}%;--sc:${sp.c}">${n.t === 'multi' ? '×2' : sp.em}</div>`; }).join('')}
-      ${S.order.map(pid => { const p = P(pid); return `<div class="tok" data-tok="${pid}">${avatarHTML(p)}</div>`; }).join('')}
+      ${B.deco.map(([x, y, k]) => { const q = this.pos({ x, y }); return `<div class="deco" style="left:${q.x}%;top:${q.y}%">${th.deco[k]}</div>`; }).join('')}
+      ${B.nodes.map(n => { const p = pos(n), sp = SPACES[n.t]; return `<div class="sp ${n.t === 'start' ? 'start' : ''} ${n.t === 'candy' ? 'candy' : ''}" data-n="${n.i}" style="left:${p.x}%;top:${p.y}%;--sc:${sp.c}">${n.t === 'multi' ? '×2' : sp.em}</div>`; }).join('')}
+      ${S.order.map(pid => { const p = P(pid); return `<div class="tok" data-tok="${pid}">${Pieces.html(p)}</div>`; }).join('')}
       <div class="center" data-center></div>`;
-    const size = () => { const r = bd.getBoundingClientRect(); bd.style.setProperty('--cs', Math.max(18, Math.min(r.width / B.W, r.height / B.H) * .8) + 'px'); };
+    const size = () => {
+      const r = bd.getBoundingClientRect(); let cs = Math.max(18, Math.min(r.width / B.W, r.height / B.H) * .8);
+      if (B.v === 2) { let m = 1e9; B.nodes.forEach(n => n.next.forEach(j => { const b = B.nodes[j]; m = Math.min(m, Math.hypot((n.x - b.x) * r.width, (n.y - b.y) * r.height)); })); cs = clamp(m * .84, 18, r.height / 6); }
+      bd.style.setProperty('--cs', cs + 'px');
+      $$('[data-road]', bd).forEach(pth => pth.setAttribute('stroke-width', cs * +pth.dataset.road));
+    };
     size(); if (this.ro) this.ro.disconnect(); this.ro = new ResizeObserver(size); this.ro.observe(bd);
     this.update();
   },
@@ -2776,7 +3492,7 @@ const SD = {
     const byNode = {}; S.order.forEach(pid => { const n = S.players[pid].node; (byNode[n] = byNode[n] || []).push(pid); });
     S.order.forEach(pid => {
       const n = B.nodes[S.players[pid].node], grp = byNode[n.i], k = grp.indexOf(pid), off = (k - (grp.length - 1) / 2) * 1.6;
-      const t = $(`[data-tok="${pid}"]`, el); t.style.left = `calc(${(n.x + .5) / B.W * 100}% + ${off}rem)`; t.style.top = `calc(${(n.y + .5) / B.H * 100}% - ${k % 2 * .5}rem)`; t.classList.toggle('act', pid === S.active);
+      const t = $(`[data-tok="${pid}"]`, el), q = this.pos(n); t.style.left = `calc(${q.x}% + ${off}rem)`; t.style.top = `calc(${q.y}% - ${k % 2 * .5}rem)`; t.classList.toggle('act', pid === S.active);
     });
     $('[data-round]', el).innerHTML = S.final ? '🏆 FINAL SHOWDOWN' : `Round ${Math.min(S.round, S.rounds)} of ${S.rounds}${S.last3 ? ' · 🔥 LAST TURNS' : ''}`;
     const rk = this.rank();
@@ -2921,6 +3637,7 @@ const SD = {
   },
   events: {
     async start(pid) { this.give(pid, 5, 'landed on Start'); },
+    async candy(pid) { const got = await Candy.give(pid, 'Candy Stop on the Showdown board'); this.give(pid, got ? 3 : 8, got ? 'Candy Stop bonus' : 'Candy Stop (candy limit reached)'); await Session.sleep(300); },
     async coin(pid) { this.give(pid, this.S.last3 ? 6 : 3, this.S.last3 ? 'double coins in the last turns!' : 'blue space'); await Session.sleep(500); },
     async unlucky(pid) { this.give(pid, -3, 'red space'); await Session.sleep(500); },
     async trivia(pid, p, ps) {
@@ -4133,6 +4850,9 @@ const BR_ZONES = [
   { n: 'Mushroom Marsh', em: '🍄' }, { n: 'Lambeau Lagoon', em: '🧀' }, { n: 'Chicken Coop Cove', em: '🐔' }
 ];
 const BR_RING = [2, 1, 2, 1, 0, 1, 2, 1, 2];
+/* organic island layout: where each spot sits on the map (percent) and its blob shape */
+const BR_POS = [[25, 24], [50, 13], [75, 24], [13, 50], [50, 50], [87, 50], [25, 76], [50, 87], [75, 76]];
+const BR_BLOB = ['46% 54% 50% 50%/52% 44% 56% 48%', '58% 42% 46% 54%/50% 56% 44% 50%', '50% 50% 42% 58%/46% 52% 48% 54%', '54% 46% 56% 44%/48% 50% 50% 52%', '50%', '44% 56% 50% 50%/56% 46% 54% 44%', '52% 48% 58% 42%/50% 44% 56% 50%', '46% 54% 44% 56%/54% 50% 50% 46%', '56% 44% 50% 50%/44% 54% 46% 56%'];
 const BR_ITEMS = {
   bandage: { n: 'Bandages', em: '🩹', d: '+25 energy' },
   shieldp: { n: 'Shield Potion', em: '🧪', d: '+25 shield' },
@@ -4184,12 +4904,13 @@ const BR = {
     const B = this.B, el = this.el; if (!el || !el.isConnected) return;
     $('[data-info]', el).textContent = `Round ${B.round} of ${B.cfg.rounds} · ${this.alive().length} left · 🌪️ ${['Calm', 'Storm 1', 'Storm 2', 'FINAL'][B.storm]}`;
     const warn = this.nextWarn(), act = B.active;
-    $('[data-map]', el).innerHTML = BR_ZONES.map((z, i) => {
+    let roads = ''; for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) if (BRR.adj(a, b)) { const [x1, y1] = BR_POS[a], [x2, y2] = BR_POS[b], diag = a % 3 !== b % 3 && Math.floor(a / 3) !== Math.floor(b / 3); roads += `<path d="M${x1},${y1} Q${(x1 + x2) / 2 + (y2 - y1) * .12},${(y1 + y2) / 2 - (x2 - x1) * .12} ${x2},${y2}" fill="none" stroke="${diag ? 'rgba(255,255,255,.28)' : 'rgba(253,230,138,.75)'}" stroke-width="${diag ? .8 : 2.2}" stroke-dasharray="${diag ? '1.5 2' : ''}" stroke-linecap="round"/>`; }
+    $('[data-map]', el).innerHTML = `<svg class="brroads" viewBox="0 0 100 100">${roads}</svg>` + BR_ZONES.map((z, i) => {
       const here = B.order.filter(p => B.players[p].z === i);
       const st = BRR.stormed(B.storm, i), wn = warn.includes(i), sel = this.selectable && this.selectable.includes(i);
-      return `<button class="zone ${st ? 'storm' : ''} ${wn ? 'warn' : ''} ${sel ? 'sel' : ''} ${act && B.players[act] && B.players[act].z === i ? 'mine' : ''}" data-z="${i}" ${sel ? '' : 'tabindex="-1"'}>
+      return `<button class="zone ${st ? 'storm' : ''} ${wn ? 'warn' : ''} ${sel ? 'sel' : ''} ${act && B.players[act] && B.players[act].z === i ? 'mine' : ''}" data-z="${i}" ${sel ? '' : 'tabindex="-1"'} style="left:${BR_POS[i][0]}%;top:${BR_POS[i][1]}%;border-radius:${BR_BLOB[i]}">
         <span class="zem">${z.em}</span><span class="zn">${esc(z.n)}</span>${B.drop && B.drop.z === i ? '<span class="zdrop">🪂📦</span>' : ''}${wn ? '<span class="zwarn">⚠️ STORM NEXT</span>' : ''}
-        <span class="ztok">${here.map(p => `<span class="${B.players[p].out ? 'ko' : ''} ${p === act ? 'act' : ''}">${avatarHTML(P(p))}</span>`).join('')}</span></button>`;
+        <span class="ztok">${here.map(p => `<span class="${B.players[p].out ? 'ko' : ''} ${p === act ? 'act' : ''}">${Pieces.html(P(p))}</span>`).join('')}</span></button>`;
     }).join('');
     $('[data-plist]', el).innerHTML = B.order.map(pid => {
       const p = P(pid), ps = B.players[pid], t = B.teams ? B.teams[ps.team] : null;
@@ -4287,7 +5008,7 @@ const BR = {
     if (B.drop && B.drop.z === ps.z) {
       B.drop = null; Sound.sfx('fanfare'); FX.confetti(120, { colors: ['#ffd34d', '#fff', '#8b5cff'] });
       await UI.card({ icon: '🪂📦', title: 'SUPPLY DROP!', html: `${esc(p.name)} grabs the legendary loot: <b>🦙 Golden Llama Shield</b> (+50 shield) <b>and</b> a full heal!`, ms: 4000 });
-      BRR.heal(ps, 100, 50); this.log(`📦 ${p.name} got the supply drop!`); this.render(); return;
+      BRR.heal(ps, 100, 50); this.log(`📦 ${p.name} got the supply drop!`); this.render(); await Candy.give(pid, 'Supply drop treat'); return;
     }
     await UI.card({ icon: '🧰', title: 'Chest found!', html: 'Win the challenge to unlock <b>rare</b> loot!', ms: 1600, btn: 'Open it!' });
     let ok;
@@ -4431,7 +5152,7 @@ const TY_SPACES = [
   { k: 'prop', n: 'Teddy Bear Trail', em: '🧸', g: 'lblue', price: 100, rent: 6 }, { k: 'prop', n: 'Board Game Blvd', em: '🎲', g: 'lblue', price: 120, rent: 8 },
   { k: 'prop', n: 'Peeps Place', em: '🐥', g: 'pink', price: 140, rent: 10 }, { k: 'prop', n: 'Cupcake Court', em: '🧁', g: 'pink', price: 140, rent: 10 }, { k: 'prop', n: 'Hershey Highway', em: '🍫', g: 'pink', price: 160, rent: 12 },
   { k: 'prop', n: 'Creeper Caves', em: '💥', g: 'orange', price: 180, rent: 14 }, { k: 'prop', n: 'Diamond Depot', em: '💎', g: 'orange', price: 180, rent: 14 },
-  { k: 'snack', n: 'Free Snack Bar', em: '🍕' },
+  { k: 'snack', n: 'Free Snack Bar + Candy!', em: '🍬' },
   { k: 'prop', n: 'Nether Gate', em: '🌋', g: 'orange', price: 200, rent: 16 }, { k: 'surprise', n: 'Surprise!', em: '❓' },
   { k: 'prop', n: 'Kart Canyon', em: '🏎️', g: 'red', price: 220, rent: 18 }, { k: 'prop', n: 'Rainbow Ramp', em: '🌈', g: 'red', price: 220, rent: 18 }, { k: 'prop', n: 'Star Castle', em: '⭐', g: 'red', price: 240, rent: 20 },
   { k: 'bus', n: 'Battle Bus South', em: '🚌', price: 200 }, { k: 'prop', n: 'Super Suit Square', em: '🦸', g: 'yellow', price: 260, rent: 22 },
@@ -4504,9 +5225,10 @@ const TY = {
     const T = this.T, el = this.el; if (!el || !el.isConnected) return;
     $('[data-info]', el).textContent = `Round ${T.round}${T.cfg.rounds ? ' of ' + T.cfg.rounds : ''} · 🍿 pot ${this.money(T.pot)}`;
     const bd = $('[data-board]', el);
+    const cur = this.active()[this.turnIdx()];
     let html = TY_SPACES.map((s, i) => {
       const [x, y] = this.cell(i), o = T.own[i], g = s.g ? TY_GROUPS[s.g] : null, corner = i % 8 === 0;
-      const toks = T.order.filter(pid => !T.players[pid].out && T.players[pid].pos === i).map(pid => `<span class="av" style="--pc:${P(pid).color};width:1.25rem;height:1.25rem;font-size:.8rem;margin:-.15rem">${P(pid).avatar}</span>`).join('');
+      const toks = T.order.filter(pid => !T.players[pid].out && T.players[pid].pos === i).map(pid => `<span class="tytok ${pid === cur ? 'act' : ''}">${Pieces.html(P(pid))}</span>`).join('');
       const own = o ? `<div style="position:absolute;right:1px;top:1px;width:.6rem;height:.6rem;border-radius:50%;background:${P(o.owner).color};box-shadow:0 0 0 1px #fff"></div>` : '';
       const hs = o && o.houses ? `<div style="font-size:.45rem;line-height:1">${o.houses === 5 ? '🏨' : '🏠'.repeat(o.houses)}</div>` : '';
       return `<div style="grid-column:${x + 1};grid-row:${y + 1};position:relative;background:${o && o.mort ? '#9ca3af' : '#fdf6e3'};color:#222;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;${T.hl === i ? 'box-shadow:inset 0 0 0 3px #ff3d7f;' : ''}">
@@ -4635,7 +5357,7 @@ const TY = {
       await UI.card({ icon: '💰', title: `Rent: ${this.money(r)}`, html: `${esc(p.name)} pays <b>${esc(P(o.owner).name)}</b> for ${s.em} ${esc(s.n)}${o.houses ? ` (${o.houses === 5 ? 'hotel' : o.houses + ' house' + (o.houses > 1 ? 's' : '')})` : ''}`, ms: 2800 });
       this.pay(pid, r, o.owner, 'rent');
     } else if (s.k === 'tax') { await UI.card({ icon: s.em, title: s.n, html: `Pay ${this.money(s.amt)} into the Free Snack Bar pot!`, ms: 2500 }); this.pay(pid, s.amt, 'pot', 'tax'); }
-    else if (s.k === 'snack') { const pot = T.pot; if (pot) { Sound.sfx('fanfare'); FX.confetti(120); await UI.card({ icon: '🍕', title: 'FREE SNACK BAR!', html: `${esc(p.name)} grabs the whole pot: ${this.money(pot)}!`, ms: 3000 }); this.gain(pid, pot, 'snack bar pot'); T.pot = 0; } }
+    else if (s.k === 'snack') { const pot = T.pot; if (pot) { Sound.sfx('fanfare'); FX.confetti(120); await UI.card({ icon: '🍕', title: 'FREE SNACK BAR!', html: `${esc(p.name)} grabs the whole pot: ${this.money(pot)}!`, ms: 3000 }); this.gain(pid, pot, 'snack bar pot'); T.pot = 0; }  await Candy.give(pid, 'Free Snack Bar treat'); }
     else if (s.k === 'gotojail') await this.toJail(pid, 'Go to Timeout!');
     else if (s.k === 'surprise' || s.k === 'chest') await this.drawCard(pid, s.k === 'surprise' ? 's' : 'c', dice);
     this.render();
@@ -4757,7 +5479,7 @@ function addGuest() {
 /* ---------- HOME ---------- */
 const Home = {
   show() {
-    Game.quit(); document.body.classList.remove('theme-field'); Seasonal.apply();
+    Game.quit(); document.body.classList.remove('theme-field'); Seasonal.apply(); Music.play('menu');
     const sv = Saved.get(), night = Night.get(), st = Night.standings();
     const m = Seasonal.month(), xmas = Seasonal.isXmas();
     const T = (id, nm, em, ds, bg, cls = '', badge = '') => `<button class="tile ${cls}" data-a="go" data-v="${id}" style="--tbg:${bg}">${badge ? `<span class="badge">${badge}</span>` : ''}<span class="em">${em}</span><span class="nm">${nm}</span><span class="ds">${ds}</span></button>`;
@@ -4768,6 +5490,7 @@ const Home = {
         <div class="marquee" style="flex:1 1 auto;max-width:none"><div class="bulbs">${bulbs}</div><div class="t1">THE</div><div class="t2 chrome">YEAGER FAMILY GAME NIGHT</div><div class="t1" style="letter-spacing:.2em">${xmas ? '🎄 HOLIDAY EDITION 🎄' : 'LIVE FROM THE LIVING ROOM'}</div></div>
         ${Photos.family() ? `<button class="polaroid" data-a="photos" title="Family photo"><img src="${Photos.family()}" alt="The Yeager family"><span class="cap">STARRING THE YEAGERS</span></button>` : `<button class="polaroid" data-a="photos" style="display:grid;place-items:center;color:#1a1060;font:400 1rem/1.1 var(--disp);text-align:center">📸<br>Add your<br>family photo<span class="cap">STARRING YOU</span></button>`}
       </div>
+      ${(() => { const d = new Date(), xm = d.getMonth() === 11 && d.getDate() <= 25 ? 25 - d.getDate() : -1; const tk = Store.data.players.filter(p => !p.guest && (p.tickets || 0) > 0); return xm >= 0 || tk.length ? `<div class="ticker">${xm > 0 ? `<span>🎄 ${xm} sleep${xm === 1 ? '' : 's'} until Christmas!</span>` : xm === 0 ? '<span>🎄 Merry Christmas!</span>' : ''}${tk.map(p => `<span>${esc(p.name)} ${p.tickets}🎟️</span>`).join('')}</div>` : ''; })()}
       ${sv ? `<div class="resume"><span style="font-size:2rem">💾</span><div class="grow"><div class="disp" style="font-size:1.2rem">Unfinished game: ${esc(sv.label || sv.mode)}</div><div class="mut" style="font-size:.85rem">Saved ${fmtAgo(sv.t)}</div></div><button class="btn green" data-a="resume">▶ Resume</button><button class="btn small ghost" data-a="discard">Discard</button></div>` : ''}
       ${night ? `<div class="resume" style="background:linear-gradient(90deg,rgba(139,92,255,.3),rgba(255,61,127,.2));box-shadow:inset 0 0 0 .12rem rgba(255,198,43,.6)"><span style="font-size:2rem">🌙</span><div class="grow"><div class="disp" style="font-size:1.1rem">Tonight: ${st.slice(0, 4).map((r, i) => `${['🥇', '🥈', '🥉', '4️⃣'][i]} ${esc(r.p.name)} ${r.pts}`).join(' · ')}</div><div class="mut" style="font-size:.8rem">${night.games.length} game${night.games.length === 1 ? '' : 's'} played</div></div><button class="btn small gold" data-a="night">👑 End night</button></div>` : ''}
       <div class="tiles">
@@ -4785,7 +5508,9 @@ const Home = {
       </div>
       <div class="sect">The Family Clubhouse</div>
       <div class="tiles">
-        ${T('nightscr', 'Game Night', '🌙', 'Standings, crown the champ, Wheel of Unfortune', 'linear-gradient(160deg,#6d28d9,#1e1b4b)')}
+        ${T('nightscr', 'Game Night', '🌙', 'Standings, crown the champ, Prize Wheel & Wheel of Unfortune', 'linear-gradient(160deg,#6d28d9,#1e1b4b)')}
+        ${T('shop', 'Prize Shop', '🎁', `Spend 🎟️ tickets on real prizes${Prizes.open().length ? ` · ${Prizes.open().length} waiting` : ''}`, 'linear-gradient(160deg,#ff3d7f,#c9a400)', '', 'NEW')}
+        ${T('howto', 'How to Play', '❔', 'Rules for every game, read out loud', 'linear-gradient(160deg,#0ea5e9,#1e3a8a)')}
         ${T('profiles', 'Player Profiles', '👨‍👩‍👦‍👦', 'Avatars, ages, levels & guests', 'linear-gradient(160deg,#0891b2,#164e63)')}
         ${T('trophies', 'Achievements', '🏅', 'Trophy room for every player', 'linear-gradient(160deg,#ca8a04,#713f12)')}
         ${T('stats', 'Statistics & Records', '📊', 'Career stats & the family record book', 'linear-gradient(160deg,#0d9488,#134e4a)')}
@@ -4816,7 +5541,7 @@ const Home = {
     UI.wipe();
     ({ royale: () => Setup.royale(), showdown: () => Setup.showdown(), football: () => Setup.football(), baseball: () => Setup.baseball(), tycoon: () => Setup.tycoon(), wildcards: () => Setup.wildcards(), gameshow: () => Setup.gameshow(), arcade: () => Setup.arcade(),
       hollywood: () => Setup.theme('hollywood'), holiday: () => Setup.theme('holiday'), creator: () => Setup.creator(), nightscr: () => NightScreen.show(), profiles: () => Screens.profiles(), trophies: () => Screens.trophies(),
-      stats: () => Screens.stats(), settings: () => Screens.settings(), soon: () => Screens.checklist() })[v]();
+      stats: () => Screens.stats(), settings: () => Screens.settings(), soon: () => Screens.checklist(), shop: () => PrizeShop.show(), howto: () => Screens.howtoMenu() })[v]();
   }
 };
 
@@ -4857,8 +5582,20 @@ const PRESETS = {
 const SD_DEFAULT = () => ({ theme: 'random', rounds: 9, mgEvery: 3, physical: Store.s.physical, chaos: 1, trivia: 1, comeback: true, cats: [], seed: null, mgTag: null });
 const Setup = {
   frame(title, icon, body, startLabel = "Let's play!") {
-    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">${icon} ${esc(title)}</h1><button class="btn gold big" data-a="start">${startLabel} ▶</button></div><div class="scroll" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem;padding-bottom:1rem">${body}</div>`);
+    const how = { 'Ultimate Family Showdown': 'showdown', 'Family Battle Royale': 'royale', 'Football Stadium': 'football', 'Baseball Diamond': 'baseball', 'Wild Card Madness': 'wildcards', 'Family Tycoon': 'tycoon', 'Game Show Studio': 'gameshow', 'Mini-Game Arcade': 'arcade' }[title] || 'general';
+    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">${icon} ${esc(title)}</h1><button class="btn ghost" data-how>❔ How to play</button><button class="btn gold big" data-a="start">${startLabel} ▶</button></div><div class="scroll" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem;padding-bottom:1rem">${body}</div>`);
+    scr.addEventListener('click', e => { if (e.target.closest('[data-how]')) { Sound.sfx('tap'); HowTo.show(how).catch(() => { }); } });
+    Music.play('menu');
     return scr;
+  },
+  piecesSlot() { return `<div class="opt"><label>Game pieces: tap one to change it</label><div class="pieces" data-pieces></div></div>`; },
+  wirePieces(scr, getIds) {
+    const fill = () => {
+      const box = $('[data-pieces]', scr); if (!box) return; const ids = getIds().filter(id => P(id));
+      box.innerHTML = ids.map(id => { const p = P(id); return `<button class="pcbtn" data-piece="${id}">${Pieces.html(p)}<span style="text-align:left"><b>${esc(p.name)}</b><br><span class="mut" style="font-size:.75rem">${esc(Pieces.of(p).n)} ✏️</span></span></button>`; }).join('') || '<span class="mut">Pick players first</span>';
+    };
+    scr.addEventListener('click', async e => { const b = e.target.closest('[data-piece]'); if (b) { Sound.sfx('select'); await Pieces.pick(P(b.dataset.piece)).catch(() => { }); } setTimeout(fill, 0); });
+    fill();
   },
   playerBlock(sel, min, max) { return `<div class="opt"><label>Who's playing? <span class="mut" style="font:600 .8rem var(--body)">(${min}–${max})</span></label><div data-pl>${playerCards(sel)}</div></div>`; },
   wirePlayers(scr, sel, max, onChange) {
@@ -4888,6 +5625,7 @@ const Setup = {
     if (pre.play === 'teams') { const kp = this.quickPairs().find(q => /Kids vs Parents/.test(q.n)); if (kp) { ts.team = {}; kp.a.forEach(i => ts.team[i] = 0); kp.b.forEach(i => ts.team[i] = 1); } }
     const body = () => `<div class="opt"><label>How are we playing?</label>${segHTML('play', [['solo', '🙋 Everyone for themselves'], ['teams', '🤝 Teams (shared stars & coins)']], st.play || 'solo')}</div>
       ${st.play === 'teams' ? this.teamsUI(ts) : this.playerBlock(sel, 2, 10)}
+      ${this.piecesSlot()}
       <div class="opt"><label>Quick presets</label><div class="seg" data-presets>${Object.entries(PRESETS).map(([k, v]) => `<button data-p="${k}">${v.em} ${v.n}</button>`).join('')}${Store.data.presets.map((p, i) => `<button data-my="${i}">⭐ ${esc(p.n)}</button>`).join('')}</div></div>
       <div class="cols">
         <div class="opt"><label>Game board</label>${segHTML('theme', [['random', '🎲 Surprise me']].concat(Object.entries(BOARDS).map(([k, b]) => [k, `${b.deco[0]} ${b.n}`])), st.theme)}</div>
@@ -4902,6 +5640,7 @@ const Setup = {
       <div class="row"><button class="btn small ghost" data-savepreset>⭐ Save these settings as my preset</button></div>`;
     const scr = this.frame('Ultimate Family Showdown', '🏆', body());
     const refresh = () => { $('.scroll', scr).innerHTML = body(); };
+    this.wirePieces(scr, () => st.play === 'teams' ? Object.keys(ts.team).filter(i => ts.team[i] != null) : sel);
     this.wirePlayers(scr, sel, 10); this.wireTeams(scr, ts, refresh); wireSegs(scr, st, k => { if (k === 'play') refresh(); }); this.wireCats(scr, st);
     scr.addEventListener('click', async e => {
       const p = e.target.closest('[data-p]'), my = e.target.closest('[data-my]');
@@ -4919,11 +5658,13 @@ const Setup = {
     const sel = lastPlayers().slice(0, 10), ts = this.teamState(), st = { play: 'solo', rounds: 9, reboots: 2, trivia: true };
     const body = () => `<div class="opt"><label>Mode</label>${segHTML('play', [['solo', '🙋 Solo — every player for themselves'], ['teams', '🤝 Duos / Squads']], st.play)}</div>
       ${st.play === 'teams' ? this.teamsUI(ts) : this.playerBlock(sel, 2, 10)}
+      ${this.piecesSlot()}
       <div class="cols"><div class="opt"><label>Match length</label>${segHTML('rounds', [[6, '⚡ 6 rounds'], [9, '⏱️ 9 rounds'], [12, '🍿 12 rounds']], st.rounds)}</div>
       <div class="opt"><label>Reboots per player</label>${segHTML('reboots', [[1, '1'], [2, '2'], [3, '3']], st.reboots)}</div>
       <div class="opt"><label>Battles & chests use</label>${segHTML('trivia', [[true, '🧠 Trivia + mini-games'], [false, '🕹️ Mini-games only']], st.trivia)}</div></div>
       <div class="mut">No shooting — battles are trivia and mini-games at each player's own level. Knocked out? Reboot back in, or play as a spectator sending gifts and spinning the Chaos Wheel.</div>`;
     const scr = this.frame('Family Battle Royale', '🪂', body(), 'Board the bus!');
+    this.wirePieces(scr, () => st.play === 'teams' ? Object.keys(ts.team).filter(i => ts.team[i] != null) : sel);
     const redraw = () => $('.scroll', scr).innerHTML = body();
     this.wirePlayers(scr, sel, 10); this.wireTeams(scr, ts, redraw); wireSegs(scr, st, k => { if (k === 'play') redraw(); });
     bind(scr, { home: () => Home.show(), start: () => {
@@ -5009,12 +5750,12 @@ const Setup = {
   },
   tycoon() {
     const sel = lastPlayers().slice(0, 6), st = { rounds: 12, rule: 'family', start: 1500 };
-    const scr = this.frame('Family Tycoon', '🏘️', `${this.playerBlock(sel, 2, 6)}<div class="cols">
+    const scr = this.frame('Family Tycoon', '🏘️', `${this.playerBlock(sel, 2, 6)}${this.piecesSlot()}<div class="cols">
       <div class="opt"><label>Game length</label>${segHTML('rounds', [[8, '⚡ 8 rounds'], [12, '⏱️ 12 rounds'], [18, '🍿 18 rounds'], [0, '♾️ Until one tycoon is left']], st.rounds)}</div>
       <div class="opt"><label>Going broke</label>${segHTML('rule', [['family', '👨‍👩‍👦‍👦 Family rules: IOU, nobody is out'], ['classic', '💥 Classic: bankrupt = out']], st.rule)}</div>
       <div class="opt"><label>Starting cash</label>${segHTML('start', [[1000, '$1,000'], [1500, '$1,500'], [2000, '$2,000']], st.start)}</div></div>
       <div class="mut">Our own property game: Sandbox Street, Peeps Place, Creeper Caves, Lambeau Lane, Magic Castle Drive and more. Highest net worth wins when the rounds run out.</div>`, 'Start!');
-    this.wirePlayers(scr, sel, 6); wireSegs(scr, st);
+    this.wirePlayers(scr, sel, 6); wireSegs(scr, st); this.wirePieces(scr, () => sel);
     bind(scr, { home: () => Home.show(), start: () => { if (!this.begin(sel, 2)) return; if (st.rounds === 0 && st.rule === 'family') { UI.toast('Unlimited rounds need Classic rules (bankrupt = out). Switched for you!', '💡'); st.rule = 'classic'; } startTycoon(Object.assign({}, st, { players: sel.slice() })); } });
   },
   gameshow(pre = {}) {
@@ -5131,6 +5872,8 @@ const Screens = {
         <div class="opt"><label>Age (kids grow up automatically every year)</label><div class="row"><button class="btn small ghost" data-a="age" data-v="-1">−</button><span class="disp" style="font-size:1.8rem;min-width:4rem;text-align:center">${playerAge(p) ?? 'Grown-up'}</span><button class="btn small ghost" data-a="age" data-v="1">+</button><button class="btn small ghost" data-a="adultage">Grown-up</button></div></div>
         <div class="opt"><label>Difficulty level</label>${segHTML('tier', [['auto', '🎂 Auto by age']].concat(TIER_ORDER.map(t => [t, `${TIERS[t].em} ${TIERS[t].n}`])), p.tierMode === 'auto' ? 'auto' : p.tier)}<div class="mut" style="font-size:.8rem">Now playing at: <b>${esc(tierOf(p).n)}</b>${adaptOn(p) && p.adapt ? ` · adaptive ${p.adapt > 0 ? 'boost ⬆' : 'assist ⬇'}` : ''}. Same points for everyone — the questions and timers change, not the rewards.</div></div>
         <div class="opt"><label>Adaptive difficulty (adjusts after a hot or cold streak)</label>${segHTML('adaptive', [[true, 'On'], [false, 'Off']], p.adaptive !== false)}</div>
+        <div class="opt"><label>Trivia questions</label>${segHTML('qBoost', [[-1, '🧸 Easier'], [0, 'Normal for age'], [1, '💪 Harder'], [2, '🧠 Much harder']], p.qBoost || 0)}<div class="mut" style="font-size:.8rem">Question level now: <b>${['', 'Ages 4–6', 'Ages 7–9', 'Ages 10–14', 'Adult', 'Expert'][qDifficulty(p)]}</b>. Use this if questions feel too easy or too hard, without changing mini-games or timers.</div></div>
+        <div class="opt"><label>Game piece (on the game boards)</label><div class="row"><button class="pcbtn btn ghost" data-a="piece" style="display:flex;align-items:center;gap:.5rem">${Pieces.html(p, 'lg')}<span><b>${esc(Pieces.of(p).n)}</b><br><small>Tap to change</small></span></button><span class="tixrow">🎟️ ${p.tickets || 0} prize tickets</span></div></div>
       </div>
       <div class="opt"><label>Photo avatar</label><div class="row">${avatarHTML(p, 'lg')}<label class="btn small gold" style="cursor:pointer">📷 ${Photos.of(p.id) ? 'Change photo' : 'Use a photo'}<input type="file" accept="image/*" data-ph hidden></label>${Photos.of(p.id) ? `<button class="btn small ghost" data-a="phtoggle">${p.usePhoto === false ? 'Show photo' : 'Use emoji instead'}</button><button class="btn small ghost" data-a="phrm">Remove photo</button>` : ''}</div><div class="mut" style="font-size:.8rem">Pick a close-up — the middle of the photo becomes the avatar. Saved only on this device.</div></div>
       <div class="opt"><label>Avatar</label><div class="seg">${AVATARS.map(a => { const need = AVATAR_UNLOCKS[a] || 0; const lock = need > lvl; return `<button data-av="${a}" class="${p.avatar === a ? 'on' : ''}" style="font-size:1.6rem;${lock ? 'opacity:.35' : ''}" ${lock ? `data-need="${need}"` : ''}>${a}${lock ? `<small style="font-size:.6rem">Lv${need}</small>` : ''}</button>`; }).join('')}</div></div>
@@ -5138,7 +5881,7 @@ const Screens = {
       <div class="row" style="margin-top:.5rem"><button class="btn small ghost" data-a="resetstats">♻️ Reset ${esc(p.name)}'s stats</button>${['p-eric', 'p-meghan', 'p-jordy', 'p-mack'].includes(p.id) ? '' : '<button class="btn small red" data-a="del">🗑️ Remove player</button>'}</div>`, 'scroll');
     const st = {};
     const ph = $('[data-ph]', scr); if (ph) ph.onchange = async e => { try { const d = await Photos.fromFile(e.target.files[0], { size: 320, square: true, q: .85 }); Photos.d.players[p.id] = d; p.usePhoto = true; Store.save(); if (Photos.save()) UI.toast('Photo avatar saved!', '📷'); this.editPlayer(id, back); } catch (err) { UI.toast(err.message, '⚠️'); } };
-    wireSegs(scr, st, k => { if (k === 'tier') { if (st.tier === 'auto') p.tierMode = 'auto'; else { p.tierMode = 'manual'; p.tier = st.tier; } } if (k === 'adaptive') p.adaptive = st.adaptive; Store.save(); this.editPlayer(id); });
+    wireSegs(scr, st, k => { if (k === 'tier') { if (st.tier === 'auto') p.tierMode = 'auto'; else { p.tierMode = 'manual'; p.tier = st.tier; } } if (k === 'adaptive') p.adaptive = st.adaptive; if (k === 'qBoost') p.qBoost = +st.qBoost; Store.save(); this.editPlayer(id, back); });
     $$('[data-f]', scr).forEach(inp => inp.addEventListener('change', () => { const v = inp.value.trim(); if (inp.dataset.f === 'name' && !v) return; p[inp.dataset.f] = v.slice(0, 18); Store.save(); }));
     scr.addEventListener('click', e => {
       const a = e.target.closest('[data-av]'); if (a) { if (a.dataset.need) { UI.toast(`Reach level ${a.dataset.need} to unlock this avatar!`, '🔒'); return; } p.avatar = a.dataset.av; Store.save(); this.editPlayer(id); }
@@ -5147,12 +5890,19 @@ const Screens = {
     bind(scr, {
       back: () => { $$('[data-f]', scr).forEach(inp => { const v = inp.value.trim(); if (inp.dataset.f === 'name' && !v) return; p[inp.dataset.f] = v.slice(0, 18); }); Store.save(); back === 'photos' ? this.photos() : this.profiles(); },
       phtoggle: () => { p.usePhoto = p.usePhoto === false; Store.save(); this.editPlayer(id, back); },
+      piece: async () => { await Pieces.pick(p); this.editPlayer(id, back); },
       phrm: async () => { if (await UI.confirm(`Remove ${p.name}'s photo from this device?`, 'Remove', 'Keep', true)) { delete Photos.d.players[p.id]; Photos.save(); this.editPlayer(id, back); } },
       age: d => { const a = playerAge(p); p.age = clamp((a == null ? 8 : a) + Number(d), 2, 99); p.ageSet = now(); Store.save(); this.editPlayer(id); },
       adultage: () => { p.age = null; p.tierMode = 'manual'; p.tier = 'adult'; Store.save(); this.editPlayer(id); },
       resetstats: async () => { if (await UI.holdConfirm({ title: `Reset ${p.name}'s stats?`, msg: 'Career stats, XP and trophies for this player will be erased.', label: 'Hold to reset' })) { p.stats = blankStats(); p.xp = 0; p.form = []; p.adapt = 0; delete Store.data.achievements[p.id]; Store.save(); this.editPlayer(id); } },
       del: async () => { if (Saved.get() && JSON.stringify(Saved.get().state).includes('"' + p.id + '"')) { UI.toast(`${p.name} is in the unfinished saved game — finish or discard it first.`, '💾', '', 5000); return; } if (await UI.holdConfirm({ title: `Remove ${p.name}?`, msg: 'This player and their stats will be removed.', label: 'Hold to remove' })) { Store.data.players = Store.data.players.filter(x => x.id !== id); Store.save(); this.profiles(); } }
     });
+  },
+  howtoMenu() {
+    const ids = ['general', 'showdown', 'tycoon', 'royale', 'football', 'baseball', 'gameshow', 'wildcards', 'arcade', 'night'];
+    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">❔ How to Play</h1></div>
+      <div class="tiles">${ids.map(id => `<button class="tile" data-a="go" data-v="${id}" style="--tbg:linear-gradient(160deg,#1e40af,#0f172a)"><span class="em">${HOWTO[id].em}</span><span class="nm">${esc(HOWTO[id].n)}</span><span class="ds">${HOWTO[id].steps.length} quick steps · 🔊 read aloud</span></button>`).join('')}</div>`, 'scroll');
+    bind(scr, { home: () => Home.show(), go: v => HowTo.show(v) });
   },
   /* ---------- trophies ---------- */
   trophies(pid) {
@@ -5192,12 +5942,17 @@ const Screens = {
     const tg = (k, label, sub = '') => `<div class="toggle"><div><div>${label}</div>${sub ? `<div class="mut" style="font-size:.8rem">${sub}</div>` : ''}</div><button class="sw ${s[k] !== false && s[k] ? 'on' : ''}" data-a="tg" data-v="${k}"></button></div>`;
     const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">⚙️ Settings</h1></div>
       <div class="cols">
-        <div class="panel"><div class="sect">Sound & voice</div>${tg('sound', '🔊 Sound effects')}${tg('music', '🎵 Background music')}
+        <div class="panel"><div class="sect">Sound & voice</div>${tg('sound', '🔊 Sound effects')}${tg('music', '🎵 Background music', 'Original theme songs for every game (turn the ringer switch on if you hear nothing on iPhone)')}
+          <div class="toggle"><span>Music volume</span><div class="row"><button class="btn small ghost" data-a="mvol" data-v="-0.1">−</button><span class="disp">${Math.round(s.musicVolume * 100)}%</span><button class="btn small ghost" data-a="mvol" data-v="0.1">+</button></div></div>
           <div class="toggle"><span>Volume</span><div class="row"><button class="btn small ghost" data-a="vol" data-v="-0.1">−</button><span class="disp">${Math.round(s.volume * 100)}%</span><button class="btn small ghost" data-a="vol" data-v="0.1">+</button></div></div>
           ${tg('announcer', '🎙️ Announcer voice', 'Calls touchdowns, turns and winners using the device voice')}
           <div class="opt" style="margin-top:.5rem"><label>Read questions aloud</label>${segHTML('readAloud', [['off', 'Off'], ['little', 'Ages 4–6'], ['kids', 'Ages 4–9'], ['all', 'Everyone']], s.readAloud)}</div>
           <div class="toggle"><span>Test the voice</span><button class="btn small ghost" data-a="testvoice">▶ Test</button></div></div>
         <div class="panel"><div class="sect">Gameplay</div><div class="opt"><label>Game pace (pauses between turns)</label>${segHTML('pace', [['relaxed', '🐢 Relaxed'], ['normal', 'Normal'], ['fast', '⚡ Fast']], s.pace || 'normal')}</div>${tg('timers', '⏱️ Question timers')}${tg('hints', '💡 Free hints for ages 4–9')}${tg('adaptive', '📈 Adaptive difficulty')}${tg('physical', '🤸 Off-the-couch challenges', 'Always optional and skippable')}
+          ${tg('candy', '🍬 Real candy prizes', 'Candy spaces on the game boards: land there and grab ONE piece from the candy bowl')}
+          <div class="opt"><label>Candy limit per player per night</label>${segHTML('candyMax', [[1, '1'], [2, '2'], [3, '3'], [5, '5']], s.candyMax || 3)}</div>
+          ${tg('prizes', '🎁 Prize Wheel for the night\'s champion')}
+          <div class="toggle"><span>Prize Shop prices & prizes (parents)</span><button class="btn small gold" data-a="vault">🎁 Prize Vault</button></div>
           ${tg('wheelTaste', '🍋 Wheel of Unfortune: taste dares')}${tg('wheelChores', '🧹 Wheel of Unfortune: mini chores')}
           <div class="opt" style="margin-top:.5rem"><label>Seasonal theme</label>${segHTML('seasonal', [['auto', '📅 Auto by date'], ['christmas', '🎄 Christmas'], ['off', 'Off']], s.seasonal)}</div>
           ${tg('reducedMotion', '🌀 Reduced motion', 'Fewer flashes, confetti and animations')}</div>
@@ -5207,16 +5962,19 @@ const Screens = {
           <p class="mut" style="font-size:.8rem;margin-top:.5rem">${Store.data.players.length} players · ${Store.data.gamesLog.length} games logged · ${Object.keys(Store.data.history.q).length} questions seen${Store.ok ? '' : ' · <span class="bad">⚠️ storage unavailable — progress will not be saved!</span>'}</p></div>
         <div class="panel"><div class="sect">Questions & content</div><p class="mut" style="font-size:.85rem">${Content.questions().length} questions across ${Content.allCats().length} categories · ${CHARADES.length + PHYSICAL.length} challenges built in.</p>
           <div class="row"><button class="btn small gold" data-a="addq">➕ Add a question</button><button class="btn small" data-a="packs">📦 Content packs</button><button class="btn small ghost" data-a="mine">📝 My questions (${Store.data.custom.questions.length})</button></div></div>
-        <div class="panel"><div class="sect">Help</div><div class="row"><button class="btn small" data-a="tv">📺 Play on the TV</button><button class="btn small ghost" data-a="check">✅ Development checklist</button><button class="btn small ghost" data-a="tips">💡 How the fairness works</button></div><p class="mut" style="font-size:.75rem;margin-top:.4rem">Version ${APP.version} · content ${APP.content}</p></div>
+        <div class="panel"><div class="sect">Help</div><div class="row"><button class="btn small" data-a="tv">📺 Play on the TV</button><button class="btn small ghost" data-a="check">✅ Development checklist</button><button class="btn small ghost" data-a="tips">💡 How the fairness works</button></div><button class="btn small ghost" data-a="howall">❔ How to play</button><p class="mut" style="font-size:.75rem;margin-top:.4rem">Version ${APP.version} (${APP.built}) · content ${APP.content}</p></div>
         <div class="panel" style="box-shadow:inset 0 0 0 .15rem rgba(255,77,77,.5)"><div class="sect" style="color:#ff6b6b">Danger zone</div><div class="row"><button class="btn small ghost" data-a="resethist">Forget seen questions</button><button class="btn small red" data-a="wipe">Erase everything</button></div></div>
       </div>`, 'scroll');
     const st = {};
-    wireSegs(scr, st, k => { s[k] = st[k]; Store.save(); Seasonal.apply(); });
+    wireSegs(scr, st, k => { s[k] = k === 'candyMax' ? +st[k] : st[k]; Store.save(); Seasonal.apply(); });
     bind(scr, {
       home: () => Home.show(),
       tg: k => { s[k] = !(s[k] !== false && s[k]); Store.save(); Sound.vol(); if (k === 'music' && s.music) { Sound.unlock(); Sound.musicStart(); } if (k === 'reducedMotion') document.body.classList.toggle('rm', s.reducedMotion); Seasonal.apply(); this.settings(); },
+      mvol: d => { s.musicVolume = clamp(Math.round((s.musicVolume + Number(d)) * 10) / 10, 0.1, 1); Store.save(); Sound.vol(); this.settings(); },
+      vault: () => PrizeShop.editor(),
       vol: d => { s.volume = clamp(Math.round((s.volume + Number(d)) * 10) / 10, 0, 1); Store.save(); Sound.vol(); Sound.sfx('coin'); this.settings(); },
       testvoice: () => { Voice.say('Welcome to the Yeager Family Game Night!'); },
+      howall: () => this.howtoMenu(),
       export: () => this.exportData(), import: () => this.importData(), photos: () => this.photos(), addq: () => this.addQuestion(), packs: () => this.packs(), mine: () => this.myQuestions(),
       tv: () => this.tv(), check: () => this.checklist(), tips: () => this.fairness(),
       resethist: async () => { if (await UI.confirm('Forget which questions have been asked? Questions may repeat sooner afterward.', 'Forget', 'Cancel')) { Store.data.history = { q: {}, c: {} }; Store.save(); UI.toast('Question history cleared.', '🧹'); } },
@@ -5327,7 +6085,7 @@ const Screens = {
    BOOT — load data, build the studio, cold open, safety checks
    ===================================================================== */
 (function boot() {
-  Store.load(); Photos.load();
+  Store.load(); Photos.load(); runUpgrades();
   FX.init();
   document.body.classList.toggle('rm', !!Store.s.reducedMotion);
   // studio lights
@@ -5359,7 +6117,9 @@ const Screens = {
   }, { once: true });
   // keep the hosted version available offline (no effect inside the Claude viewer)
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname) && window.YFGN_STANDALONE) {
-    navigator.serviceWorker.register('sw.js').catch(() => { });
+    navigator.serviceWorker.register('sw.js').then(r => r.update && r.update()).catch(() => { });
+    let had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) { had = true; return; } UI.toast('A new version of Game Night is ready — close and reopen the app to get it!', '✨', '', 8000); });
   }
 })();
 </script>
