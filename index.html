@@ -513,6 +513,26 @@ table.tb{width:100%;border-collapse:collapse;font-size:.85rem}
 .brmap .zone .zem{font-size:1.7rem}
 .brmap .zone.storm{background:linear-gradient(160deg,rgba(124,58,237,.88),rgba(76,29,149,.92))}
 .brmap .zone.sel{background:rgba(255,255,255,.32)}
+/* ---------- v3: phone action games ---------- */
+.dpad{position:absolute;right:.5rem;bottom:.5rem;display:grid;grid-template-columns:repeat(3,2.9rem);grid-template-rows:repeat(3,2.9rem);gap:.15rem;opacity:.85;z-index:3}
+.dpad button{border-radius:.7rem;background:rgba(255,255,255,.18);color:#fff;font-size:1.3rem;box-shadow:inset 0 0 0 .12rem rgba(255,255,255,.35)}
+.dpad [data-d="U"]{grid-column:2;grid-row:1}.dpad [data-d="L"]{grid-column:1;grid-row:2}.dpad [data-d="R"]{grid-column:3;grid-row:2}.dpad [data-d="D"]{grid-column:2;grid-row:3}
+.sprintbtns{position:absolute;left:0;right:0;bottom:.5rem;display:flex;justify-content:space-between;padding:0 .6rem;z-index:3}
+.sprintbtns button{width:44%;height:4.2rem;border-radius:1.2rem;font:400 1.6rem var(--disp);background:linear-gradient(#ffd34d,#f59e0b);color:#3b1d00;box-shadow:0 .3rem 0 #b45309}
+.sprintbtns button:active{transform:translateY(.2rem);box-shadow:0 .1rem 0 #b45309}
+/* ---------- v3: challenge cup & radio ---------- */
+.cupgrid{flex:1;min-height:0;display:grid;grid-template-columns:1.4fr 1fr;gap:.8rem}
+.cupev{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.35rem}
+.cuprow{display:flex;align-items:center;gap:.5rem;padding:.3rem .4rem;border-radius:.7rem;background:rgba(255,255,255,.06);margin-top:.3rem;text-align:left}
+.cuprow .av{width:2.2rem;height:2.2rem;font-size:1.3rem}
+.podium{display:flex;flex-direction:column;gap:.1rem;min-width:min(90vw,30rem)}
+@media (orientation:portrait){.cupgrid{grid-template-columns:1fr}}
+#radiobar{position:fixed;left:.6rem;bottom:.6rem;z-index:50;display:flex;align-items:center;gap:.45rem;max-width:min(70vw,22rem);padding:.35rem .45rem .35rem .7rem;border-radius:2rem;background:rgba(15,10,40,.88);box-shadow:0 0 0 .12rem rgba(255,198,43,.6),0 .3rem 1rem rgba(0,0,0,.5);font-size:.8rem;cursor:pointer}
+#radiobar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#radiobar button{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:rgba(255,255,255,.14)}
+.station{display:flex;align-items:center;gap:.6rem;width:100%;padding:.45rem .6rem;border-radius:.8rem;margin-top:.35rem;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .1rem var(--line)}
+.station.on{background:rgba(255,198,43,.2);box-shadow:inset 0 0 0 .16rem var(--gold)}
+.station img,.station .sfav{width:2.4rem;height:2.4rem;border-radius:.5rem;object-fit:cover;background:#fff1;display:grid;place-items:center;font-size:1.4rem;flex:none}
 
 #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;cursor:pointer;
   background:radial-gradient(ellipse at 50% 60%,#2a1670,#07051a 70%);transition:opacity .6s,transform .6s}
@@ -532,7 +552,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:.85rem}
    CORE ENGINE — utilities, randomness, session control, storage,
    players & tiers, audio, voice, effects, UI kit
    ===================================================================== */
-const APP = { name: 'Yeager Family Game Night', version: '2.0.0', built: 'Dec 7, 2026', schema: 1, content: 'core-2026.12' };
+const APP = { name: 'Yeager Family Game Night', version: '3.0.0', built: 'Dec 12, 2026', schema: 1, content: 'core-2026.12' };
 
 /* ---------- utilities ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -819,6 +839,11 @@ const Sound = {
       case 'crack': this.noise({ d: .06, f: 3000, v: .4, type: 'highpass' }); this.tone(1100, { d: .05, type: 'square', v: .12 }); break;
       case 'mitt': this.noise({ d: .08, f: 500, v: .35, type: 'lowpass' }); break;
       case 'charge': this.seq([[N.G4, .12], [N.C5, .12], [N.E5, .12], [N.G5, .3, .38], [N.E5, .12], [N.G5, .6]], { type: 'square', v: .11 }); break;
+      case 'swish': this.noise({ d: .3, f: 2500, to: 6000, v: .18, q: 2 }); this.tone(1200, { d: .12, to: 1800, type: 'sine', v: .06 }); break;
+      case 'thud': this.tone(110, { d: .18, to: 60, type: 'sine', v: .3 }); this.noise({ d: .08, f: 600, v: .15, type: 'lowpass' }); break;
+      case 'crash': this.noise({ d: .5, f: 900, v: .3, type: 'lowpass' }); this.tone(140, { d: .35, to: 45, type: 'sawtooth', v: .12 }); break;
+      case 'boing': this.tone(220, { d: .3, to: 660, type: 'sine', v: .18 }); break;
+      case 'pop': this.tone(700, { d: .07, to: 1300, type: 'square', v: .09 }); this.noise({ d: .05, f: 3000, v: .12, type: 'highpass' }); break;
       case 'kick': this.noise({ d: .1, f: 800, v: .35, type: 'lowpass' }); this.tone(150, { d: .12, to: 60, type: 'sine', v: .3 }); break;
       case 'sparkle': for (let i = 0; i < 6; i++) this.tone(2000 + Math.random() * 2500, { t: i * .05, d: .08, type: 'sine', v: .05 }); break;
       case 'tension': this.tone(110, { d: 1.2, type: 'sawtooth', v: .05, to: 220 }); break;
@@ -1056,11 +1081,14 @@ async function pauseMenu(onSaveExit) {
       { label: 'How to play', em: '❔', v: 'how', cls: 'ghost' },
       { label: Store.s.sound ? 'Sound: On' : 'Sound: Off', v: 'sound', cls: 'ghost' },
       { label: Store.s.music ? 'Music: On' : 'Music: Off', em: '🎵', v: 'music', cls: 'ghost' },
+      ...(typeof Radio !== 'undefined' && Radio.cur ? [{ label: 'Radio: next station', em: '⏭', v: 'rnext', cls: 'ghost' }, { label: 'Radio off', em: '📻', v: 'roff', cls: 'ghost' }] : []),
       { label: 'Save & Exit', v: 'exit', cls: 'gold' },
       { label: 'Quit (no save)', v: 'quit', cls: 'red' }]
   });
   if (v === 'sound') { Store.s.sound = !Store.s.sound; Store.save(); Sound.vol(); return pauseMenu(onSaveExit); }
   if (v === 'music') { Store.s.music = !Store.s.music; Store.save(); Sound.vol(); if (Store.s.music) Music.play(Music.want || 'menu'); else Music.stop(); return pauseMenu(onSaveExit); }
+  if (v === 'rnext') { Radio.next(); return pauseMenu(onSaveExit); }
+  if (v === 'roff') { Radio.stop(); return pauseMenu(onSaveExit); }
   if (v === 'how') { await HowTo.show(Game.active === 'derby' ? 'baseball' : Game.active); return pauseMenu(onSaveExit); }
   if (v === 'exit') { onSaveExit && onSaveExit(); Game.quit(); UI.toast('Game saved — tap Resume on the main menu anytime.', '💾'); Home.show(); }
   if (v === 'quit') { const ok = await UI.holdConfirm({ title: 'Quit this game?', msg: 'This game will be thrown away (your career stats so far are kept).', label: 'Hold to quit' }); if (ok) { Saved.clear(); Game.quit(); Home.show(); } else return pauseMenu(onSaveExit); }
@@ -1086,6 +1114,8 @@ const CATS = {
   fortnite: { n: 'Fortnite', em: '🪂', c: '#7c3aed', g: 'gaming' },
   minecraft: { n: 'Minecraft', em: '⛏️', c: '#15803d', g: 'gaming' },
   mario: { n: 'Mario & Mario Kart', em: '🍄', c: '#dc2626', g: 'gaming' },
+  arcade: { n: '80s Arcade & Retro Games', em: '👾', c: '#1d4ed8', g: 'gaming' },
+  sixseven: { n: 'Six-Seven Number Fun', em: '🤷', c: '#f97316', g: 'smarts' },
   marvel: { n: 'Marvel & Superheroes', em: '🦸', c: '#b91c1c', g: 'hollywood' },
   disney: { n: 'Disney & Pixar', em: '🏰', c: '#2563eb', g: 'hollywood' },
   movies: { n: 'Movies & TV', em: '🎬', c: '#9333ea', g: 'hollywood' },
@@ -1104,11 +1134,11 @@ const CATS = {
 };
 const CAT_GROUPS = {
   sports: { n: 'Sports', em: '🏈', cats: ['packers', 'nfl', 'cfb', 'mlb', 'bbrules', 'sports'] },
-  gaming: { n: 'Video Games', em: '🎮', cats: ['fortnite', 'minecraft', 'mario'] },
+  gaming: { n: 'Video Games', em: '🎮', cats: ['fortnite', 'minecraft', 'mario', 'arcade'] },
   hollywood: { n: 'Hollywood & Heroes', em: '🎬', cats: ['marvel', 'disney', 'movies'] },
   holiday: { n: 'Holidays', em: '🎄', cats: ['christmas', 'holidays'] },
   kitchen: { n: 'Kitchen', em: '🍕', cats: ['food'] },
-  smarts: { n: 'Brain Power', em: '🧠', cats: ['animals', 'dinos', 'space', 'science', 'geo', 'school', 'riddles', 'general'] },
+  smarts: { n: 'Brain Power', em: '🧠', cats: ['animals', 'dinos', 'space', 'science', 'geo', 'school', 'sixseven', 'riddles', 'general'] },
   family: { n: 'Family', em: '🏠', cats: ['family'] }
 };
 const TF = ['True', 'False'], FT = ['False', 'True'];
@@ -1855,6 +1885,72 @@ QDATA.riddles.push(
   [3, 'What comes next: 1, 4, 9, 16, …?', ['25', '20', '23', '32']],
   [3, 'What has to be broken before you can use it?', ['An egg', 'A promise', 'A bat', 'A window']]
 );
+/* ---------- pack 2026.12d (v3): 80s arcade, six-seven, Disney World, Kung Fu Panda, Mack's letters, family ---------- */
+QDATA.arcade = [
+  [1, 'In the arcade game Pac-Man, what does Pac-Man eat?', ['Dots', 'Bananas', 'Coins', 'Stars'], { e: ['⚪', '🍌', '🪙', '⭐'] }],
+  [2, 'What color is Pac-Man?', ['Yellow', 'Red', 'Blue', 'Green']],
+  [2, 'In Pac-Man, what happens after you eat a big power pellet?', ['The ghosts turn blue and you can eat them', 'You fly', 'You shrink', 'The maze disappears']],
+  [3, 'What are the names of Pac-Man\'s four ghosts?', ['Blinky, Pinky, Inky and Clyde', 'Larry, Moe, Curly and Shemp', 'Red, Blue, Green and Pink', 'Boo, Spooky, Ghosty and Glow']],
+  [3, 'In the first Donkey Kong arcade game (1981), what was the hero called?', ['Jumpman', 'Luigi', 'Toad', 'Wario']],
+  [2, 'What does Donkey Kong throw at the hero in the arcade game?', ['Barrels', 'Bananas', 'Rocks', 'Pies']],
+  [2, 'In Tetris, what happens when you fill a whole row?', ['The row disappears', 'You lose', 'It turns to gold', 'The music stops']],
+  [3, 'How many little squares make up each Tetris piece?', ['4', '3', '5', '6']],
+  [3, 'Which arcade game has rows of marching aliens that move side to side and down?', ['Space Invaders', 'Frogger', 'Pong', 'Asteroids']],
+  [2, 'In Frogger, what are you trying to do?', ['Get frogs across a busy road and a river', 'Catch flies', 'Race cars', 'Build a pond']],
+  [3, 'Pong, one of the very first video games, is a game of…', ['Table tennis', 'Basketball', 'Golf', 'Bowling']],
+  [4, 'What year did Pac-Man come out in arcades?', ['1980', '1975', '1985', '1990']],
+  [3, 'What was Nintendo\'s first home game system in America called?', ['NES (Nintendo Entertainment System)', 'Wii', 'GameCube', 'Switch']],
+  [1, 'What did you put in an old arcade machine to play?', ['Quarters', 'Cards', 'Cookies', 'Batteries'], { e: ['🪙', '🃏', '🍪', '🔋'] }],
+  [3, 'In the first Super Mario Bros., what do you jump onto at the end of most levels?', ['A flagpole', 'A trampoline', 'A cloud', 'A turtle']],
+  [2, 'In a Snake game, what happens every time the snake eats?', ['It gets longer', 'It shrinks', 'It turns invisible', 'It flies']],
+  [2, 'Which video game character is a blue hedgehog who runs super fast?', ['Sonic', 'Mario', 'Kirby', 'Yoshi']],
+  [2, 'In Worms games, what kind of animals battle each other?', ['Worms', 'Snails', 'Frogs', 'Chickens']],
+  [3, 'In Worms, which fruit is a famous exploding weapon?', ['A banana bomb', 'An apple grenade', 'A grape cannon', 'A melon missile']],
+  [4, 'What does "8-bit" describe in old video games?', ['Simple blocky graphics and beepy sounds from older computers', 'A game with 8 levels', 'A game for 8 players', 'A game that costs 8 dollars']]
+];
+QDATA.sixseven = [
+  [1, 'What comes after 6?', ['7', '5', '8'], { e: ['7️⃣', '5️⃣', '8️⃣'] }],
+  [1, 'What is 3 + 3?', ['6', '7', '5']], [1, 'What is 4 + 3?', ['7', '6', '8']],
+  [1, 'How many days are in one week?', ['7', '6', '5']],
+  [2, 'What is 60 + 7?', ['67', '76', '13', '607']], [2, 'What is 70 − 3?', ['67', '73', '63', '77']],
+  [2, 'What is 6 + 7?', ['13', '12', '14', '67']], [2, 'Which is bigger: 67 or 76?', ['76', '67', 'They are the same']],
+  [2, 'What do kids do with their hands when they say "six seven"?', ['Palms up, bouncing them up and down', 'Thumbs up', 'Jazz hands', 'A high five']],
+  [3, 'What is 7 × 6?', ['42', '36', '49', '48']], [3, 'What is 100 − 33?', ['67', '77', '63', '73']],
+  [3, 'What is 67 + 67?', ['134', '124', '144', '1,367']], [3, 'What is 67 rounded to the nearest ten?', ['70', '60', '67', '100']],
+  [3, 'A hexagon has 6 sides and a heptagon has 7. How many sides in all?', ['13', '12', '14', '11']],
+  [3, 'What is 67 − 6 − 7?', ['54', '60', '61', '53']], [3, 'What is 6 × 10 + 7?', ['67', '70', '76', '607']],
+  [4, 'How do you write 67 in Roman numerals?', ['LXVII', 'LXXVI', 'XLVII', 'LVII']],
+  [4, '67 is a prime number.', TF, { tf: 1 }], [4, 'What is 67 × 3?', ['201', '181', '211', '197']]
+];
+QDATA.disney.push(
+  [2, 'What is the castle at Magic Kingdom in Florida called?', ['Cinderella Castle', 'Sleeping Beauty Castle', 'Elsa\'s Ice Palace', 'Belle\'s Castle']],
+  [3, 'Which Disney World park has the giant silver ball called Spaceship Earth?', ['EPCOT', 'Magic Kingdom', 'Hollywood Studios', 'Animal Kingdom']],
+  [3, 'Which Disney World park has the giant Tree of Life?', ['Animal Kingdom', 'EPCOT', 'Magic Kingdom', 'Hollywood Studios']],
+  [3, 'Which Disney World park has the Star Wars land, Galaxy\'s Edge?', ['Hollywood Studios', 'EPCOT', 'Magic Kingdom', 'Animal Kingdom']],
+  [3, 'How many theme parks are at Walt Disney World?', ['4', '2', '3', '6']],
+  [2, 'Space Mountain is a roller coaster in the dark themed to…', ['Outer space', 'The ocean', 'A jungle', 'The North Pole']]
+);
+QDATA.movies.push(
+  [2, 'In Kung Fu Panda, what food is Po\'s dad famous for?', ['Noodle soup', 'Pizza', 'Tacos', 'Burgers']],
+  [3, 'Who trains Po in kung fu?', ['Master Shifu', 'Master Croc', 'Tai Lung', 'Mr. Ping']],
+  [3, 'What is the name of the team of five kung fu heroes in Kung Fu Panda?', ['The Furious Five', 'The Fantastic Four', 'The Mighty Five', 'The Kung Fu Crew']],
+  [2, 'What kind of animal is Po?', ['A giant panda', 'A red panda', 'A koala', 'A raccoon']]
+);
+QDATA.school.push(
+  [1, 'Find the letter B!', ['B', 'D', 'P']], [1, 'Find the letter M!', ['M', 'N', 'W']], [1, 'Find the letter S!', ['S', 'Z', 'C']],
+  [1, 'Find the letter A!', ['A', 'H', 'V']], [1, 'Find the letter E!', ['E', 'F', 'L']], [1, 'Find the letter G!', ['G', 'C', 'O']],
+  [1, 'Find the letter K!', ['K', 'X', 'R']], [1, 'Find the letter T!', ['T', 'F', 'I']], [1, 'Find the letter R!', ['R', 'P', 'B']], [1, 'Find the letter J!', ['J', 'L', 'U']],
+  [1, 'Find the word "the"', ['the', 'and', 'see']], [1, 'Find the word "see"', ['see', 'she', 'we']], [1, 'Find the word "can"', ['can', 'and', 'cat']],
+  [1, 'Find the word "go"', ['go', 'no', 'do']], [1, 'Find the word "is"', ['is', 'it', 'in']], [1, 'Find the word "my"', ['my', 'me', 'by']],
+  [1, 'Find the word "like"', ['like', 'look', 'little']], [1, 'Find the word "we"', ['we', 'me', 'he']]
+);
+QDATA.family.push(
+  [1, 'What is the name of Mack\'s monster friend in his letter game?', ['Chompy', 'Gerald', 'Samo', 'Rexy']],
+  [1, 'What kind of animal is Samo from our bedtime stories?', ['A sheep', 'A goat', 'A dog', 'A cow'], { e: ['🐑', '🐐', '🐶', '🐮'] }],
+  [2, 'Which game did Dad love as a kid, with worms battling each other?', ['Worms Armageddon', 'Pac-Man', 'Tetris', 'Frogger']],
+  [3, 'In which month did the Yeagers go to Disney World in 2025?', ['August', 'December', 'March', 'June']],
+  [2, 'Which MLB team is Jordy\'s created player on in MLB The Show?', ['Phillies', 'Yankees', 'Red Sox', 'Mets']]
+);
 const QBANK = [];
 (function buildBank() {
   for (const cat in QDATA) {
@@ -2252,7 +2348,7 @@ const Mini = {
   games: {},
   add(id, def) { this.games[id] = Object.assign({ id }, def); },
   ids(tag) { return Object.keys(this.games).filter(id => !tag || (this.games[id].tags || []).includes(tag)); },
-  random(tag, avoid) { const ids = this.ids(tag).filter(i => i !== avoid); return RNG.pick(ids.length ? ids : this.ids()); },
+  random(tag, avoid) { const ids = this.ids(tag).filter(i => i !== avoid && (tag || !this.games[i].long)); return RNG.pick(ids.length ? ids : this.ids()); },
   stars(s) { return s >= 90 ? 5 : s >= 72 ? 4 : s >= 52 ? 3 : s >= 30 ? 2 : s >= 10 ? 1 : 0; },
   /* full run with intro + result; returns { score, raw, label } */
   async play(id, p, o = {}) {
@@ -2265,7 +2361,7 @@ const Mini = {
         <div class="row c" style="margin-top:.4rem">${avatarHTML(p, 'lg')}<div class="disp" style="font-size:1.8rem">${esc(p.name)}, get ready!</div></div>
         <button class="btn gold big" data-go>▶ Start</button></div>`, 'full');
       Voice.say(`${p.name}: ${g.name}. ${g.how.replace(/<[^>]+>/g, '')}`, { rate: 1.05 });
-      $('[data-go]', st).onclick = () => { Sound.sfx('go'); Voice.stop(); done(); };
+      $('[data-go]', st).onclick = () => { if (g.tilt) Tilt.ask(); Sound.sfx('go'); Voice.stop(); done(); };
     });
     const st = UI.ov(`<div class="hdr">${avatarHTML(p)}<div class="ttl">${esc(g.name)}</div><div class="pill" data-hud></div></div><div class="mg" data-mg></div>`, 'full');
     const res = await g.run({ st, mg: $('[data-mg]', st), hud: $('[data-hud]', st), k, p, o });
@@ -2616,6 +2712,550 @@ async function duel(players, o = {}) {
   return { winners: winners.map(w => w.p), results: res, game: id };
 }
 
+/* ===== phone.js ===== */
+'use strict';
+/* =====================================================================
+   PHONE ACTION GAMES (v3) — swipe shots, tilt races, tap & timing and
+   80s-style arcade games. Each player takes a turn on the phone while the
+   TV mirror shows it. Every game returns a 0–100 score that is fair for
+   the player's age (k = difficulty 0.4–1.35, from mgLevel()).
+   ===================================================================== */
+
+/* ---------- tilt (with a drag-your-finger fallback) ---------- */
+const Tilt = {
+  raw: null, zero: null, on: false,
+  ask() {
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') this.listen(); }).catch(() => { });
+      else this.listen();
+    } catch (e) { }
+  },
+  listen() {
+    if (this.on) return; this.on = true;
+    addEventListener('deviceorientation', e => {
+      if (e.beta == null || e.gamma == null) return;
+      const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      let x, y;
+      if (a === 90) { x = e.beta; y = -e.gamma; } else if (a === -90 || a === 270) { x = -e.beta; y = e.gamma; } else { x = e.gamma; y = e.beta; }
+      this.raw = [x, y];
+    });
+  },
+  calibrate() { this.zero = this.raw ? this.raw.slice() : null; },
+  read(sens = 22) { if (!this.raw) return null; const z = this.zero || [0, 0]; return [clamp((this.raw[0] - z[0]) / sens, -1, 1), clamp((this.raw[1] - z[1]) / sens, -1, 1)]; }
+};
+
+/* ---------- canvas & input helpers ---------- */
+function stage(mg, bg) {
+  mg.innerHTML = ''; mg.style.padding = '0'; mg.style.background = bg || '#0b1026';
+  const c = document.createElement('canvas'); c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
+  mg.appendChild(c);
+  const r = mg.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  c.width = Math.max(10, Math.round(r.width * d)); c.height = Math.max(10, Math.round(r.height * d));
+  const x = c.getContext('2d'); x.scale(d, d);
+  const S = { c, x, W: r.width, H: r.height, mg,
+    pt(e) { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; },
+    em(ch, X, Y, size, rot) { x.save(); x.translate(X, Y); if (rot) x.rotate(rot); x.font = `${size}px "Apple Color Emoji","Segoe UI Emoji",serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 0, 0); x.restore(); },
+    text(t, X, Y, size, col = '#fff', align = 'center') { x.save(); x.font = `800 ${size}px system-ui,-apple-system,sans-serif`; x.textAlign = align; x.textBaseline = 'middle'; x.lineWidth = Math.max(2, size / 7); x.strokeStyle = 'rgba(0,0,0,.6)'; x.strokeText(t, X, Y); x.fillStyle = col; x.fillText(t, X, Y); x.restore(); },
+    clear(fill) { x.clearRect(0, 0, r.width, r.height); if (fill) { x.fillStyle = fill; x.fillRect(0, 0, r.width, r.height); } }
+  };
+  return S;
+}
+/* swipe: calls on({dx,dy,len,ms,x0,y0}) on release */
+function onSwipe(S, on) {
+  let st = null;
+  S.c.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = S.pt(e); st = { x, y, t: msNow() }; });
+  const up = e => { if (!st) return; const [x, y] = S.pt(e); const d = { dx: x - st.x, dy: y - st.y, ms: Math.max(16, msNow() - st.t), x0: st.x, y0: st.y }; d.len = Math.hypot(d.dx, d.dy); st = null; on(d); };
+  S.c.addEventListener('pointerup', up); S.c.addEventListener('pointercancel', () => st = null);
+}
+/* finger x position (for paddles & ships) */
+function fingerX(S) { const o = { x: null }; const mv = e => { e.preventDefault(); o.x = S.pt(e)[0]; }; S.c.addEventListener('pointerdown', mv); S.c.addEventListener('pointermove', mv); return o; }
+/* direction control: swipes + on-screen arrows + keyboard */
+function dirPad(S, on) {
+  onSwipe(S, d => { if (d.len < 14) return; on(Math.abs(d.dx) > Math.abs(d.dy) ? (d.dx > 0 ? 'R' : 'L') : (d.dy > 0 ? 'D' : 'U')); });
+  const pad = document.createElement('div'); pad.className = 'dpad';
+  pad.innerHTML = ['U', 'L', 'R', 'D'].map(k => `<button data-d="${k}">${{ U: '▲', L: '◀', R: '▶', D: '▼' }[k]}</button>`).join('');
+  pad.addEventListener('pointerdown', e => { const b = e.target.closest('[data-d]'); if (!b) return; e.preventDefault(); e.stopPropagation(); on(b.dataset.d); });
+  S.mg.appendChild(pad);
+  const kh = e => { const m = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R' }[e.key]; if (m) { e.preventDefault(); on(m); } };
+  addEventListener('keydown', kh); const g = Session.gen; const chk = setInterval(() => { if (g !== Session.gen || !S.c.isConnected) { removeEventListener('keydown', kh); clearInterval(chk); } }, 500);
+}
+/* tilt-or-drag steering: returns () => [x,y] in −1..1 */
+function steer(S) {
+  Tilt.calibrate(); const drag = { v: null };
+  const mv = e => { e.preventDefault(); const [x, y] = S.pt(e); drag.v = [clamp((x - S.W / 2) / (S.W * .3), -1, 1), clamp((y - S.H / 2) / (S.H * .3), -1, 1)]; };
+  S.c.addEventListener('pointerdown', mv); S.c.addEventListener('pointermove', mv);
+  S.c.addEventListener('pointerup', () => drag.v = null); S.c.addEventListener('pointercancel', () => drag.v = null);
+  return () => drag.v || Tilt.read() || [0, 0];
+}
+const DIRV = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
+async function countdown(S, draw) { for (const n of ['3', '2', '1', 'GO!']) { draw && draw(); S.text(n, S.W / 2, S.H / 2, Math.min(S.W, S.H) * .28, n === 'GO!' ? '#35e07c' : '#ffd34d'); Sound.sfx(n === 'GO!' ? 'go' : 'tick'); await Session.sleep(n === 'GO!' ? 350 : 520); } }
+
+/* ================= SHOTS & THROWS ================= */
+
+/* Swish Shot — swipe up to shoot hoops, most made in 30 seconds */
+Mini.add('hoops', {
+  name: 'Swish Shot', em: '🏀', tags: ['phone', 'shots', 'sports'], how: '<b>Swipe up</b> from the ball to shoot. Aim at the hoop, and swipe about <b>halfway up the screen</b> for the right power. Most baskets in 30 seconds!',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'linear-gradient(#1e293b,#7c2d12 70%,#b45309)'); const { x, W, H } = S;
+    const dur = 30, goal = Math.round(5 + 7 * k), moveAmp = k > .6 ? (k - .55) * W * .28 : 0, rim = W * clamp(.085 - .03 * k, .045, .075), tol = .34 - .14 * k;
+    let made = 0, shots = 0, ball = null, msg = null, t0 = null;
+    const hoopY = H * .24, bx = W / 2, by = H * .84, dist = by - hoopY;
+    onSwipe(S, d => {
+      if (ball || d.dy > -25) return; if (!t0) t0 = msNow();
+      const power = (-d.dy) / (H * .45), aim = bx + (d.dx / -d.dy) * dist; shots++;
+      ball = { t: msNow(), power, aim, dur: 650 };
+      Sound.sfx('whoosh');
+    });
+    const hoopX = t => W / 2 + Math.sin(t / 900) * moveAmp, born = msNow();
+    await rafLoop(() => {
+      if (!t0 && msNow() - born > 8000) t0 = msNow();
+      const t = msNow(), hx = hoopX(t), left = t0 ? dur - (t - t0) / 1000 : dur;
+      hud.textContent = t0 ? `⏱ ${Math.max(0, left).toFixed(1)}s · 🏀 ${made} made (goal ${goal})` : 'Swipe up to start!';
+      x.clearRect(0, 0, W, H);
+      // backboard + hoop
+      x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(hx - rim * 2.2, hoopY - rim * 2.6, rim * 4.4, rim * 2.4); x.strokeStyle = '#ef4444'; x.lineWidth = 3; x.strokeRect(hx - rim * .9, hoopY - rim * 1.6, rim * 1.8, rim * 1.2);
+      x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 2; for (let i = -3; i <= 3; i++) { x.beginPath(); x.moveTo(hx + i * rim / 3.2, hoopY); x.lineTo(hx + i * rim / 5, hoopY + rim * 1.3); x.stroke(); }
+      x.strokeStyle = '#f97316'; x.lineWidth = 4; x.beginPath(); x.ellipse(hx, hoopY, rim, rim * .28, 0, 0, Math.PI * 2); x.stroke();
+      if (ball) {
+        const f = Math.min(1, (t - ball.t) / ball.dur), sh = Math.min(1.25, ball.power);
+        const ex = ball.aim, ey = hoopY + (1 - sh) * dist * .9 - (sh > 1 + tol ? (sh - 1) * dist * .6 : 0);
+        const px = bx + (ex - bx) * f, py = by + (ey - by) * f - Math.sin(f * Math.PI) * dist * .45 * sh, sc = 1 - .45 * f;
+        S.em('🏀', px, py, 56 * sc, f * 6);
+        if (f >= 1) {
+          const ok = Math.abs(ball.aim - hx) < rim * .95 && Math.abs(ball.power - 1) < tol;
+          if (ok) { made++; Sound.sfx('swish'); Sound.sfx('crowd'); msg = { t, s: RNG.pick(['SWISH!', 'BUCKET!', 'NOTHING BUT NET!', 'SPLASH!']), c: '#35e07c' }; FX.confetti(25); }
+          else { Sound.sfx('thud'); msg = { t, s: ball.power < 1 - tol ? 'Too short!' : ball.power > 1 + tol ? 'Too strong!' : 'Rim out!', c: '#ff6b6b' }; }
+          ball = null;
+        }
+      } else S.em('🏀', bx, by, 56);
+      if (msg && t - msg.t < 700) S.text(msg.s, W / 2, H * .55, Math.min(W, H) * .1, msg.c);
+      if (!t0) S.text('⬆ swipe up', bx, by - 60, 22, '#ffd34d');
+      if (t0 && left <= 0 && !ball) return true;
+    });
+    return { score: made / goal * 100, raw: made, label: `${made} baskets out of ${shots} shots` };
+  }
+});
+
+/* Flick Kick — swipe field goals through the uprights, with wind */
+Mini.add('flick', {
+  name: 'Flick Kick', em: '🥅', tags: ['phone', 'shots', 'sports'], how: '<b>Swipe up</b> to kick. Longer swipe = longer kick. Watch the <b>wind</b> arrow and aim a little against it! 6 kicks, each one farther.',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'linear-gradient(#0c4a6e,#166534 55%,#14532d)'); const { x, W, H } = S;
+    const yards = [20, 27, 34, 41, 48, 55]; let made = 0, i = 0, ball = null, msg = null, wind = 0;
+    const newWind = () => { wind = (Math.random() * 2 - 1) * (.3 + .7 * k) * (1 + i * .1); };
+    newWind(); let wait = msNow();
+    onSwipe(S, d => { if (ball || i >= 6 || d.dy > -25) return; ball = { t: msNow(), power: (-d.dy) / (H * .55), aim: d.dx / -d.dy }; Sound.sfx('kick'); });
+    await rafLoop(() => {
+      const t = msNow();
+      if (!ball && i < 6 && t - wait > 15000) { i++; wait = t; newWind(); msg = { t, s: 'Delay of game!', c: '#ff6b6b' }; }
+      if (ball) wait = t; if (i >= 6 && !ball && (!msg || t - msg.t > 900)) return true;
+      const need = .45 + i * .1, half = W * (.16 - .012 * i) * (1.15 - .25 * k), postY = H * .2, cx = W / 2;
+      hud.textContent = `Kick ${Math.min(6, i + 1)} of 6 · ${yards[Math.min(5, i)]} yards · ✅ ${made}`;
+      x.clearRect(0, 0, W, H);
+      for (let l = 0; l < 6; l++) { const yy = H * (.35 + l * .12); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
+      x.strokeStyle = '#facc15'; x.lineWidth = 6; x.beginPath(); x.moveTo(cx - half, postY - H * .14); x.lineTo(cx - half, postY); x.lineTo(cx + half, postY); x.lineTo(cx + half, postY - H * .14); x.moveTo(cx, postY); x.lineTo(cx, postY + H * .1); x.stroke();
+      S.text(`💨 ${wind > 0 ? '→' : '←'} wind ${Math.abs(wind * 10).toFixed(0)} mph`, W * .82, H * .08, 16, '#bae6fd');
+      const bx = cx, by = H * .86;
+      if (ball) {
+        const f = Math.min(1, (t - ball.t) / 800), dist = by - postY, land = cx + ball.aim * dist + wind * W * .12 * f * f;
+        const py = by - dist * Math.min(1.2, ball.power / need) * f, px = cx + (land - cx) * f;
+        S.em('🏈', px, py, 46 * (1 - .5 * f), f * 12);
+        if (f >= 1) {
+          const ok = ball.power >= need && Math.abs(land - cx) < half * .92;
+          if (ok) { made++; Sound.sfx('crowd'); msg = { t, s: "IT'S GOOD!", c: '#35e07c' }; FX.confetti(30); } else { Sound.sfx('lose'); msg = { t, s: ball.power < need ? 'Short!' : land < cx ? 'Wide left!' : 'Wide right!', c: '#ff6b6b' }; }
+          ball = null; i++; newWind();
+        }
+      } else if (i < 6) S.em('🏈', bx, by, 46);
+      if (msg && t - msg.t < 850) S.text(msg.s, W / 2, H * .5, Math.min(W, H) * .1, msg.c);
+    });
+    return { score: made / 6 * 100, raw: made, label: `${made} of 6 field goals` };
+  }
+});
+
+/* Strike Zone — tap to throw when the aim wobbles over the target box */
+Mini.add('strikes', {
+  name: 'Strike Zone', em: '🎯', tags: ['phone', 'shots', 'sports', 'timing'], how: 'The catcher calls a box. Your aim <b>wobbles</b> around, so <b>tap to throw</b> when it\'s on the glowing box. Bullseye = 2 points, any strike = 1. Focus on strikes!',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'radial-gradient(circle at 50% 60%,#78350f,#1c1917)'); const { x, W, H } = S;
+    const Z = { w: Math.min(W * .34, H * .62), h: Math.min(W * .34, H * .62) }; Z.x = W / 2 - Z.w / 2; Z.y = H * .52 - Z.h / 2;
+    const N = 8; let n = 0, pts = 0, target = RNG.int(0, 8), shot = null, msg = null, ph = Math.random() * 9;
+    const amp = Z.w * (.28 + .5 * k), spd = .0016 + .0016 * k;
+    const aim = t => [W / 2 + Math.sin(t * spd * 1.3 + ph) * amp * .55 + Math.sin(t * spd * 2.7) * amp * .25, H * .52 + Math.cos(t * spd * 1.1 + ph) * amp * .45 + Math.sin(t * spd * 3.1) * amp * .2];
+    let idle = msNow(); const throwIt = () => { const [ax, ay] = aim(msNow()); shot = { t: msNow(), ax, ay }; Sound.sfx('whoosh'); idle = msNow(); };
+    S.c.addEventListener('pointerdown', e => { e.preventDefault(); if (shot || n >= N) return; throwIt(); });
+    await rafLoop(() => {
+      const t = msNow(); if (!shot && n < N && t - idle > 10000) throwIt(); if (shot) idle = t; if (n >= N && !shot && (!msg || t - msg.t > 900)) return true;
+      hud.textContent = `Pitch ${Math.min(N, n + 1)} of ${N} · ${pts} pts`;
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(Z.x, Z.y, Z.w, Z.h);
+      for (let c = 0; c < 9; c++) { const cx = Z.x + (c % 3) * Z.w / 3, cy = Z.y + Math.floor(c / 3) * Z.h / 3; x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2; x.strokeRect(cx, cy, Z.w / 3, Z.h / 3); if (c === target) { x.fillStyle = `rgba(53,224,124,${.35 + .2 * Math.sin(t / 150)})`; x.fillRect(cx + 2, cy + 2, Z.w / 3 - 4, Z.h / 3 - 4); } }
+      S.em('🧤', W / 2, Z.y + Z.h + 26, 38);
+      if (shot) {
+        const f = Math.min(1, (t - shot.t) / 420); S.em('⚾', W / 2 + (shot.ax - W / 2) * f, H * .95 + (shot.ay - H * .95) * f, 50 - 26 * f);
+        if (f >= 1) {
+          const inZ = shot.ax > Z.x && shot.ax < Z.x + Z.w && shot.ay > Z.y && shot.ay < Z.y + Z.h;
+          const cell = inZ ? Math.floor((shot.ax - Z.x) / (Z.w / 3)) + 3 * Math.floor((shot.ay - Z.y) / (Z.h / 3)) : -1;
+          const g = cell === target ? 2 : inZ ? 1 : 0; pts += g; n++;
+          Sound.sfx(g ? 'mitt' : 'wrong'); msg = { t, s: g === 2 ? 'BULLSEYE! 🔥' : g ? 'STRIKE!' : 'Ball…', c: g ? '#35e07c' : '#ff6b6b', ax: shot.ax, ay: shot.ay }; if (g === 2) FX.confetti(20);
+          shot = null; target = RNG.int(0, 8);
+        }
+      } else if (n < N) { const [ax, ay] = aim(t); x.strokeStyle = '#ffd34d'; x.lineWidth = 3; x.beginPath(); x.arc(ax, ay, 14, 0, Math.PI * 2); x.moveTo(ax - 22, ay); x.lineTo(ax + 22, ay); x.moveTo(ax, ay - 22); x.lineTo(ax, ay + 22); x.stroke(); }
+      if (msg && t - msg.t < 850) { S.em('⚾', msg.ax, msg.ay, 22); S.text(msg.s, W / 2, H * .1, Math.min(W, H) * .09, msg.c); }
+    });
+    return { score: pts / (N * 2) * 100 + (pts >= N ? 10 : 0), raw: pts, label: `${pts} points on ${N} pitches` };
+  }
+});
+
+/* Backyard Battle — slingshot a super sheep at the crate (a nod to Dad's favorite worm game) */
+Mini.add('lob', {
+  name: 'Backyard Battle', em: '🐑', tags: ['phone', 'shots', 'arcade'], how: '<b>Drag back</b> from your launcher like a slingshot, then let go to fling the Super Sheep. Hit the 📦 crate! Watch the <b>wind</b>. 5 shots.',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'linear-gradient(#38bdf8,#bae6fd 60%)'); const { x, W, H } = S;
+    const ground = H * .86, L = { x: W * .1, y: ground - 18 }, g = 520;
+    let shots = 0, hits = 0, close = 0, proj = null, msg = null, drag = null, tgt, hill, wind;
+    const setup = () => { tgt = { x: W * (.6 + Math.random() * .32), y: ground - 16 }; hill = { x: W * (.33 + Math.random() * .12), w: W * .14, h: H * (.15 + .25 * k * Math.random() + .08) }; wind = (Math.random() * 2 - 1) * 60 * k; };
+    setup();
+    const hillTop = px => { const d = Math.abs(px - hill.x - hill.w / 2) / (hill.w / 2); return d < 1 ? ground - hill.h * (1 - d * d) : ground; };
+    S.c.addEventListener('pointerdown', e => { e.preventDefault(); if (proj || shots >= 5) return; drag = { s: S.pt(e), c: S.pt(e) }; });
+    S.c.addEventListener('pointermove', e => { if (drag) drag.c = S.pt(e); });
+    S.c.addEventListener('pointerup', () => { if (!drag) return; const dx = drag.s[0] - drag.c[0], dy = drag.s[1] - drag.c[1]; drag = null; if (Math.hypot(dx, dy) < 15) return; const m = 4.2; proj = { x: L.x, y: L.y, vx: dx * m, vy: dy * m, t: msNow() }; shots++; Sound.sfx('boing'); });
+    let prev = msNow(), idle = msNow();
+    await rafLoop(() => {
+      const t = msNow(), dt = Math.min(.04, (t - prev) / 1000); prev = t;
+      if (proj || drag) idle = t; else if (shots < 5 && t - idle > 20000) { shots++; idle = t; msg = { t, s: 'Too slow!', c: '#dc2626', x: L.x, y: L.y }; }
+      if (shots >= 5 && !proj && (!msg || t - msg.t > 1000)) return true;
+      hud.textContent = `Shot ${Math.min(5, shots + (proj ? 0 : 1))} of 5 · 💥 ${hits} hits · 💨 ${wind > 0 ? '→' : '←'} ${Math.abs(wind / 6).toFixed(0)}`;
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = '#4d7c0f'; x.beginPath(); x.moveTo(0, ground); for (let px = 0; px <= W; px += 6) x.lineTo(px, hillTop(px)); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+      x.fillStyle = '#65a30d'; x.fillRect(0, ground, W, 4);
+      S.em('🏹', L.x, L.y, 34); S.em('📦', tgt.x, tgt.y, 34); S.em('🪱', tgt.x + 30, tgt.y + 4, 22);
+      if (!drag && !proj && shots === 0) S.text('👆 Drag back from the bow, then let go!', W / 2, H * .2, Math.min(26, W / 22), '#1e3a8a');
+      if (drag) {
+        const dx = drag.s[0] - drag.c[0], dy = drag.s[1] - drag.c[1]; let px = L.x, py = L.y, vx = dx * 4.2, vy = dy * 4.2;
+        const steps = Math.round(28 * (1.45 - k)); x.fillStyle = 'rgba(255,255,255,.85)';
+        for (let s2 = 0; s2 < steps; s2++) { for (let j = 0; j < 3; j++) { vx += wind * .016; vy += g * .016; px += vx * .016; py += vy * .016; } x.beginPath(); x.arc(px, py, 3, 0, Math.PI * 2); x.fill(); }
+      }
+      if (proj) {
+        proj.vx += wind * dt; proj.vy += g * dt; proj.x += proj.vx * dt; proj.y += proj.vy * dt;
+        S.em('🐑', proj.x, proj.y, 30, (t - proj.t) / 120);
+        const hitT = Math.hypot(proj.x - tgt.x, proj.y - tgt.y) < 30 + 10 * (1.35 - k);
+        if (hitT || proj.y > hillTop(proj.x) || proj.x > W + 40 || proj.x < -40) {
+          const d = Math.abs(proj.x - tgt.x);
+          if (hitT) { hits++; Sound.sfx('boom'); FX.confetti(40); msg = { t, s: 'DIRECT HIT! 💥', c: '#16a34a', x: tgt.x, y: tgt.y }; setTimeout(() => setup(), 700); }
+          else { close += clamp(1 - d / (W * .4), 0, 1); Sound.sfx('thud'); msg = { t, s: d < W * .08 ? 'So close!' : 'Missed!', c: '#dc2626', x: proj.x, y: Math.min(proj.y, ground) }; }
+          proj = null;
+        }
+      }
+      if (msg && t - msg.t < 900) { S.em('💥', msg.x, msg.y, 44); S.text(msg.s, W / 2, H * .15, Math.min(W, H) * .09, msg.c); }
+    });
+    return { score: hits / 5 * 85 + close / 5 * 15 + (hits >= 3 ? 10 : 0), raw: hits, label: `${hits} direct hit${hits === 1 ? '' : 's'} out of 5` };
+  }
+});
+
+/* ================= TILT RACES ================= */
+
+/* Tilt Racer — tilt to steer, dodge cones, grab coins */
+Mini.add('tiltrace', {
+  name: 'Tilt Racer', em: '🏎️', tilt: true, tags: ['phone', 'tilt'], how: '<b>Tilt the phone</b> left and right to steer (or drag your finger). Dodge 🚧 cones and 🛢️ oil, grab 🪙 coins. 3 crashes and you\'re out!',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, '#3f3f46'); const { x, W, H } = S; const get = steer(S);
+    const dur = 25, roadL = W * .18, roadR = W * .82, spd = H * (.45 + .5 * k);
+    let car = W / 2, lives = 3, coins = 0, obs = [], last = 0, inv = 0, off = 0, t0 = null, prev = 0;
+    await countdown(S, () => { x.clearRect(0, 0, W, H); });
+    t0 = prev = msNow();
+    const end = await rafLoop(() => {
+      const t = msNow(), dt = Math.min(.04, (t - prev) / 1000); prev = t; const el = (t - t0) / 1000;
+      const [sx] = get(); car = clamp(car + sx * W * 1.1 * dt, roadL + 18, roadR - 18); off = (off + spd * dt) % 60;
+      if (t - last > (700 / k) * (.6 + Math.random() * .7)) { last = t; const ty = Math.random() < .3 ? '🪙' : RNG.pick(['🚧', '🛢️', '🚙']); obs.push({ x: roadL + 25 + Math.random() * (roadR - roadL - 50), y: -30, ty }); }
+      x.fillStyle = '#15803d'; x.fillRect(0, 0, W, H); x.fillStyle = '#3f3f46'; x.fillRect(roadL, 0, roadR - roadL, H);
+      x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 4; x.setLineDash([26, 34]); x.lineDashOffset = -off; x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W / 2, H); x.stroke(); x.setLineDash([]);
+      x.fillStyle = '#ef4444'; for (let yy = -60 + off; yy < H; yy += 60) { x.fillRect(roadL - 8, yy, 8, 30); x.fillRect(roadR, yy + 30, 8, 30); }
+      for (const o of obs) { o.y += spd * dt * (o.ty === '🚙' ? .7 : 1); S.em(o.ty, o.x, o.y, 34);
+        if (!o.gone && Math.abs(o.y - H * .82) < 26 && Math.abs(o.x - car) < 30) { o.gone = true; if (o.ty === '🪙') { coins++; Sound.sfx('coin'); } else if (t > inv) { lives--; inv = t + 1200; Sound.sfx('crash'); } } }
+      obs = obs.filter(o => o.y < H + 40 && !(o.gone && o.ty === '🪙'));
+      if (!(t < inv && Math.floor(t / 100) % 2)) S.em('🏎️', car, H * .82, 46, -Math.PI / 2);
+      hud.textContent = `⏱ ${Math.max(0, dur - el).toFixed(1)}s · ❤️ ${lives} · 🪙 ${coins}`;
+      if (lives <= 0) return 'crash'; if (el >= dur) return 'done';
+    });
+    const goal = Math.round(4 + 6 * k), surv = end === 'done' ? 1 : clamp((msNow() - t0) / 1000 / dur, 0, 1);
+    return { score: surv * 45 + lives / 3 * 25 + Math.min(1, coins / goal) * 30, raw: coins, label: `${end === 'done' ? 'Finished!' : 'Crashed out'} · ${coins} coins · ${lives} ❤️ left` };
+  }
+});
+
+/* Marble Maze — tilt the marble to the flag, avoid the holes */
+const MAZES = [
+  { walls: [[.25, 0, .04, .62], [.55, .38, .04, .62]], holes: [], start: [.1, .85], goal: [.9, .12] },
+  { walls: [[.2, 0, .04, .65], [.45, .35, .04, .65], [.7, 0, .04, .65]], holes: [[.33, .8], [.58, .2]], start: [.08, .88], goal: [.9, .88] },
+  { walls: [[.18, .2, .04, .8], [.36, 0, .04, .7], [.54, .3, .04, .7], [.72, 0, .04, .72], [.18, .2, .12, .04]], holes: [[.27, .1], [.45, .85], [.63, .15], [.82, .82], [.9, .45]], start: [.07, .9], goal: [.9, .1] }
+];
+Mini.add('marble', {
+  long: true, name: 'Marble Maze', em: '🔮', tilt: true, tags: ['phone', 'tilt'], how: '<b>Tilt the phone</b> (or drag your finger) to roll the marble around the walls to the 🏁 flag. Fall in a hole ⚫ and you start over!',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'linear-gradient(135deg,#92400e,#78350f)'); const { x, W, H } = S; const get = steer(S);
+    const M = MAZES[k < .6 ? 0 : k < 1 ? 1 : 2], lim = 45, R = Math.min(W, H) * .035, hr = R * 1.5;
+    const walls = M.walls.map(([a, b, c, d]) => [a * W, b * H, c * W, d * H]);
+    let m = { x: M.start[0] * W, y: M.start[1] * H, vx: 0, vy: 0 }, falls = 0, t0 = msNow(), prev = t0, won = false;
+    const reset = () => { m = { x: M.start[0] * W, y: M.start[1] * H, vx: 0, vy: 0 }; };
+    const end = await rafLoop(() => {
+      const t = msNow(), dt = Math.min(.035, (t - prev) / 1000); prev = t; const el = (t - t0) / 1000;
+      const [ax, ay] = get(), acc = Math.min(W, H) * 2.2 * (.75 + .35 * k);
+      m.vx = (m.vx + ax * acc * dt) * .985; m.vy = (m.vy + ay * acc * dt) * .985;
+      let nx = m.x + m.vx * dt, ny = m.y + m.vy * dt;
+      if (nx < R) { nx = R; m.vx *= -.3; } if (nx > W - R) { nx = W - R; m.vx *= -.3; } if (ny < R) { ny = R; m.vy *= -.3; } if (ny > H - R) { ny = H - R; m.vy *= -.3; }
+      for (const [wx, wy, ww, wh] of walls) {
+        if (nx + R > wx && nx - R < wx + ww && m.y + R > wy && m.y - R < wy + wh) { nx = m.vx > 0 ? wx - R : wx + ww + R; m.vx *= -.3; }
+        if (nx + R > wx && nx - R < wx + ww && ny + R > wy && ny - R < wy + wh) { ny = m.vy > 0 ? wy - R : wy + wh + R; m.vy *= -.3; }
+      }
+      m.x = nx; m.y = ny;
+      for (const [hx, hy] of M.holes) if (Math.hypot(m.x - hx * W, m.y - hy * H) < hr * .8) { falls++; Sound.sfx('lose'); reset(); t0 -= 3000; }
+      if (Math.hypot(m.x - M.goal[0] * W, m.y - M.goal[1] * H) < hr) { won = true; return 'win'; }
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = '#fde68a'; for (const [wx, wy, ww, wh] of walls) { x.fillRect(wx, wy, ww, wh); }
+      for (const [hx, hy] of M.holes) { x.fillStyle = '#0a0a0a'; x.beginPath(); x.arc(hx * W, hy * H, hr, 0, Math.PI * 2); x.fill(); }
+      x.fillStyle = 'rgba(53,224,124,.4)'; x.beginPath(); x.arc(M.goal[0] * W, M.goal[1] * H, hr * 1.2, 0, Math.PI * 2); x.fill(); S.em('🏁', M.goal[0] * W, M.goal[1] * H, hr * 1.8);
+      const gr = x.createRadialGradient(m.x - R * .3, m.y - R * .3, 1, m.x, m.y, R); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#6366f1'); x.fillStyle = gr; x.beginPath(); x.arc(m.x, m.y, R, 0, Math.PI * 2); x.fill();
+      hud.textContent = `⏱ ${Math.max(0, lim - el).toFixed(1)}s · holes: ${falls}`;
+      if (el >= lim) return 'time';
+    });
+    const used = (msNow() - t0) / 1000, dGoal = Math.hypot(m.x - M.goal[0] * W, m.y - M.goal[1] * H) / Math.hypot(W, H);
+    if (won) { Sound.sfx('fanfare'); FX.confetti(60); }
+    return { score: won ? 55 + 45 * clamp((lim - used) / (lim * .7), 0, 1) : 40 * clamp(1 - dGoal, 0, 1), raw: won ? Math.round(used) : 0, label: won ? `Made it in ${used.toFixed(1)} seconds!` : 'Out of time' };
+  }
+});
+
+/* ================= TAP & TIMING ================= */
+
+/* 100-Meter Dash — alternate LEFT and RIGHT taps as fast as you can */
+Mini.add('sprint', {
+  name: '100-Meter Dash', em: '🏃', tags: ['phone', 'timing', 'sports'], how: 'Tap <b>LEFT</b>, <b>RIGHT</b>, <b>LEFT</b>, <b>RIGHT</b>… as fast as you can! Tapping the same side twice makes you stumble. Beat the pace robot 🤖!',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'linear-gradient(#0ea5e9 0 35%,#b91c1c 35%)'); const { x, W, H } = S;
+    const steps = 50, target = 9 / Math.pow(k, .6); let n = 0, lastSide = null, stumble = 0, t0 = null, fin = null;
+    const btns = document.createElement('div'); btns.className = 'sprintbtns'; btns.innerHTML = '<button data-s="L">👟 LEFT</button><button data-s="R">RIGHT 👟</button>'; mg.appendChild(btns);
+    btns.addEventListener('pointerdown', e => { const b = e.target.closest('[data-s]'); if (!b || fin) return; e.preventDefault(); const sd = b.dataset.s; if (!t0) t0 = msNow(); if (msNow() < stumble) return; if (sd === lastSide) { stumble = msNow() + 350; Sound.sfx('wrong'); return; } lastSide = sd; n++; Sound.sfx('step'); if (n >= steps) fin = msNow(); });
+    const born = msNow();
+    await rafLoop(() => {
+      if (!t0 && msNow() - born > 10000) t0 = msNow();
+      const t = msNow(), el = t0 ? ((fin || t) - t0) / 1000 : 0, bot = t0 ? Math.min(1, el / target) : 0;
+      x.clearRect(0, 0, W, H);
+      for (let l = 0; l < 3; l++) { const yy = H * (.42 + l * .14); x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
+      x.fillStyle = '#fff'; x.fillRect(W * .9, H * .36, 6, H * .34);
+      const px = W * .06 + (W * .84) * (n / steps), bx = W * .06 + W * .84 * bot;
+      S.em('🤖', bx, H * .63, 36); S.em('🏃', px, H * .5, 44, 0);
+      S.text(t0 ? `${el.toFixed(2)}s` : 'Tap to start!', W / 2, H * .16, 30, '#fff');
+      hud.textContent = `${Math.round(n / steps * 100)} meters · robot pace ${target.toFixed(1)}s`;
+      if (fin && t - fin > 700) return true;
+      if (t0 && el > 40) { fin = t; return true; }
+    });
+    btns.remove();
+    const time = ((fin || msNow()) - t0) / 1000; const done = n >= steps;
+    if (done && time < target) { Sound.sfx('fanfare'); FX.confetti(50); }
+    return { score: done ? clamp(100 * target / time, 0, 100) : n / steps * 40, raw: Math.round(time * 100) / 100, label: done ? `${time.toFixed(2)} seconds${time < target ? ' — beat the robot!' : ''}` : 'Did not finish' };
+  }
+});
+
+/* Tower Stack — tap to drop each sliding block, stack as high as you can */
+Mini.add('stack', {
+  name: 'Tower Stack', em: '🏗️', tags: ['phone', 'timing'], how: 'A block slides back and forth. <b>Tap</b> to drop it on the tower. Whatever hangs over gets chopped off! Stack 15 floors.',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'linear-gradient(#1e1b4b,#7c3aed)'); const { x, W, H } = S;
+    const bh = Math.max(14, H / 20), goal = 15; let tower = [{ x: W / 2 - W * .16, w: W * .32 }], cur = null, dir = 1, over = false, perfect = 0, fall = null;
+    const spawn = () => { const top = tower[tower.length - 1]; cur = { x: dir > 0 ? 0 : W - top.w, w: top.w, v: W * (.32 + .34 * k + tower.length * .025) }; };
+    spawn();
+    let idle = msNow(); const drop = () => { if (over || !cur) return; idle = msNow(); const top = tower[tower.length - 1]; const l = Math.max(cur.x, top.x), r = Math.min(cur.x + cur.w, top.x + top.w);
+      if (r - l <= 2) { over = true; fall = { ...cur, y: 0, t: msNow() }; Sound.sfx('crash'); return; }
+      let nb = { x: l, w: r - l }; if (Math.abs(cur.x - top.x) < 5) { nb = { x: top.x, w: top.w }; perfect++; Sound.sfx('ding'); } else Sound.sfx('thud');
+      tower.push(nb); dir = -dir; cur = null; if (tower.length - 1 >= goal) { over = true; FX.confetti(80); Sound.sfx('fanfare'); } else spawn(); };
+    S.c.addEventListener('pointerdown', e => { e.preventDefault(); drop(); });
+    let prev = msNow(), endT = null;
+    await rafLoop(() => {
+      const t = msNow(), dt = Math.min(.04, (t - prev) / 1000); prev = t;
+      if (cur && t - idle > 9000) drop();
+      if (cur) { cur.x += cur.v * dt * dir; if (cur.x < 0) { cur.x = 0; dir = 1; } if (cur.x + cur.w > W) { cur.x = W - cur.w; dir = -1; } }
+      const view = Math.max(0, tower.length + 2 - Math.floor(H / bh * .75)) * bh;
+      x.clearRect(0, 0, W, H);
+      tower.forEach((b, i) => { const y = H - (i + 1) * bh + view; x.fillStyle = `hsl(${(i * 23) % 360},80%,60%)`; x.fillRect(b.x, y, b.w, bh - 2); });
+      if (cur) { const y = H - (tower.length + 1) * bh + view; x.fillStyle = '#fff'; x.fillRect(cur.x, y, cur.w, bh - 2); }
+      hud.textContent = `🏢 ${tower.length - 1} floors · ✨ ${perfect} perfect`;
+      if (over) { if (!endT) endT = t; S.text(tower.length - 1 >= goal ? 'SKYSCRAPER! 🏆' : 'Timber!', W / 2, H * .3, Math.min(W, H) * .1, '#ffd34d'); if (t - endT > 1100) return true; }
+    });
+    const fl = tower.length - 1;
+    return { score: fl / goal * 92 + Math.min(8, perfect * 2), raw: fl, label: `${fl} floors tall · ${perfect} perfect drops` };
+  }
+});
+
+/* Six-Seven Snap — tap ONLY when you see a 6 or a 7 */
+Mini.add('sixseven', {
+  name: 'Six-Seven Snap', em: '🤷', tags: ['phone', 'timing', 'reflex'], how: 'Numbers flash one at a time. Tap <b>only</b> when you see a <b>6</b> or a <b>7</b>. Tap anything else and you lose a point!',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'linear-gradient(135deg,#f97316,#7c3aed)'); const { x, W, H } = S;
+    const N = 26, gap = 1100 / (.6 + .7 * k); let i = 0, hits = 0, wrong = 0, targets = 0, cur = null, tapped = false, flash = null;
+    const seq = Array.from({ length: N }, () => Math.random() < .38 ? RNG.pick([6, 7]) : RNG.pick([0, 1, 2, 3, 4, 5, 8, 9, 16, 76, 9, 1]));
+    S.c.addEventListener('pointerdown', e => { e.preventDefault(); if (cur == null || tapped) return; tapped = true; if (cur === 6 || cur === 7) { hits++; Sound.sfx('correct'); flash = { c: '#35e07c', t: msNow() }; } else { wrong++; Sound.sfx('wrong'); flash = { c: '#ef4444', t: msNow() }; } });
+    let shown = msNow();
+    await rafLoop(() => {
+      const t = msNow();
+      if (cur == null || t - shown > gap) { if (i >= N) return true; cur = seq[i++]; if (cur === 6 || cur === 7) targets++; tapped = false; shown = t; }
+      x.clearRect(0, 0, W, H);
+      if (flash && t - flash.t < 250) { x.fillStyle = flash.c; x.globalAlpha = .35; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+      const f = Math.min(1, (t - shown) / 120); S.text(String(cur), W / 2, H / 2, Math.min(W, H) * .55 * f, '#fff');
+      hud.textContent = `${i}/${N} · ✅ ${hits} · ❌ ${wrong}`;
+    });
+    return { score: (hits - wrong) / Math.max(1, targets) * 100, raw: hits, label: `${hits} of ${targets} sixes & sevens · ${wrong} oops` };
+  }
+});
+
+/* ================= ARCADE CLASSICS (80s style, all-original art) ================= */
+
+/* Chompy's Maze — eat every dot, dodge the Gloomies */
+const CHOMP_MAP = [
+  '###############',
+  '#o....#.#....o#',
+  '#.##..#.#..##.#',
+  '#.............#',
+  '#.##.#####.##.#',
+  '#....#...#....#',
+  '#.##.#.#.#.##.#',
+  '#o.....#.....o#',
+  '###############'
+];
+Mini.add('chomp', {
+  long: true, name: "Chompy's Maze", em: '👾', tags: ['phone', 'arcade'], how: '<b>Swipe</b> (or use the arrows) to steer Chompy through the maze. Eat all the dots! Big dots let you chomp the 👻 Gloomies for a few seconds.',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, '#05031a'); const { x, W, H } = S;
+    const G = CHOMP_MAP.map(r => r.split('')), R = G.length, C = G[0].length, cs = Math.min(W * .78 / C, H * .96 / R), ox = Math.max(6, (W - cs * C) / 2 - W * .07), oy = (H - cs * R) / 2;
+    let dots = 0; G.forEach(r => r.forEach(c => { if (c === '.' || c === 'o') dots++; }));
+    const total = dots, open = (r, c) => G[r] && G[r][c] && G[r][c] !== '#';
+    let pc = { r: 3, c: 7, d: 'L', nd: 'L', f: 0 }, lives = 3, eaten = 0, gEaten = 0, power = 0;
+    const ghosts = [{ r: 5, c: 6, d: 'U', f: 0, col: '👻' }, { r: 5, c: 8, d: 'U', f: 0, col: '👻' }].concat(k > .9 ? [{ r: 5, c: 7, d: 'U', f: 0, col: '👻' }] : []);
+    const home = ghosts.map(g => ({ r: g.r, c: g.c }));
+    dirPad(S, d => pc.nd = d);
+    const pS = 5.2, gS = 2.4 + 1.6 * k; const t0 = msNow(), dur = 70; let prev = t0, hitT = 0;
+    const stepEnt = (e, spd, dt, choose) => { e.f += spd * dt; while (e.f >= 1) { e.f -= 1; const [dr, dc] = [DIRV[e.d][1], DIRV[e.d][0]]; if (open(e.r + dr, e.c + dc)) { e.r += dr; e.c += dc; } choose(e); } };
+    const end = await rafLoop(() => {
+      const t = msNow(), dt = Math.min(.04, (t - prev) / 1000); prev = t; const el = (t - t0) / 1000;
+      stepEnt(pc, pS, dt, e => { const v = DIRV[e.nd]; if (open(e.r + v[1], e.c + v[0])) e.d = e.nd; const ch = G[e.r][e.c]; if (ch === '.' || ch === 'o') { G[e.r][e.c] = ' '; eaten++; Sound.sfx('tick'); if (ch === 'o') { power = t + 5000; Sound.sfx('sparkle'); } } });
+      if (pc.f === 0) { const v = DIRV[pc.nd]; if (open(pc.r + v[1], pc.c + v[0])) pc.d = pc.nd; }
+      for (const g of ghosts) stepEnt(g, t < power ? gS * .6 : gS, dt, e => {
+        const opts = ['U', 'D', 'L', 'R'].filter(d => { const v = DIRV[d]; return open(e.r + v[1], e.c + v[0]) && !(DIRV[d][0] === -DIRV[e.d][0] && DIRV[d][1] === -DIRV[e.d][1]); });
+        if (!opts.length) { e.d = { U: 'D', D: 'U', L: 'R', R: 'L' }[e.d]; return; }
+        const smart = Math.random() < .35 + .45 * k, sgn = t < power ? -1 : 1;
+        e.d = smart ? opts.sort((a, b) => sgn * (Math.hypot(e.r + DIRV[a][1] - pc.r, e.c + DIRV[a][0] - pc.c) - Math.hypot(e.r + DIRV[b][1] - pc.r, e.c + DIRV[b][0] - pc.c)))[0] : RNG.pick(opts);
+      });
+      for (let i = 0; i < ghosts.length; i++) { const g = ghosts[i]; if (Math.hypot(g.r - pc.r, g.c - pc.c) < .9 && t > hitT) {
+        if (t < power) { gEaten++; Sound.sfx('coin'); Object.assign(g, home[i], { f: 0 }); }
+        else { lives--; hitT = t + 1500; Sound.sfx('lose'); Object.assign(pc, { r: 3, c: 7, f: 0 }); ghosts.forEach((q, j) => Object.assign(q, home[j], { f: 0 })); } } }
+      x.clearRect(0, 0, W, H);
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const ch = G[r][c], X = ox + c * cs, Y = oy + r * cs;
+        if (ch === '#') { x.strokeStyle = '#3b82f6'; x.lineWidth = 2; x.strokeRect(X + 3, Y + 3, cs - 6, cs - 6); }
+        else if (ch === '.') { x.fillStyle = '#fde68a'; x.beginPath(); x.arc(X + cs / 2, Y + cs / 2, cs * .09, 0, Math.PI * 2); x.fill(); }
+        else if (ch === 'o') { x.fillStyle = '#fde68a'; x.beginPath(); x.arc(X + cs / 2, Y + cs / 2, cs * .22 * (1 + .15 * Math.sin(t / 120)), 0, Math.PI * 2); x.fill(); } }
+      const pos = e => { const v = DIRV[e.d], can = open(e.r + v[1], e.c + v[0]) ? e.f : 0; return [ox + (e.c + v[0] * can + .5) * cs, oy + (e.r + v[1] * can + .5) * cs]; };
+      const [px, py] = pos(pc), ang = { R: 0, D: Math.PI / 2, L: Math.PI, U: -Math.PI / 2 }[pc.d], mo = .25 + .2 * Math.abs(Math.sin(t / 80));
+      if (!(t < hitT && Math.floor(t / 120) % 2)) { x.fillStyle = '#facc15'; x.beginPath(); x.moveTo(px, py); x.arc(px, py, cs * .42, ang + mo, ang + Math.PI * 2 - mo); x.closePath(); x.fill(); x.fillStyle = '#111'; x.beginPath(); x.arc(px + Math.cos(ang - 1.2) * cs * .2, py + Math.sin(ang - 1.2) * cs * .2, cs * .05, 0, 7); x.fill(); }
+      for (const g of ghosts) { const [gx, gy] = pos(g); if (t < power) { x.globalAlpha = .7; S.em('🫥', gx, gy, cs * .8); x.globalAlpha = 1; } else S.em(g.col, gx, gy, cs * .8); }
+      hud.textContent = `⏱ ${Math.max(0, dur - el).toFixed(0)}s · ⚪ ${eaten}/${total} · ❤️ ${lives}`;
+      if (eaten >= total) return 'clear'; if (lives <= 0) return 'out'; if (el >= dur) return 'time';
+    });
+    if (end === 'clear') { Sound.sfx('fanfare'); FX.confetti(80); }
+    return { score: end === 'clear' ? 100 : eaten / total * 88 + gEaten * 4, raw: eaten, label: `${end === 'clear' ? 'MAZE CLEARED! ' : ''}${eaten} of ${total} dots · ${gEaten} Gloomies chomped` };
+  }
+});
+
+/* Super Snake — eat apples, don't bite yourself */
+Mini.add('snake', {
+  long: true, name: 'Super Snake', em: '🐍', tags: ['phone', 'arcade'], how: '<b>Swipe</b> or use the arrows to turn. Eat 🍎 apples to grow longer. Don\'t hit the walls or your own tail! 3 lives.',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, '#052e16'); const { x, W, H } = S;
+    const C = 22, R = 11, cs = Math.min(W * .8 / C, H * .94 / R), ox = Math.max(6, (W - cs * C) / 2 - W * .07), oy = (H - cs * R) / 2;
+    let sn, dir, nd, apple, apples = 0, lives = 3; const goal = Math.round(6 + 9 * k), tick = 175 / Math.pow(k, .45);
+    const reset = () => { sn = [[5, 5], [4, 5], [3, 5]]; dir = 'R'; nd = 'R'; };
+    const place = () => { do { apple = [RNG.int(0, C - 1), RNG.int(0, R - 1)]; } while (sn.some(s => s[0] === apple[0] && s[1] === apple[1])); };
+    reset(); place();
+    dirPad(S, d => { if (DIRV[d][0] !== -DIRV[dir][0] || DIRV[d][1] !== -DIRV[dir][1]) nd = d; });
+    const dur = 50, t0 = msNow(); let last = t0;
+    const end = await rafLoop(() => {
+      const t = msNow(), el = (t - t0) / 1000;
+      if (t - last > tick) { last = t; dir = nd; const h = [sn[0][0] + DIRV[dir][0], sn[0][1] + DIRV[dir][1]];
+        if (h[0] < 0 || h[1] < 0 || h[0] >= C || h[1] >= R || sn.some(s => s[0] === h[0] && s[1] === h[1])) { lives--; Sound.sfx('crash'); reset(); }
+        else { sn.unshift(h); if (h[0] === apple[0] && h[1] === apple[1]) { apples++; Sound.sfx('coin'); place(); } else sn.pop(); } }
+      x.clearRect(0, 0, W, H); x.strokeStyle = '#22c55e'; x.lineWidth = 3; x.strokeRect(ox, oy, cs * C, cs * R);
+      S.em('🍎', ox + (apple[0] + .5) * cs, oy + (apple[1] + .5) * cs, cs * .9);
+      sn.forEach((s, i) => { x.fillStyle = i ? `hsl(${130 + i * 3},70%,${50 - Math.min(20, i)}%)` : '#bef264'; x.fillRect(ox + s[0] * cs + 1, oy + s[1] * cs + 1, cs - 2, cs - 2); });
+      hud.textContent = `⏱ ${Math.max(0, dur - el).toFixed(0)}s · 🍎 ${apples} (goal ${goal}) · ❤️ ${lives}`;
+      if (lives <= 0) return 'out'; if (el >= dur) return 'time';
+    });
+    return { score: apples / goal * 100, raw: apples, label: `${apples} apples · snake ${sn.length} long` };
+  }
+});
+
+/* Brick Blast — move the paddle with your finger, smash every brick */
+Mini.add('bricks', {
+  long: true, name: 'Brick Blast', em: '🧱', tags: ['phone', 'arcade'], how: '<b>Slide your finger</b> to move the paddle. Bounce the ball to smash the bricks. Don\'t let it fall! 3 balls.',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, '#0f172a'); const { x, W, H } = S; const fx = fingerX(S);
+    const cols = 9, rows = 4, bw = W * .9 / cols, bh = H * .06, bricks = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) bricks.push({ x: W * .05 + c * bw, y: H * .1 + r * bh * 1.2, alive: true, col: ['#ef4444', '#f97316', '#facc15', '#22c55e'][r] });
+    const pw = W * (.22 - .07 * k), sp = Math.min(W, H) * (.6 + .45 * k);
+    let px = W / 2, ball = null, lives = 3, broke = 0; const dur = 55, t0 = msNow(); let prev = t0;
+    const serve = () => { ball = { x: px, y: H * .8, vx: sp * (Math.random() < .5 ? -.6 : .6), vy: -sp * .8 }; };
+    serve();
+    const end = await rafLoop(() => {
+      const t = msNow(), dt = Math.min(.03, (t - prev) / 1000); prev = t; const el = (t - t0) / 1000;
+      if (fx.x != null) px = clamp(fx.x, pw / 2, W - pw / 2);
+      ball.x += ball.vx * dt; ball.y += ball.vy * dt; const br = 7;
+      if (ball.x < br || ball.x > W - br) { ball.vx *= -1; ball.x = clamp(ball.x, br, W - br); Sound.sfx('tap'); }
+      if (ball.y < br) { ball.vy = Math.abs(ball.vy); Sound.sfx('tap'); }
+      const py = H * .9; if (ball.vy > 0 && ball.y > py - br && ball.y < py + 10 && Math.abs(ball.x - px) < pw / 2 + br) { const off = (ball.x - px) / (pw / 2); ball.vx = sp * off * .9; ball.vy = -Math.sqrt(Math.max(sp * sp * .3, sp * sp - ball.vx * ball.vx)); Sound.sfx('boing'); }
+      if (ball.y > H + 20) { lives--; Sound.sfx('lose'); if (lives > 0) serve(); }
+      for (const b of bricks) if (b.alive && ball.x > b.x && ball.x < b.x + bw && ball.y > b.y && ball.y < b.y + bh) { b.alive = false; broke++; ball.vy *= -1; Sound.sfx('pop'); break; }
+      x.clearRect(0, 0, W, H);
+      for (const b of bricks) if (b.alive) { x.fillStyle = b.col; x.fillRect(b.x + 2, b.y + 2, bw - 4, bh - 4); }
+      x.fillStyle = '#e2e8f0'; x.fillRect(px - pw / 2, py, pw, 10); x.fillStyle = '#fff'; x.beginPath(); x.arc(ball.x, ball.y, br, 0, 7); x.fill();
+      hud.textContent = `⏱ ${Math.max(0, dur - el).toFixed(0)}s · 🧱 ${broke}/${bricks.length} · ⚪ ${lives}`;
+      if (broke >= bricks.length) return 'clear'; if (lives <= 0) return 'out'; if (el >= dur) return 'time';
+    });
+    if (end === 'clear') { Sound.sfx('fanfare'); FX.confetti(80); }
+    return { score: broke / bricks.length * 100 + (end === 'clear' ? 10 : 0), raw: broke, label: `${broke} of ${bricks.length} bricks` };
+  }
+});
+
+/* Star Blaster — slide to dodge, auto-fire at the space invaders */
+Mini.add('blaster', {
+  long: true, name: 'Star Blaster', em: '🚀', tags: ['phone', 'arcade'], how: '<b>Slide your finger</b> to move your rocket. It fires on its own. Blast the 👾 aliens and dodge the ☄️ space rocks!',
+  async run({ mg, hud, k }) {
+    const S = stage(mg, 'radial-gradient(circle at 50% 30%,#1e1b4b,#000)'); const { x, W, H } = S; const fx = fingerX(S);
+    let sx = W / 2, shots = [], foes = [], kills = 0, lives = 3, lastShot = 0, lastFoe = 0, inv = 0; const goal = Math.round(10 + 14 * k), dur = 40, t0 = msNow(); let prev = t0;
+    const stars = Array.from({ length: 40 }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.5 + .5]);
+    const end = await rafLoop(() => {
+      const t = msNow(), dt = Math.min(.04, (t - prev) / 1000); prev = t; const el = (t - t0) / 1000;
+      if (fx.x != null) sx += (clamp(fx.x, 20, W - 20) - sx) * Math.min(1, dt * 14);
+      if (t - lastShot > 260) { lastShot = t; shots.push({ x: sx, y: H * .84 }); Sound.sfx('tick'); }
+      if (t - lastFoe > 900 / (.5 + .7 * k) * (.6 + Math.random() * .6)) { lastFoe = t; const rock = Math.random() < .3; foes.push({ x: 30 + Math.random() * (W - 60), y: -20, rock, ph: Math.random() * 6, v: H * (rock ? .5 : .16 + .14 * k) }); }
+      for (const s of shots) s.y -= H * 1.4 * dt; shots = shots.filter(s => s.y > -10 && !s.gone);
+      for (const f of foes) { f.y += f.v * dt; if (!f.rock) f.x += Math.sin(t / 400 + f.ph) * 60 * dt;
+        for (const s of shots) if (!f.gone && !f.rock && Math.abs(s.x - f.x) < 22 && Math.abs(s.y - f.y) < 22) { f.gone = s.gone = true; kills++; Sound.sfx('pop'); }
+        if (!f.gone && t > inv && Math.abs(f.x - sx) < 26 && Math.abs(f.y - H * .88) < 24) { f.gone = true; lives--; inv = t + 1200; Sound.sfx('crash'); } }
+      foes = foes.filter(f => !f.gone && f.y < H + 30);
+      x.clearRect(0, 0, W, H); x.fillStyle = '#fff'; for (const s of stars) { s[1] = (s[1] + s[2] * 40 * dt) % H; x.fillRect(s[0], s[1], s[2], s[2]); }
+      x.fillStyle = '#facc15'; for (const s of shots) x.fillRect(s.x - 2, s.y - 8, 4, 12);
+      for (const f of foes) S.em(f.rock ? '☄️' : '👾', f.x, f.y, 32);
+      if (!(t < inv && Math.floor(t / 100) % 2)) S.em('🚀', sx, H * .88, 40, -Math.PI / 4);
+      hud.textContent = `⏱ ${Math.max(0, dur - el).toFixed(0)}s · 👾 ${kills} (goal ${goal}) · ❤️ ${lives}`;
+      if (lives <= 0) return 'out'; if (el >= dur) return 'time';
+    });
+    return { score: kills / goal * 85 + lives / 3 * 15, raw: kills, label: `${kills} aliens blasted · ${lives} ❤️ left` };
+  }
+});
+
+/* tilt permission must be asked from inside the tap on "Start" (iPhone rule) */
+const PHONE_PACKS = {
+  shots: { n: 'Shots & Throws', em: '🏀', games: ['hoops', 'flick', 'strikes', 'lob', 'hrswing', 'bowling'] },
+  tilt: { n: 'Tilt Races', em: '🏎️', games: ['tiltrace', 'marble', 'kart'] },
+  timing: { n: 'Tap & Timing', em: '⏱️', games: ['sprint', 'stack', 'sixseven', 'reaction', 'speedtap', 'pizza'] },
+  arcade: { n: '80s Arcade Classics', em: '👾', games: ['chomp', 'snake', 'bricks', 'blaster', 'lob'] }
+};
+
 /* ===== progress.js ===== */
 'use strict';
 /* =====================================================================
@@ -2746,7 +3386,7 @@ const Night = {
   },
   stale() { const n = this.get(); return n && n.games.length && now() - (n.games[n.games.length - 1].t || n.started) > 10 * 3600e3; }
 };
-const MODE_NAMES = { royale: 'Battle Royale', showdown: 'Ultimate Showdown', football: 'Football Stadium', baseball: 'Baseball Diamond', derby: 'Home Run Derby', wildcards: 'Wild Card Madness', gameshow: 'Game Show Studio', charades: 'Charades Party', arcade: 'Arcade Challenge', tycoon: 'Family Tycoon' };
+const MODE_NAMES = { royale: 'Battle Royale', showdown: 'Ultimate Showdown', football: 'Football Stadium', baseball: 'Baseball Diamond', derby: 'Home Run Derby', wildcards: 'Wild Card Madness', gameshow: 'Game Show Studio', charades: 'Charades Party', arcade: 'Arcade Challenge', tycoon: 'Family Tycoon', cup: 'Challenge Cup' };
 
 const NightScreen = {
   show() {
@@ -2794,10 +3434,10 @@ async function endNight() {
 }
 
 /* ---------- Wheel of Unfortune: lands on a category, then the spinner ALWAYS picks one of two ---------- */
-async function unfortune(p, champ) {
+async function unfortune(p, champ, intro) {
   const s = Store.s;
   const cats = WHEEL_LAYOUT.filter(c => (c !== 'taste' || s.wheelTaste !== false) && (c !== 'chore' || s.wheelChores !== false));
-  await UI.card({ icon: '🎡', title: 'WHEEL OF UNFORTUNE', html: `${avatarHTML(p, 'xl')}<br><b style="font-size:1.4rem">${esc(p.name)}</b> finished last tonight…<br>Spin the wheel! Whatever it lands on, <b>you get to choose between two</b>.`, btn: '😬 I\'m ready' });
+  await UI.card({ icon: '🎡', title: 'WHEEL OF UNFORTUNE', html: `${avatarHTML(p, 'xl')}<br>${intro || `<b style="font-size:1.4rem">${esc(p.name)}</b> finished last tonight…`}<br>Spin the wheel! Whatever it lands on, <b>you get to choose between two</b>.`, btn: '😬 I\'m ready' });
   Sound.sfx('tension');
   const seg = await UI.wheel(`${p.name}'s Wheel of Unfortune`, cats.map(c => ({ label: { silly: 'Stunt', chore: 'Chore', taste: 'Taste Dare', penalty: 'Penalty', lucky: 'Lucky!' }[c], em: UNFORTUNE[c].em, c: UNFORTUNE[c].c, k: c })));
   const cat = UNFORTUNE[seg.k];
@@ -2808,7 +3448,7 @@ async function unfortune(p, champ) {
     const heads = RNG.chance(.5); Sound.sfx('drumroll'); await Session.sleep(1500);
     if (heads) { const stunt = RNG.pick(UNFORTUNE.silly.list); await UI.card({ icon: '😂', title: 'HEADS!', html: `<b>${esc(champ.name)}</b> has to: <br><span class="disp" style="font-size:1.8rem">${esc(stunt)}</span>` }); return; }
     await UI.card({ icon: '🪙', title: 'TAILS!', html: 'Back to the wheel…', btn: 'Spin again' });
-    return unfortune(p, champ);
+    return unfortune(p, champ, intro);
   }
   const two = RNG.shuffle(cat.list).slice(0, 2);
   Sound.sfx('ding');
@@ -2891,6 +3531,20 @@ const HOWTO = {
     ['🎡', 'Last place spins the Wheel of Unfortune, but always gets to choose between two.'],
     ['🎟️', 'Prize Tickets add up over time. Spend them in the Prize Shop (a parent approves real-life prizes).']] }
 };
+HOWTO.cup = { em: '🏅', n: 'Challenge Cup', steps: [
+  ['📱', 'A mini Olympics on the phone. Every event, each player takes ONE turn. Pass the phone along!'],
+  ['🏀', 'Shots & Throws: swipe up to shoot hoops and kick field goals, tap to throw strikes, slingshot the Super Sheep.'],
+  ['🏎️', 'Tilt Races: tilt the phone to steer a race car or roll a marble. The first time, tap Allow for motion. You can also drag your finger.'],
+  ['⏱️', 'Tap & Timing: 100-meter dash, tower stacking, and Six-Seven Snap (tap only on 6 or 7!).'],
+  ['👾', '80s Arcade: Chompy\'s Maze, Super Snake, Brick Blast and Star Blaster.'],
+  ['🥇', 'Medals each event: gold 5, silver 3, bronze 2, everyone else 1. Every game is tuned to your age, so it\'s fair.'],
+  ['🏠', 'Beat the House Record for any game and it\'s saved for everyone to chase!']] };
+HOWTO.radio = { em: '📻', n: 'Family Radio', steps: [
+  ['📻', 'Tap the 📻 button on the home screen (or Settings → Open radio).'],
+  ['🎄', 'Pick a type, like Christmas, Kids, 80s, Country or Sports, then tap a station.'],
+  ['🎮', 'The radio keeps playing during games, and the game sounds play on top. The game\'s own music turns off while the radio is on.'],
+  ['⏭', 'Use the little radio bar at the bottom to skip to the next station or turn it off.'],
+  ['📶', 'It needs Wi-Fi. These are real stations with their own songs and ads, so a grown-up should pick.']] };
 HOWTO.derby = HOWTO.baseball; HOWTO.charades = HOWTO.gameshow;
 const HowTo = {
   html(h) { return `<div class="howto">${h.steps.map(([e, t], i) => `<div class="hstep" style="animation-delay:${i * .08}s"><span class="he">${e}</span><span>${esc(t)}</span></div>`).join('')}</div>`; },
@@ -2942,17 +3596,29 @@ const MUSIC = {
     prog: ['G', 'Em', 'C', 'D'],
     mel: ['8.8.5.3.5...8.9.', '6.6.3.1.3...6.5.', '4.4.1.6.8...6.5.', '5.5.2.7.9...7...'],
     bass: 'R.O.R.O.R.O.R.O.', kick: 'x...x...x...x...', snare: '....x.......x...', hat: '..x...x...x...x.', chord: '.c...c...c...c..' },
+  arcade: { n: 'Coin-Op Chiptune', bpm: 150, key: 'E', scale: 'minor', lead: 'square', lv: .07,
+    prog: ['Em', 'C', 'D', 'B', 'Em', 'C', 'Am', 'B'],
+    mel: ['1.5.8.5.7.5.4.5.', '3.5.8.5.6.5.3.5.', '4.6.9.6.8.6.4.6.', '7.2.5.2.7.9.7...', '8.7.5.3.5.7.8.a.', '8.6.3.1.3.6.8...', '6.8.a.8.6.4.1.3.', '7...5...2...7...'],
+    bass: 'R.R.O.R.R.R.O.R.', kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', chord: '................' },
+  sixseven: { n: 'Six-Seven Bounce', bpm: 96, key: 'A', scale: 'minor', lead: 'square', lv: .08,
+    prog: ['Am', 'F', 'C', 'G'],
+    mel: ['6...7...........', '6...7.....6.7...', '6...7...........', '6...7...6.7.6.7.'],
+    bass: 'R..R..R...R.R...', kick: 'x..x..x...x.x...', snare: '....x.......x...', hat: 'x.xxx.xxx.xxx.xx', chord: '................' },
+  kingdom: { n: 'Kingdom Fireworks', bpm: 112, key: 'D', scale: 'major', lead: 'triangle', lv: .14, bells: true,
+    prog: ['D', 'Bm', 'G', 'A', 'D', 'F#m', 'G', 'A'],
+    mel: ['5...8...9.8.5...', '6...5...3.......', '4...6...8.6.4...', '5.......7.......', '8...9...a.9.8...', '7...5...3.......', '4.6.8.6.9.8.6.4.', '5...............'],
+    bass: 'R.....5.R.....5.', kick: 'x.......x.......', snare: '....x.......x...', hat: '..x...x...x...x.', chord: 'c.....c.c.....c.' },
   xmas: { n: 'Snowy Sleigh Ride', bpm: 132, key: 'C', scale: 'major', lead: 'triangle', lv: .13, bells: true,
     prog: ['C', 'F', 'G', 'C', 'Am', 'F', 'G7', 'C'],
     mel: ['5.3.5.8.....5.3.', '4.6.8.6.4.......', '2.5.7.5.9.....7.', '8.......5.3.1...', '3.5.6.8.6.5.3...', '4.6.8.6.4.6.8...', '9.7.5.4.2.4.5...', '8.......8.......'],
     bass: 'R...5...R...5...', kick: 'x.......x.......', snare: '....x.......x...', hat: 'xxxxxxxxxxxxxxxx', chord: '..c...c...c...c.' }
 };
-const MODE_MUSIC = { showdown: 'board', tycoon: 'tycoon', royale: 'royale', football: 'sports', baseball: 'organ', derby: 'organ', wildcards: 'board', gameshow: 'show', arcade: 'show', night: 'show' };
+const MODE_MUSIC = { cup: 'arcade', showdown: 'board', tycoon: 'tycoon', royale: 'royale', football: 'sports', baseball: 'organ', derby: 'organ', wildcards: 'board', gameshow: 'show', arcade: 'arcade', night: 'show' };
 const Music = {
   want: 'menu', cur: null, timer: null, step: 0, next: 0, duckUntil: 0,
   pick(name) { return name === 'menu' && typeof Seasonal !== 'undefined' && Seasonal.isXmas() ? 'xmas' : name; },
   play(name) {
-    this.want = name; if (!Store.s.music) return this.stop();
+    this.want = name; if (!Store.s.music || (typeof Radio !== 'undefined' && Radio.cur)) return this.stop();
     Sound.init(); if (!Sound.ctx) return;
     const t = this.pick(name); if (!MUSIC[t]) return;
     if (this.cur !== t) { this.cur = t; this.step = 0; this.next = 0; }
@@ -3226,6 +3892,143 @@ function runUpgrades() {
   Store.save();
 }
 
+/* ===== radio.js ===== */
+'use strict';
+/* =====================================================================
+   FAMILY RADIO (v3) — free internet radio from the open radio-browser.info
+   directory (no sign-up, no key). Plays under the game's sound effects.
+   ===================================================================== */
+const RADIO_CATS = [
+  { id: 'christmas', n: 'Christmas', em: '🎄', tags: ['christmas', 'christmas music'] },
+  { id: 'kids', n: 'Kids & Family', em: '🧸', tags: ['children', 'kids'] },
+  { id: 'disney', n: 'Disney & Movie Songs', em: '🏰', tags: ['disney', 'soundtrack', 'soundtracks'] },
+  { id: 'pop', n: "Today's Hits", em: '🎤', tags: ['top 40', 'pop', 'hits'] },
+  { id: '80s', n: '80s Hits', em: '🕹️', tags: ['80s'] },
+  { id: 'country', n: 'Country', em: '🤠', tags: ['country'] },
+  { id: 'rock', n: 'Classic Rock', em: '🎸', tags: ['classic rock'] },
+  { id: 'oldies', n: 'Oldies', em: '📻', tags: ['oldies', '60s'] },
+  { id: 'game', n: 'Video Game Music', em: '👾', tags: ['video game music', 'videogame', 'chiptune'] },
+  { id: 'chill', n: 'Chill & Lo-fi', em: '😌', tags: ['lofi', 'chillout'] },
+  { id: 'sports', n: 'Sports Talk', em: '🏈', tags: ['sports', 'sports talk'] },
+  { id: 'jazz', n: 'Jazz', em: '🎷', tags: ['jazz', 'smooth jazz'] }
+];
+const Radio = {
+  hosts: ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://fi1.api.radio-browser.info'],
+  audio: null, cur: null, cat: null, list: {}, busy: false,
+  playing() { return !!(this.cur && this.audio && !this.audio.paused); },
+  async fetchJSON(path) {
+    const hosts = RNG.shuffle(this.hosts.slice());
+    for (const h of hosts) {
+      try {
+        const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const tm = setTimeout(() => ctl && ctl.abort(), 7000);
+        const r = await fetch(h + path, { signal: ctl ? ctl.signal : undefined }); clearTimeout(tm);
+        if (r.ok) return await r.json();
+      } catch (e) { }
+    }
+    throw new Error('offline');
+  },
+  async stations(catId) {
+    const cache = Store.data.radioCache || (Store.data.radioCache = {});
+    const c = cache[catId]; if (c && now() - c.t < 3 * 864e5 && c.list.length) return c.list;
+    const cat = RADIO_CATS.find(x => x.id === catId); const seen = new Set(); let out = [];
+    for (const tag of cat.tags) {
+      let rows = []; try { rows = await this.fetchJSON(`/json/stations/bytag/${encodeURIComponent(tag)}?hidebroken=true&order=clickcount&reverse=true&limit=60`); } catch (e) { if (!out.length && tag === cat.tags[cat.tags.length - 1]) throw e; continue; }
+      for (const s of rows) {
+        const url = s.url_resolved || s.url || ''; const key = (s.name || '').trim().toLowerCase();
+        if (!/^https:\/\//.test(url) || !key || seen.has(key) || !/mp3|aac|ogg/i.test(s.codec || 'mp3')) continue;
+        seen.add(key); out.push({ id: s.stationuuid, name: s.name.trim().slice(0, 48), url, fav: /^https:/.test(s.favicon || '') ? s.favicon : '', cc: s.countrycode || '', votes: s.votes || 0, clicks: s.clickcount || 0 });
+      }
+    }
+    out.sort((a, b) => (b.cc === 'US') - (a.cc === 'US') || b.clicks - a.clicks); out = out.slice(0, 24);
+    cache[catId] = { t: now(), list: out }; Store.save(); return out;
+  },
+  play(st, catId) {
+    try {
+      if (!this.audio) { this.audio = new Audio(); this.audio.preload = 'none'; this.audio.addEventListener('playing', () => { this.fails = 0; }); this.audio.addEventListener('error', () => { if (!this.cur) return; this.fails = (this.fails || 0) + 1; if (this.fails >= Math.min(5, (this.list[this.cat] || []).length)) { UI.toast('Those stations aren\'t playing right now. Try another type of music.', '📻', '', 5000); this.fails = 0; this.stop(); return; } UI.toast(`${this.cur.name} isn't working right now. Trying the next station…`, '📻'); this.next(); }); }
+      Music.stop(); Sound.unlock();
+      this.cur = st; this.cat = catId || this.cat; this.audio.src = st.url; this.audio.volume = clamp(Store.s.musicVolume * 1.4, .2, 1);
+      const pr = this.audio.play(); if (pr && pr.catch) pr.catch(() => UI.toast('Tap the station again to start the radio.', '📻'));
+      Store.s.radioLast = { st, cat: this.cat }; Store.save();
+      if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: st.name, artist: 'Yeager Family Game Night Radio', artwork: st.fav ? [{ src: st.fav }] : [] }); } catch (e) { }
+      this.ping(st); this.bar();
+    } catch (e) { UI.toast('The radio could not start on this device.', '📻'); }
+  },
+  ping(st) { const h = RNG.pick(this.hosts); try { fetch(`${h}/json/url/${st.id}`).catch(() => { }); } catch (e) { } },
+  stop() { if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); try { this.audio.load(); } catch (e) { } } this.cur = null; this.bar(); Music.play(Music.want || 'menu'); },
+  next() { const l = this.list[this.cat] || []; if (!l.length || !this.cur) return; const i = l.findIndex(s => s.id === this.cur.id); this.play(l[(i + 1) % l.length], this.cat); },
+  bar() { const b = $('#radiobar'); if (b) b.remove(); if (!this.cur) return; const el = document.createElement('div'); el.id = 'radiobar'; el.innerHTML = `<span>📻</span><b>${esc(this.cur.name)}</b><button data-r="next" title="Next station">⏭</button><button data-r="stop" title="Turn the radio off">⏹</button>`; el.addEventListener('click', e => { const b2 = e.target.closest('[data-r]'); if (!b2) return Radio.show(); e.stopPropagation(); b2.dataset.r === 'next' ? this.next() : this.stop(); }); document.body.appendChild(el); },
+  async show(catId) {
+    catId = catId || this.cat || (Seasonal.isXmas() ? 'christmas' : 'kids');
+    const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">📻 Family Radio</h1>${this.cur ? `<button class="btn small ghost" data-a="stop">⏹ Radio off</button>` : ''}</div>
+      <div class="row" style="gap:.4rem;flex-wrap:wrap">${RADIO_CATS.map(c => `<button class="chip ${c.id === catId ? 'on' : ''}" data-a="cat" data-v="${c.id}"><span style="font-size:1.2rem">${c.em}</span> ${esc(c.n)}</button>`).join('')}</div>
+      <div class="panel" data-list style="flex:1;overflow-y:auto"><div class="mut" style="text-align:center;padding:1.5rem">📡 Tuning in…</div></div>
+      <div class="mut" style="font-size:.75rem;text-align:center">Free stations from radio-browser.info. Stations play their own songs and ads, so a grown-up should pick. The game's sound effects still play on top. Needs Wi-Fi.</div>`, 'scroll');
+    bind(scr, { home: () => Home.show(), stop: () => { this.stop(); this.show(catId); }, cat: v => this.show(v), st: v => { const s = (this.list[catId] || []).find(x => x.id === v); if (s) { this.play(s, catId); Sound.sfx('select'); this.show(catId); } } });
+    const box = $('[data-list]', scr);
+    try {
+      const l = await this.stations(catId); this.list[catId] = l; if (!box.isConnected) return;
+      box.innerHTML = l.length ? l.map(s => `<button class="station ${this.cur && this.cur.id === s.id ? 'on' : ''}" data-a="st" data-v="${s.id}">${s.fav ? `<img src="${esc(s.fav)}" alt="" onerror="this.remove()">` : '<span class="sfav">📻</span>'}<span class="grow" style="text-align:left"><b>${esc(s.name)}</b><br><span class="mut" style="font-size:.75rem">${esc(s.cc)}${this.cur && this.cur.id === s.id ? ' · ▶ playing now' : ''}</span></span><span>${this.cur && this.cur.id === s.id ? '🔊' : '▶'}</span></button>`).join('') : '<p class="mut">No stations found for that one. Try another.</p>';
+    } catch (e) { if (box.isConnected) box.innerHTML = `<div style="text-align:center;padding:1.2rem"><div style="font-size:3rem">📡</div><b>Couldn't reach the radio list.</b><p class="mut">Check the Wi-Fi and try again. The game's own music still works without internet.</p><button class="btn gold" data-a="cat" data-v="${catId}">🔄 Try again</button></div>`; }
+  }
+};
+
+/* ===== cup.js ===== */
+'use strict';
+/* =====================================================================
+   CHALLENGE CUP (v3) — a mini Olympics on the phone. Every event, each
+   player takes one turn; medals: 🥇 5, 🥈 3, 🥉 2, everyone else 1.
+   House records are kept for every game.
+   ===================================================================== */
+const MEDALS = ['🥇', '🥈', '🥉'];
+const Cup = {
+  pick(cfg) {
+    const pool = cfg.pack === 'mix' ? Object.values(PHONE_PACKS).flatMap(p => p.games) : (PHONE_PACKS[cfg.pack] || PHONE_PACKS.shots).games;
+    const uniq = [...new Set(pool)].filter(id => Mini.games[id]);
+    let out = RNG.shuffle(uniq).slice(0, cfg.events);
+    while (out.length < cfg.events) out.push(RNG.pick(uniq));
+    return out;
+  },
+  save(C) { Saved.put('cup', C, `Challenge Cup · Event ${Math.min(C.i + 1, C.games.length)}/${C.games.length}`); },
+  board(C) {
+    const order = C.cfg.players.slice().sort((a, b) => (C.pts[b] || 0) - (C.pts[a] || 0));
+    return order.map((id, i) => `<div class="cuprow">${avatarHTML(P(id))}<b class="grow">${esc(P(id).name)}</b><span class="mut" style="font-size:.85rem">${(C.medals[id] || []).join('')}</span><span class="disp gold">${C.pts[id] || 0}</span></div>`).join('');
+  },
+  record(id) { const r = Store.data.records['mg:' + id]; return r ? `🏠 House record: <b>${r.score}</b> by ${esc(pname(P(r.pid)) || '?')}${r.label ? ` <span class="mut">(${esc(r.label)})</span>` : ''}` : '🏠 No house record yet. Set one!'; },
+  async run(cfg, saved) {
+    const C = saved || { mode: 'cup', cfg, i: 0, turn: 0, games: this.pick(cfg), pts: {}, medals: {}, res: [] };
+    C.cfg.players.forEach(id => { C.pts[id] = C.pts[id] || 0; C.medals[id] = C.medals[id] || []; });
+    Music.play('arcade');
+    while (C.i < C.games.length) {
+      const id = C.games[C.i], g = Mini.games[id], order = C.cfg.players.map((_, j) => C.cfg.players[(j + C.i) % C.cfg.players.length]);
+      const res = C.res[C.i] || (C.res[C.i] = {});
+      if (C.turn === 0) {
+        const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="pause">⏸</button><h1 class="chrome">🏅 Challenge Cup</h1><span class="pill">Event ${C.i + 1} of ${C.games.length}</span></div>
+          <div class="cupgrid"><div class="panel cupev"><div style="font-size:5rem;line-height:1">${g.em}</div><div class="disp chrome" style="font-size:2.4rem">${esc(g.name)}</div><div class="mut">${g.how}</div><div class="mut" style="margin-top:.4rem">${this.record(id)}</div>
+          <div class="row c" style="margin-top:.4rem">${order.map(pid => avatarHTML(P(pid))).join('<span class="mut">→</span>')}</div><button class="btn gold big" data-a="go">▶ ${esc(P(order[0]).name)} goes first!</button></div>
+          <div class="panel"><div class="sect">🏆 Standings</div>${this.board(C)}</div></div>`);
+        Voice.announce(`Event ${C.i + 1}: ${g.name}!`); Sound.sfx('drumroll');
+        await Session.wait(done => bind(scr, { pause: () => pauseMenu(() => { this.save(C); Home.show(); }), go: () => done() }));
+      }
+      while (C.turn < order.length) {
+        const pid = order[C.turn];
+        if (C.turn > 0) await UI.passTo(P(pid), { msg: `${g.em} ${g.name}` });
+        const r = await Mini.play(id, P(pid), { title: `🏅 Challenge Cup · Event ${C.i + 1}` });
+        res[pid] = { score: Math.round(r.score), label: r.label || '' }; C.turn++; this.save(C);
+      }
+      // medals
+      const ranked = C.cfg.players.slice().sort((a, b) => res[b].score - res[a].score);
+      let place = 0; ranked.forEach((pid, j) => { if (j && res[pid].score < res[ranked[j - 1]].score) place = j; const pts = [5, 3, 2][place] || 1; C.pts[pid] += pts; if (place < 3) C.medals[pid].push(MEDALS[place]); res[pid].place = place; });
+      Sound.sfx('fanfare'); FX.confetti(110);
+      await UI.card({ icon: '🏅', title: `${g.name}: Results`, html: `<div class="podium">${ranked.map(pid => `<div class="cuprow">${res[pid].place < 3 ? `<span style="font-size:1.8rem">${MEDALS[res[pid].place]}</span>` : '<span style="width:1.8rem"></span>'}${avatarHTML(P(pid))}<b class="grow">${esc(P(pid).name)}</b><span class="mut" style="font-size:.85rem">${esc(res[pid].label)}</span><span class="disp gold">${res[pid].score}</span></div>`).join('')}</div><div class="mut" style="margin-top:.4rem;font-size:.9rem">${this.record(id)}</div>`, btn: C.i + 1 < C.games.length ? '➡ Next event' : '🏆 Final results' });
+      C.i++; C.turn = 0; this.save(C);
+    }
+    Saved.clear();
+    const pl = placementsFrom(C.cfg.players, C.pts);
+    await showResults({ title: 'Challenge Cup Champion!', mode: 'cup', placements: pl, rows: C.cfg.players.map(id => ({ id, main: `${C.pts[id]} pts ${C.medals[id].join('')}` })), summary: C.games.map(id => Mini.games[id].em).join(' '), again: () => Game.run('cup', () => Cup.run(Object.assign({}, C.cfg))) });
+  }
+};
+Game.register('cup', { name: 'Challenge Cup', resume: s => Game.run('cup', () => Cup.run(s.cfg, s)) });
+
 /* ===== showdown.js ===== */
 'use strict';
 /* =====================================================================
@@ -3254,8 +4057,16 @@ const SPACES = {
   risk: { em: '🎲', c: '#b91c1c', n: 'Risk or Reward' },
   warp: { em: '🌀', c: '#0ea5e9', n: 'Surprise Shortcut' },
   bonus: { em: '🌟', c: '#f59e0b', n: 'Bonus Round' },
-  candy: { em: '🍬', c: '#ff5fb2', n: 'Candy Stop' }
+  candy: { em: '🍬', c: '#ff5fb2', n: 'Candy Stop' },
+  secret: { em: '❔', c: '#3b0764', n: 'Mystery Spot' },
+  sixseven: { em: '🤷', c: '#f97316', n: 'SIX SEVEN!' },
+  arcade: { em: '🕹️', c: '#1d4ed8', n: 'Arcade Machine' }
 };
+/* Six-Seven board outline (blocky "67", y grows downward) and the bowl of the 6 */
+const SS_T = .38;
+const SS_OUT = [[0, 0], [2.35, 0], [2.35, 2], [2.35 - SS_T, 2], [2.35 - SS_T, SS_T], [SS_T, SS_T], [SS_T, 1 - SS_T / 2], [1, 1 - SS_T / 2], [1, 2], [0, 2]];
+const SS_HOLE = [[SS_T, 1 + SS_T / 2], [1 - SS_T, 1 + SS_T / 2], [1 - SS_T, 2 - SS_T], [SS_T, 2 - SS_T]];
+const CHOMP = (() => { const p = [], d = Math.PI / 180; for (let a = 64; a <= 296; a += 6) p.push([Math.cos(a * d), Math.sin(a * d)]); p.push([.12, 0]); return p; })();
 /* board outlines (closed curves) — every theme gets its own fun-shaped path */
 const BOARD_SHAPES = {
   football: t => [Math.cos(t), Math.sign(Math.sin(t)) * Math.pow(Math.abs(Math.sin(t)), 1.35)],
@@ -3266,11 +4077,16 @@ const BOARD_SHAPES = {
   peanut: t => { const r = 1 + .3 * Math.cos(2 * t); return [r * Math.cos(t), r * Math.sin(t)]; },
   wave: t => [Math.cos(t), .7 * Math.sin(t) + .24 * Math.sin(3 * t)],
   egg: t => [Math.cos(t), .85 * Math.sin(t) * (1 + .32 * Math.cos(t))],
+  sixseven: SS_OUT, chomp: CHOMP,
+  diamond: [[0, -1], [1, 0], [0, 1], [-1, 0]],
+  castle: [[-1, 1], [1, 1], [1, -.45], [.62, -.45], [.62, -.05], [.3, -.05], [.3, -.85], [0, -1.2], [-.3, -.85], [-.3, -.05], [-.62, -.05], [-.62, -.45], [-1, -.45]],
   plus: [[-.38, -1], [.38, -1], [.38, -.38], [1, -.38], [1, .38], [.38, .38], [.38, 1], [-.38, 1], [-.38, .38], [-1, .38], [-1, -.38], [-.38, -.38]],
   tree: [[0, -1], [.5, -.42], [.3, -.36], [.76, .2], [.5, .27], [.95, .72], [.85, .86], [-.85, .86], [-.95, .72], [-.5, .27], [-.76, .2], [-.3, -.36], [-.5, -.42]],
   blob: null
 };
-const BOARD_SHAPE_NAMES = { football: 'Football Field Loop', heart: 'Sweetheart Loop', star: 'Superstar', clover: 'Dino Footprint', flower: 'Flower Path', peanut: 'Peanut Path', wave: 'Wavy Track', egg: 'Golden Egg', plus: 'Block Cross', tree: 'Christmas Tree', blob: 'Island Trail' };
+/* holes drawn on top of a shape (unit coords, same space as the outline) */
+const SHAPE_HOLES = { chomp: [(() => { const p = []; for (let a = 0; a < 360; a += 30) p.push([.12 + .13 * Math.cos(a * Math.PI / 180), -.55 + .13 * Math.sin(a * Math.PI / 180)]); return p; })()] };
+const BOARD_SHAPE_NAMES = { sixseven: 'The Big 6-7', chomp: 'Chompy Chomp', diamond: 'Baseball Diamond', castle: 'Castle Walk', football: 'Football Field Loop', heart: 'Sweetheart Loop', star: 'Superstar', clover: 'Dino Footprint', flower: 'Flower Path', peanut: 'Peanut Path', wave: 'Wavy Track', egg: 'Golden Egg', plus: 'Block Cross', tree: 'Christmas Tree', blob: 'Island Trail' };
 const BOARDS = {
   lambeau: { n: 'Lambeau Lane', bg: 'radial-gradient(circle at 50% 50%,#2f8a46,#0e3b24)', deco: ['🏈', '🧀', '📣', '🏟️'], boss: ['The Bear Blitz', '🐻'], shapes: ['football', 'wave'], cats: ['packers', 'nfl'] },
   mushroom: { n: 'Mushroom Meadow', bg: 'radial-gradient(circle at 50% 40%,#4ade80,#14532d)', deco: ['🍄', '🌼', '☁️', '🪙'], boss: ['Big Bad Bullfrog', '🐸'], shapes: ['flower', 'blob'], cats: ['mario'] },
@@ -3282,6 +4098,10 @@ const BOARDS = {
   spooky: { n: 'Haunted Mansion', bg: 'radial-gradient(circle at 50% 40%,#5b21b6,#0f0a1f)', deco: ['👻', '🕸️', '🎃', '🦇'], boss: ['Count Cobweb', '🧛'], shapes: ['peanut', 'blob'], cats: ['holidays'] },
   dino: { n: 'Jurassic Jungle', bg: 'radial-gradient(circle at 50% 50%,#65a30d,#1a2e05)', deco: ['🦕', '🌿', '🌋', '🥚'], boss: ['Rexy the Rampager', '🦖'], shapes: ['clover', 'egg'], cats: ['dinos', 'animals'] },
   farm: { n: "Super Chicken's Farm", bg: 'radial-gradient(circle at 50% 45%,#facc15,#7c2d12)', deco: ['🐔', '🌽', '🚜', '🥚'], boss: ['Farmer McStruddle', '🧑‍🌾'], shapes: ['egg', 'heart'], cats: ['family', 'animals'] },
+  sixseven: { n: 'Six Seven City', bg: 'linear-gradient(135deg,#f97316,#7c3aed 60%,#1e1b4b)', deco: ['6️⃣', '7️⃣', '🏀', '🤷'], boss: ['The Number Nabber', '🔢'], shapes: ['sixseven'], cats: ['sixseven', 'school'], special: 'sixseven', music: 'sixseven' },
+  arcade: { n: "Chompy's 80s Arcade", bg: 'radial-gradient(circle at 50% 50%,#1e1b6e,#05031a 75%)', deco: ['👾', '🍒', '🕹️', '👻'], boss: ['The Glitch Ghost', '👻'], shapes: ['chomp', 'chomp', 'chomp', 'plus'], cats: ['arcade', 'mario'], special: 'arcade', music: 'arcade' },
+  ballpark: { n: 'Diamond Dash Ballpark', bg: 'repeating-linear-gradient(90deg,#15803d 0 3rem,#166534 3rem 6rem)', deco: ['⚾', '🧢', '🌭', '🏟️'], boss: ['Captain Curveball', '🤾'], shapes: ['diamond', 'football'], cats: ['mlb', 'bbrules'], music: 'organ' },
+  kingdom: { n: 'Vacation Kingdom', bg: 'radial-gradient(circle at 50% 30%,#7c3aed,#1e1b4b 70%)', deco: ['🏰', '🎆', '🎢', '🎈'], boss: ['The Grumpy Gatekeeper', '🧌'], shapes: ['castle', 'star'], cats: ['disney', 'movies'], music: 'kingdom' },
   space: { n: 'Space Station', bg: 'radial-gradient(circle at 50% 50%,#312e81,#020617)', deco: ['🪐', '⭐', '🛸', '🌙'], boss: ['The Moon Monster', '👽'], shapes: ['star', 'peanut'], cats: ['space', 'science'] }
 };
 const ITEMS = {
@@ -3304,19 +4124,21 @@ const SD = {
     const first = RNG.pick(th.shapes || ['wave']), order = [first].concat((th.shapes || []).filter(x => x !== first), ['wave']);
     let shape, pts, N, sp, per, cum, nodes;
     for (shape of order) {
+    if (shape === 'sixseven') { ({ nodes, N, sp } = this.sixSevenNodes(A, SP)); pts = null; break; }
     // 1. dense outline in unit space
     pts = []; let def = BOARD_SHAPES[shape];
     if (shape === 'blob') { const k = [2, 3, 4, 5].map(n => [n, RNG.r() * .14 + .03, RNG.r() * 6.28]); def = t => { const r = 1 + k.reduce((a, [n, amp, ph]) => a + amp * Math.cos(n * t + ph), 0); return [r * Math.cos(t), r * Math.sin(t)]; }; }
-    if (Array.isArray(def) && def.length <= 30) for (let it = 0; it < 3; it++) { const o = []; def.forEach((a, i) => { const b = def[(i + 1) % def.length]; o.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); }); def = o; }
+    if (Array.isArray(def) && def.length <= 60) for (let it = 0; it < (shape === 'sixseven' ? 2 : 3); it++) { const o = []; def.forEach((a, i) => { const b = def[(i + 1) % def.length]; o.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); }); def = o; }
     if (Array.isArray(def)) { const sub = def.length > 30 ? 8 : 60; for (let i = 0; i < def.length; i++) { const a = def[i], b = def[(i + 1) % def.length]; for (let j = 0; j < sub; j++) pts.push([a[0] + (b[0] - a[0]) * j / sub, a[1] + (b[1] - a[1]) * j / sub]); } }
     else for (let i = 0; i < 1600; i++) pts.push(def(i / 1600 * Math.PI * 2));
     // 2. fit into the board (aspect space: width A, height 1), mild stretch to fill
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const BW = A * .9, BH = .84, sc = Math.min(BW / (x1 - x0), BH / (y1 - y0)), kx = Math.min(1.45, BW / ((x1 - x0) * sc)), ky = Math.min(1.25, BH / ((y1 - y0) * sc));
-    pts = pts.map(([x, y]) => [A / 2 + (x - (x0 + x1) / 2) * sc * kx, .5 + (y - (y0 + y1) / 2) * sc * ky]);
+    var tf = ([x, y]) => [A / 2 + (x - (x0 + x1) / 2) * sc * kx, .5 + (y - (y0 + y1) / 2) * sc * ky];
+    pts = pts.map(tf);
     // 3. space the stops evenly along the path
     cum = [0]; for (let i = 1; i <= pts.length; i++) { const a = pts[i - 1], b = pts[i % pts.length]; cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
-    per = cum[pts.length]; N = clamp(Math.round(per / SP), 24, 34); sp = per / N;
+    per = cum[pts.length]; N = clamp(Math.round(per / SP), 24, shape === 'sixseven' ? 44 : 34); sp = per / N;
     const off = RNG.r() * per, at = d => { d = ((d % per) + per) % per; let i = 1; while (cum[i] < d) i++; const a = pts[i - 1], b = pts[i % pts.length], f = (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
     // start at the bottom-most point so it always reads well
     let best = 0; for (let i = 0; i < 48; i++) { const q = at(i / 48 * per); if (q[1] > at(best)[1] + .001) best = i / 48 * per; }
@@ -3325,11 +4147,13 @@ const SD = {
     for (let a = 0; a < N && !tight; a++) for (let b = a + 2; b < N; b++) if ((a || b !== N - 1) && Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y) < sp * .8) { tight = true; break; }
     if (!tight) break;
     }
-    const inside = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const pip = (poly, x, y) => { if (!poly) return false; let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const holesA = pts ? (SHAPE_HOLES[shape] || []).map(h => h.map(tf)) : [];
+    const inside = (x, y) => pip(pts, x, y) && !holesA.some(h => pip(h, x, y));
     const far = (x, y, list, d) => list.every(n => Math.hypot(n.x - x, n.y - y) >= d);
-    const cx = sum(nodes.map(n => n.x)) / N, cy = sum(nodes.map(n => n.y)) / N;
+    const cx = sum(nodes.slice(0, N).map(n => n.x)) / N, cy = sum(nodes.slice(0, N).map(n => n.y)) / N;
     // 4. one or two curvy shortcuts that cut across the middle
-    const want = RNG.pick([1, 2, 2]); let made = 0; const arcs = [];
+    const want = pts ? RNG.pick([1, 2, 2]) : 0; let made = 0; const arcs = [];
     for (let tries = 0; tries < 400 && made < want; tries++) {
       const i = RNG.int(2, N - 3), k = RNG.int(Math.round(N / 4.5), Math.round(N / 2.2)), j = (i + k) % N; if (j < 2) continue;
       const a = nodes[i], b = nodes[j]; if (a.fork || b.fork || nodes.some(n => n.next.includes(j) && n.i !== (j - 1 + N) % N)) continue;
@@ -3353,13 +4177,16 @@ const SD = {
     });
     const risky = nodes.filter(n => n.risky); if (risky.length && !risky.some(n => n.t === 'boss') && w.risky.boss) RNG.pick(risky).t = 'boss';
     for (let i = 2; i < N; i++) if (nodes[i].t === nodes[i - 1].t && nodes[i].t !== 'coin' && RNG.chance(.6)) nodes[i].t = 'coin';
+    if (th.special) { let put = 0; for (let tries = 0; tries < 60 && put < 3; tries++) { const n = nodes[RNG.int(2, N - 1)]; if (!n.fork && !['candy', th.special].includes(n.t) && !nodes.some(m => m.next.length > 1 && m.next.includes(n.i))) { n.t = th.special; put++; } } }
     if (cfg.candy) { const c1 = RNG.int(Math.round(N * .2), Math.round(N * .4)), c2 = c1 + Math.round(N / 2); [c1, c2].forEach(c => { for (let k = 0; k < N; k++) { const n = nodes[(c + k) % N]; if (n.i && !n.fork && n.t !== 'candy' && !nodes.some(m => m.next.length > 1 && m.next.includes(n.i))) { n.t = 'candy'; break; } } }); }
     // 6. scenery, kept clear of the path
     const deco = [];
     for (let tries = 0; tries < 300 && deco.length < 14; tries++) { const x = .04 * A + RNG.r() * .92 * A, y = .06 + RNG.r() * .88; if (far(x, y, nodes, sp * .95) && far(x, y, deco.map(d => ({ x: d[0], y: d[1] })), .17)) deco.push([x, y, RNG.int(0, 3)]); }
     // to fractions of the board
     nodes.forEach(n => { n.x = +(n.x / A).toFixed(4); n.y = +n.y.toFixed(4); });
-    const board = { v: 2, shape, W: 11, H: 6, nodes, deco: deco.map(([x, y, k]) => [+(x / A).toFixed(4), +y.toFixed(4), k]), star: 0, mainN: N };
+    const fr = ([x, y]) => [+(x / A).toFixed(4), +y.toFixed(4)];
+    const land = pts ? pts.filter((_, i) => i % Math.max(1, Math.floor(pts.length / 180)) === 0).map(fr) : null, holes = pts ? (SHAPE_HOLES[shape] || []).map(h => h.map(q => fr(tf(q)))) : [];
+    const board = { v: 2, shape, land, holes, W: 11, H: 6, nodes, deco: deco.map(([x, y, k]) => [+(x / A).toFixed(4), +y.toFixed(4), k]), star: 0, mainN: N };
     board.star = this.newStarSpot(board, 0);
     RNG.seed(null);
     return board;
@@ -3395,12 +4222,40 @@ const SD = {
     RNG.seed(null);
     return board;
   },
+  /* the 6-7 board: the path writes a big "6" (its loop is the gold shortcut) and a "7", joined by an underline */
+  sixSevenNodes(A, SP) {
+    const d = Math.PI / 180, arc = (a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * d; return [.5 + .5 * Math.cos(a), 1.45 + .5 * Math.sin(a)]; });
+    let main = [[.08, .8], [.12, .45], [.3, .15], [.6, .03], [.95, .05], [1.35, .05], [1.85, .05], [2.18, .05], [2.3, .14], [2.22, .38], [2.0, .8], [1.8, 1.35], [1.66, 1.8], [1.55, 1.97], [1.3, 2.03], [1.0, 1.98]].concat(arc(50, -135, 30).slice(0, -1));
+    main.unshift(arc(-135, -135, 1)[0]);
+    for (let it = 0; it < 2; it++) { const o = []; main.forEach((a, i) => { const b = main[(i + 1) % main.length]; o.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); }); main = o; }
+    const branchU = arc(225, 50, 30), all = main.concat(branchU), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), BW = A * .9, BH = .84;
+    const sc = Math.min(BW / (x1 - x0), BH / (y1 - y0)), kx = Math.min(1.45, BW / ((x1 - x0) * sc)), ky = Math.min(1.25, BH / ((y1 - y0) * sc));
+    const tf = ([x, y]) => [A / 2 + (x - (x0 + x1) / 2) * sc * kx, .5 + (y - (y0 + y1) / 2) * sc * ky];
+    const dense = (poly, closed) => { const o = []; const n = closed ? poly.length : poly.length - 1; for (let i = 0; i < n; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; for (let j = 0; j < 12; j++) o.push([a[0] + (b[0] - a[0]) * j / 12, a[1] + (b[1] - a[1]) * j / 12]); } if (!closed) o.push(poly[poly.length - 1]); return o.map(tf); };
+    const cumOf = (pp, closed) => { const c = [0]; const n = closed ? pp.length : pp.length - 1; for (let i = 1; i <= n; i++) { const a = pp[i - 1], b = pp[i % pp.length]; c.push(c[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); } return c; };
+    const atD = (pp, cum, dd) => { let i = 1; while (i < cum.length - 1 && cum[i] < dd) i++; const a = pp[i - 1], b = pp[i % pp.length], f = (dd - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+    // J (where the 6's loop meets its spine) = the start of the main polyline; B (bottom right of the loop) is where the branch rejoins
+    const mp = dense(main, true), mc = cumOf(mp, true), per = mc[mc.length - 1];
+    const N = clamp(Math.round(per / SP), 24, 40), sp = per / N;
+    const Bt = tf(arc(50, 50, 1)[0]); let dB = 0, bd = 1e9; mp.forEach((q, i) => { const dd = Math.hypot(q[0] - Bt[0], q[1] - Bt[1]); if (dd < bd) { bd = dd; dB = mc[i]; } });
+    const raw = []; for (let i = 0; i < N; i++) { const [x, y] = atD(mp, mc, i * sp); raw.push({ x, y }); }
+    const iB = Math.round(dB / sp) % N;
+    // relabel so the start is at the foot of the 7
+    const foot = tf([1.6, 1.97]); let s0 = 0, best = 1e9; raw.forEach((q, i) => { const dd = Math.hypot(q.x - foot[0], q.y - foot[1]); if (dd < best) { best = dd; s0 = i; } });
+    const nodes = raw.map((_, ni) => { const q = raw[(ni + s0) % N]; return { i: ni, x: q.x, y: q.y, next: [(ni + 1) % N] }; });
+    const idx = old => (old - s0 + N) % N, J = nodes[idx(0)], Bn = idx(iB);
+    const bp = dense(branchU, false), bc = cumOf(bp, false), L = bc[bc.length - 1], m = Math.max(2, Math.round(L / sp) - 1);
+    let prev = J.i; for (let k = 1; k <= m; k++) { const [x, y] = atD(bp, bc, L * k / (m + 1)); const n = { i: nodes.length, x, y, next: [], risky: true }; nodes.push(n); nodes[prev].next.push(n.i); prev = n.i; }
+    nodes[prev].next = [Bn]; J.fork = true;
+    return { nodes, N, sp };
+  },
   newStarSpot(b, avoid) { const cand = b.nodes.filter(n => n.i !== 0 && n.i !== avoid && !n.fork && n.t !== 'candy' && Math.abs(n.i - avoid) > 3); return RNG.pick(cand).i; },
   weights(cfg) {
     const t = cfg.trivia, ph = cfg.physical ? 1 : 0, mg = cfg.minis, ch = cfg.chaos;
     return {
-      main: { coin: 20, unlucky: 5 * ch, trivia: 20 * t, act: 9 * ph, duel: 8 * mg, mystery: 7 * ch, chest: 5, lucky: 6 * ch, wild: 6, sports: 6, movie: 5, team: 4 * (t || mg), safe: 3, multi: 3, bonus: 4 * mg, warp: 2 * ch },
-      risky: { boss: 14, risk: 12 * ch, steal: 9 * ch, chest: 9, lucky: 8, unlucky: 9, mystery: 7 * ch, trivia: 7 * t, duel: 7 * mg, multi: 4, warp: 4 }
+      main: { coin: 20, unlucky: 5 * ch, trivia: 20 * t, act: 9 * ph, duel: 8 * mg, mystery: 7 * ch, chest: 5, lucky: 6 * ch, wild: 6, sports: 6, movie: 5, team: 4 * (t || mg), safe: 3, multi: 3, bonus: 4 * mg, warp: 2 * ch, secret: 7 },
+      risky: { boss: 14, risk: 12 * ch, steal: 9 * ch, chest: 9, lucky: 8, unlucky: 9, mystery: 7 * ch, trivia: 7 * t, duel: 7 * mg, multi: 4, warp: 4, secret: 10 }
     };
   },
   /* ---------- new game ---------- */
@@ -3450,9 +4305,11 @@ const SD = {
       return d + (closed ? 'Z' : '');
     };
     const main = curve(B.nodes.slice(0, B.mainN).map(P2), true);
+    const poly = pts => 'M' + pts.map(([x, y]) => `${(x * 100).toFixed(2)},${(y * 100).toFixed(2)}`).join(' L') + 'Z';
+    const strong = B.shape === 'sixseven' || B.shape === 'chomp', landSvg = (B.land ? `<path d="${poly(B.land)}" fill="${B.shape === 'chomp' ? 'rgba(250,204,21,.72)' : strong ? 'rgba(255,255,255,.24)' : 'rgba(255,255,255,.1)'}" stroke="${strong ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.2)'}" stroke-width="${strong ? 4 : 1.5}" vector-effect="non-scaling-stroke"/>` : '') + (B.holes || []).map(h => `<path d="${poly(h)}" fill="rgba(0,0,0,.4)" stroke="rgba(255,255,255,.25)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join('');
     const cuts = B.nodes.filter(n => n.fork).map(f => { const seq = [f]; let c = B.nodes[f.next[1]]; while (c && c.risky) { seq.push(c); c = B.nodes[c.next[0]]; } if (c) seq.push(c); return curve(seq.map(P2), false); });
     const ve = 'vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-    return cuts.map(d => `<path d="${d}" ${ve} stroke="rgba(0,0,0,.35)" data-road="0.78"/><path d="${d}" ${ve} stroke="rgba(255,198,43,.55)" data-road="0.6"/><path d="${d}" ${ve} stroke="#fff3c4" stroke-opacity=".9" stroke-dasharray="6 9" data-road="0.12"/>`).join('')
+    return landSvg + cuts.map(d => `<path d="${d}" ${ve} stroke="rgba(0,0,0,.35)" data-road="0.78"/><path d="${d}" ${ve} stroke="rgba(255,198,43,.55)" data-road="0.6"/><path d="${d}" ${ve} stroke="#fff3c4" stroke-opacity=".9" stroke-dasharray="6 9" data-road="0.12"/>`).join('')
       + `<path d="${main}" ${ve} stroke="rgba(0,0,0,.38)" data-road="1.22"/><path d="${main}" ${ve} stroke="rgba(255,255,255,.28)" data-road="1.02"/><path d="${main}" ${ve} stroke="rgba(255,255,255,.55)" stroke-dasharray="2 10" data-road="0.1"/>`;
   },
   build() {
@@ -3531,6 +4388,7 @@ const SD = {
   },
   /* ---------- main loop ---------- */
   async run(S, resumed) {
+    { const th = BOARDS[S.theme] || {}; Music.play(th.music || (S.theme === 'winter' ? 'xmas' : 'board')); }
     this.S = S; Content.sessionUsed.clear(); this.link(S);
     this.build();
     if (!resumed) {
@@ -3615,6 +4473,7 @@ const SD = {
       if (n.i === B.star) await this.starStop(pid);
     }
   },
+  prevNode(i) { const B = this.S.board, pr = B.nodes.filter(n => n.next.includes(i)); return (pr.find(n => !n.risky) || pr[0] || B.nodes[i]).i; },
   async starStop(pid) {
     const S = this.S, ps = S.players[pid];
     $(`[data-n="${S.board.star}"]`, this.el)?.classList.add('hl');
@@ -3637,6 +4496,43 @@ const SD = {
   },
   events: {
     async start(pid) { this.give(pid, 5, 'landed on Start'); },
+    /* hidden spot: could be great, could be terrible */
+    async secret(pid, p, ps, n) {
+      const S = this.S, good = RNG.chance(n.risky ? .42 : .52);
+      const G = { candy: Store.s.candy ? 4 : 0, jackpot: 4, star: 2, again: 3, rocket: 3, tickets: Store.s.prizes ? 2 : 0, item: 3 };
+      const Bd = { lose: 4, back: 4, swap: 2, tax: 3, share: 3, wheel: 2 };
+      const k = RNG.weighted(good ? G : Bd);
+      Sound.sfx('drumroll'); await UI.card({ icon: '❔', title: 'MYSTERY SPOT!', html: `${avatarHTML(p, 'lg')}<br>Nobody knows what's under here… not even the game!`, btn: '🫣 Flip it over!' });
+      const info = {
+        candy: ['🍬', 'SWEET!', 'A real piece of candy!'], jackpot: ['💰', 'JACKPOT!', '+12 coins!'], star: ['⭐', 'STAR SALE!', 'Buy a star right now for only 10 coins!'],
+        again: ['🎲', 'ROLL AGAIN!', 'Take another roll right now!'], rocket: ['🚀', 'ROCKET BOOTS!', 'Blast forward toward the star!'], tickets: ['🎟️', 'PRIZE TICKETS!', '+3 real Prize Tickets for the Prize Shop!'], item: ['🎁', 'FREE ITEM!', 'A surprise item for your bag!'],
+        lose: ['💸', 'OUCH!', 'Lose 10 coins.'], back: ['⏪', 'BACKWARDS!', 'Go back 4 spaces.'], swap: ['🔄', 'SWITCHEROO!', 'Trade places with whoever is in last place!'], tax: ['🦝', 'RACCOON TAX!', 'Pay the leader 6 coins.'], share: ['🤲', 'SHARING IS CARING!', 'Give everyone else 3 coins.'], wheel: ['🎡', 'WHEEL OF UNFORTUNE!', 'Spin the real-life wheel right now (you still get to choose)!']
+      }[k];
+      Sound.sfx(good ? 'fanfare' : 'lose'); if (good) FX.confetti(90); else FX.emoji('😬', 10);
+      await UI.card({ icon: info[0], title: info[1], html: `<span style="font-size:1.4rem">${info[2]}</span><br><span class="pill" style="background:${good ? '#16a34a' : '#b91c1c'}">${good ? '😄 GOOD spot' : '😬 BAD spot'}</span>`, btn: good ? '🎉 Yes!' : '😩 Okay…' });
+      if (k === 'candy') { const got = await Candy.give(pid, 'Mystery Spot'); if (!got) this.give(pid, 8, 'mystery spot'); }
+      if (k === 'jackpot') this.give(pid, 12, 'mystery jackpot');
+      if (k === 'star') { if (ps.coins >= 10) { ps.coins -= 10; ps.stars++; Sound.sfx('star'); FX.confetti(120); this.log(`⭐ ${p.name} bought a star on sale!`); this.update(); } else { this.give(pid, 6, 'not enough for the star sale'); } }
+      if (k === 'again') { const r = await this.dice(1); await this.move(pid, r); await this.land(pid); }
+      if (k === 'rocket') { const B = S.board; let best = ps.node, d = 0, c = ps.node; for (let i = 0; i < 8; i++) { c = B.nodes[c].next[0]; if (c === B.star) break; best = c; d++; } if (d) { ps.node = best; Sound.sfx('whoosh'); this.update(); await Session.sleep(500); this.give(pid, 3, 'rocket ride'); } }
+      if (k === 'tickets') { Prizes.award(pid, 3); Store.save(); Sound.sfx('coin'); this.log(`🎟️ ${p.name} found 3 Prize Tickets!`); }
+      if (k === 'item') this.addItem(pid, this.randItem());
+      if (k === 'lose') this.give(pid, -10, 'mystery spot');
+      if (k === 'back') { for (let i = 0; i < 4; i++) { ps.node = this.prevNode(ps.node); Sound.sfx('step'); this.update(); await Session.sleep(260); } }
+      if (k === 'swap') { const last = this.rank().reverse().find(x => x !== pid && !this.mates(x, pid)); if (last) { const a = ps.node; ps.node = S.players[last].node; S.players[last].node = a; Sound.sfx('whoosh'); this.update(); } }
+      if (k === 'tax') { const lead = this.rank().find(x => x !== pid && !this.mates(x, pid)); if (lead) this.steal(pid, lead, 6, 'raccoon tax'); }
+      if (k === 'share') this.others(pid).forEach(o => { if (ps.coins > 0) { const g = Math.min(3, ps.coins); ps.coins -= g; S.players[o.id].coins += g; } }), this.update();
+      if (k === 'wheel') { await unfortune(p, P(this.rank()[0]) || p, `${esc(p.name)} flipped the BAD mystery spot…`); this.give(pid, 5, 'bravery bonus'); }
+    },
+    async sixseven(pid, p) {
+      const n = RNG.pick([6, 7]); Sound.sfx('drumroll'); Voice.announce('Six… SEVEN!');
+      await Challenge.timerRun({ title: 'SIX… SEVEN! 🤷', icon: '6️⃣7️⃣', text: 'EVERYBODY do the six-seven hands! Palms up, up and down! Last one to start gives 1 coin to the first.', seconds: 6, okLabel: '🤷 Done!', failLabel: 'Skip' });
+      this.give(pid, n, `six-seven bonus (${n} coins)`); FX.emoji('🤷', 14);
+    },
+    async arcade(pid, p) {
+      const id = Mini.random('arcade'); const r = await Mini.play(id, p, { title: '🕹️ Arcade Machine' });
+      const c = Math.round(r.score / 10); this.give(pid, c, `arcade score ${Math.round(r.score)}`);
+    },
     async candy(pid) { const got = await Candy.give(pid, 'Candy Stop on the Showdown board'); this.give(pid, got ? 3 : 8, got ? 'Candy Stop bonus' : 'Candy Stop (candy limit reached)'); await Session.sleep(300); },
     async coin(pid) { this.give(pid, this.S.last3 ? 6 : 3, this.S.last3 ? 'double coins in the last turns!' : 'blue space'); await Session.sleep(500); },
     async unlucky(pid) { this.give(pid, -3, 'red space'); await Session.sleep(500); },
@@ -5486,7 +6382,7 @@ const Home = {
     const bulbs = Array.from({ length: 34 }, (_, i) => { const f = i / 34; let x, y; if (f < .3) { x = f / .3 * 100; y = 0; } else if (f < .5) { x = 100; y = (f - .3) / .2 * 100; } else if (f < .8) { x = 100 - (f - .5) / .3 * 100; y = 100; } else { x = 0; y = 100 - (f - .8) / .2 * 100; } return `<i style="left:calc(${x}% - .25rem);top:calc(${y}% - .25rem)"></i>`; }).join('');
     const scr = UI.screen(`
       <div class="row homehead" style="justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:.8rem">
-        <div style="display:flex;flex-direction:column;gap:.5rem"><button class="icon-btn" data-a="sound" title="Sound">${Store.s.sound ? '🔊' : '🔇'}</button><button class="icon-btn" data-a="tv" title="Play on TV">📺</button></div>
+        <div style="display:flex;flex-direction:column;gap:.5rem"><button class="icon-btn" data-a="sound" title="Sound">${Store.s.sound ? '🔊' : '🔇'}</button><button class="icon-btn" data-a="tv" title="Play on TV">📺</button><button class="icon-btn" data-a="radio" title="Family Radio">📻</button></div>
         <div class="marquee" style="flex:1 1 auto;max-width:none"><div class="bulbs">${bulbs}</div><div class="t1">THE</div><div class="t2 chrome">YEAGER FAMILY GAME NIGHT</div><div class="t1" style="letter-spacing:.2em">${xmas ? '🎄 HOLIDAY EDITION 🎄' : 'LIVE FROM THE LIVING ROOM'}</div></div>
         ${Photos.family() ? `<button class="polaroid" data-a="photos" title="Family photo"><img src="${Photos.family()}" alt="The Yeager family"><span class="cap">STARRING THE YEAGERS</span></button>` : `<button class="polaroid" data-a="photos" style="display:grid;place-items:center;color:#1a1060;font:400 1rem/1.1 var(--disp);text-align:center">📸<br>Add your<br>family photo<span class="cap">STARRING YOU</span></button>`}
       </div>
@@ -5495,13 +6391,14 @@ const Home = {
       ${night ? `<div class="resume" style="background:linear-gradient(90deg,rgba(139,92,255,.3),rgba(255,61,127,.2));box-shadow:inset 0 0 0 .12rem rgba(255,198,43,.6)"><span style="font-size:2rem">🌙</span><div class="grow"><div class="disp" style="font-size:1.1rem">Tonight: ${st.slice(0, 4).map((r, i) => `${['🥇', '🥈', '🥉', '4️⃣'][i]} ${esc(r.p.name)} ${r.pts}`).join(' · ')}</div><div class="mut" style="font-size:.8rem">${night.games.length} game${night.games.length === 1 ? '' : 's'} played</div></div><button class="btn small gold" data-a="night">👑 End night</button></div>` : ''}
       <div class="tiles">
         ${T('showdown', 'Ultimate Family Showdown', '🏆', 'The flagship party board game — stars, bosses, duels & chaos', 'linear-gradient(150deg,#ff3d7f,#8b5cff 55%,#2a1a99)', 'hero', 'FLAGSHIP')}
+        ${T('cup', 'Challenge Cup', '🏅', 'Swipe shots, tilt races & 80s arcade. Everyone gets a turn on the phone', 'linear-gradient(160deg,#f59e0b,#b91c1c)', '', 'NEW v3')}
         ${T('football', 'Football Stadium', '🏈', 'Call plays, score touchdowns', 'linear-gradient(160deg,#2fa86a,#0e4a2c)')}
         ${T('baseball', 'Baseball Diamond', '⚾', 'World Series + Home Run Derby', 'linear-gradient(160deg,#ef4444,#7f1d1d)')}
         ${T('tycoon', 'Family Tycoon', '🏘️', 'Buy streets, build houses, collect rent', 'linear-gradient(160deg,#16a34a,#14532d)', '', 'NEW')}
         ${T('wildcards', 'Wild Card Madness', '🃏', 'Power-card chaos for 2–10', 'linear-gradient(160deg,#f59e0b,#b45309)')}
         ${T('royale', 'Family Battle Royale', '🪂', 'Drop in, loot up, outlast the storm', 'linear-gradient(160deg,#7c3aed,#0ea5e9)', '', 'NEW')}
         ${T('gameshow', 'Game Show Studio', '🎤', 'Family Survey, Trivia Blitz, Category Board, Charades', 'linear-gradient(160deg,#2fd6ff,#1e40af)', '', 'NEW SHOW')}
-        ${T('arcade', 'Mini-Game Arcade', '🕹️', `${Mini.ids().length} tap & timing games`, 'linear-gradient(160deg,#8b5cff,#4c1d95)')}
+        ${T('arcade', 'Mini-Game Arcade', '🕹️', `${Mini.ids().length} phone games · pick any one`, 'linear-gradient(160deg,#8b5cff,#4c1d95)')}
         ${T('hollywood', 'Hollywood & Superheroes', '🎬', 'Marvel, Disney, Pixar & movie nights', 'linear-gradient(160deg,#e11d48,#581c87)')}
         ${T('holiday', 'Holiday Adventures', xmas ? '🎄' : '🎃', 'Christmas, Halloween, Easter & more', 'linear-gradient(160deg,#15803d,#7f1d1d)', '', xmas ? 'IN SEASON' : '')}
         ${T('creator', 'Custom Game Creator', '🛠️', 'Presets: Packers Night, Kids Choose…', 'linear-gradient(160deg,#64748b,#1e293b)')}
@@ -5525,7 +6422,7 @@ const Home = {
       go: v => Home.route(v),
       sound: () => { Store.s.sound = !Store.s.sound; Store.save(); Sound.vol(); Home.show(); },
       photos: () => Screens.photos(),
-      tv: () => Screens.tv(),
+      tv: () => Screens.tv(), radio: () => Radio.show(),
       resume: () => {
         const s = Saved.get(); const m = s && Game.modes[s.mode];
         if (!m) { UI.toast('That save is from an older version and cannot be resumed.', '⚠️'); Saved.clear(); return Home.show(); }
@@ -5541,7 +6438,7 @@ const Home = {
     UI.wipe();
     ({ royale: () => Setup.royale(), showdown: () => Setup.showdown(), football: () => Setup.football(), baseball: () => Setup.baseball(), tycoon: () => Setup.tycoon(), wildcards: () => Setup.wildcards(), gameshow: () => Setup.gameshow(), arcade: () => Setup.arcade(),
       hollywood: () => Setup.theme('hollywood'), holiday: () => Setup.theme('holiday'), creator: () => Setup.creator(), nightscr: () => NightScreen.show(), profiles: () => Screens.profiles(), trophies: () => Screens.trophies(),
-      stats: () => Screens.stats(), settings: () => Screens.settings(), soon: () => Screens.checklist(), shop: () => PrizeShop.show(), howto: () => Screens.howtoMenu() })[v]();
+      stats: () => Screens.stats(), settings: () => Screens.settings(), soon: () => Screens.checklist(), shop: () => PrizeShop.show(), howto: () => Screens.howtoMenu(), cup: () => Setup.cup(), radio: () => Radio.show() })[v]();
   }
 };
 
@@ -5582,7 +6479,7 @@ const PRESETS = {
 const SD_DEFAULT = () => ({ theme: 'random', rounds: 9, mgEvery: 3, physical: Store.s.physical, chaos: 1, trivia: 1, comeback: true, cats: [], seed: null, mgTag: null });
 const Setup = {
   frame(title, icon, body, startLabel = "Let's play!") {
-    const how = { 'Ultimate Family Showdown': 'showdown', 'Family Battle Royale': 'royale', 'Football Stadium': 'football', 'Baseball Diamond': 'baseball', 'Wild Card Madness': 'wildcards', 'Family Tycoon': 'tycoon', 'Game Show Studio': 'gameshow', 'Mini-Game Arcade': 'arcade' }[title] || 'general';
+    const how = { 'Challenge Cup': 'cup', 'Ultimate Family Showdown': 'showdown', 'Family Battle Royale': 'royale', 'Football Stadium': 'football', 'Baseball Diamond': 'baseball', 'Wild Card Madness': 'wildcards', 'Family Tycoon': 'tycoon', 'Game Show Studio': 'gameshow', 'Mini-Game Arcade': 'arcade' }[title] || 'general';
     const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">${icon} ${esc(title)}</h1><button class="btn ghost" data-how>❔ How to play</button><button class="btn gold big" data-a="start">${startLabel} ▶</button></div><div class="scroll" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem;padding-bottom:1rem">${body}</div>`);
     scr.addEventListener('click', e => { if (e.target.closest('[data-how]')) { Sound.sfx('tap'); HowTo.show(how).catch(() => { }); } });
     Music.play('menu');
@@ -5776,6 +6673,17 @@ const Setup = {
       Game.run('gameshow', () => st.fmt === 'board' ? GS.board(cfg) : st.fmt === 'charades' ? GS.charades(cfg) : GS.blitz(cfg));
     } });
   },
+  cup() {
+    const sel = lastPlayers().slice(0, 10), st = { pack: 'mix', events: 5 };
+    const body = () => `${this.playerBlock(sel, 1, 10)}
+      <div class="opt"><label>Which events?</label>${segHTML('pack', [['mix', '🎲 Mix of everything']].concat(Object.entries(PHONE_PACKS).map(([k, p]) => [k, `${p.em} ${p.n}`])), st.pack)}</div>
+      <div class="opt"><label>How many events?</label>${segHTML('events', [[3, '3 · quick'], [5, '5 · standard'], [7, '7 · full Olympics']], st.events)}</div>
+      <div class="panel row"><span style="font-size:2.2rem">📱</span><div class="grow mut">Pass the phone to each player for their turn. The TV shows everything. Medals: 🥇 5 pts, 🥈 3, 🥉 2, everyone else 1. Games are tuned to each age, so it's fair. <b>Tilt games:</b> the first time, iPhone asks to use motion. Tap <b>Allow</b>. You can also steer by dragging your finger.</div></div>
+      <div class="sect">The events</div><div class="tiles">${Object.values(PHONE_PACKS).flatMap(p => p.games).filter((v, i, a) => a.indexOf(v) === i && Mini.games[v]).map(id => { const g = Mini.games[id], rec = Store.data.records['mg:' + id]; return `<div class="tile" style="--tbg:linear-gradient(160deg,#3d2ea8,#1b1566);min-height:5.2rem"><span class="em" style="font-size:2rem">${g.em}</span><span class="nm" style="font-size:1rem">${esc(g.name)}</span><span class="ds">${rec ? `🏠 ${rec.score} · ${esc(pname(P(rec.pid)) || '')}` : 'No record yet'}</span></div>`; }).join('')}</div>`;
+    const scr = this.frame('Challenge Cup', '🏅', body(), 'Start the Cup!');
+    this.wirePlayers(scr, sel, 10); wireSegs(scr, st, k => { if (k === 'events') st.events = +st.events; });
+    bind(scr, { home: () => Home.show(), start: () => { if (this.begin(sel, 1)) Game.run('cup', () => Cup.run({ players: sel.slice(), pack: st.pack, events: +st.events })); } });
+  },
   arcade() {
     const sel = lastPlayers().slice(0, 10), st = { count: 3 };
     const scr = this.frame('Mini-Game Arcade', '🕹️', `${this.playerBlock(sel, 1, 10)}
@@ -5899,7 +6807,7 @@ const Screens = {
     });
   },
   howtoMenu() {
-    const ids = ['general', 'showdown', 'tycoon', 'royale', 'football', 'baseball', 'gameshow', 'wildcards', 'arcade', 'night'];
+    const ids = ['general', 'cup', 'radio', 'showdown', 'tycoon', 'royale', 'football', 'baseball', 'gameshow', 'wildcards', 'arcade', 'night'];
     const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">❔ How to Play</h1></div>
       <div class="tiles">${ids.map(id => `<button class="tile" data-a="go" data-v="${id}" style="--tbg:linear-gradient(160deg,#1e40af,#0f172a)"><span class="em">${HOWTO[id].em}</span><span class="nm">${esc(HOWTO[id].n)}</span><span class="ds">${HOWTO[id].steps.length} quick steps · 🔊 read aloud</span></button>`).join('')}</div>`, 'scroll');
     bind(scr, { home: () => Home.show(), go: v => HowTo.show(v) });
@@ -5942,7 +6850,8 @@ const Screens = {
     const tg = (k, label, sub = '') => `<div class="toggle"><div><div>${label}</div>${sub ? `<div class="mut" style="font-size:.8rem">${sub}</div>` : ''}</div><button class="sw ${s[k] !== false && s[k] ? 'on' : ''}" data-a="tg" data-v="${k}"></button></div>`;
     const scr = UI.screen(`<div class="topbar"><button class="icon-btn" data-a="home">⬅</button><h1 class="chrome">⚙️ Settings</h1></div>
       <div class="cols">
-        <div class="panel"><div class="sect">Sound & voice</div>${tg('sound', '🔊 Sound effects')}${tg('music', '🎵 Background music', 'Original theme songs for every game (turn the ringer switch on if you hear nothing on iPhone)')}
+        <div class="panel"><div class="sect">Sound & voice</div>${tg('sound', '🔊 Sound effects')}${tg('music', '🎵 Background music', 'Original theme songs for every game')}
+          <div class="toggle"><span>📻 Family Radio (real stations, free)</span><button class="btn small gold" data-a="radio">📻 Open radio</button></div>
           <div class="toggle"><span>Music volume</span><div class="row"><button class="btn small ghost" data-a="mvol" data-v="-0.1">−</button><span class="disp">${Math.round(s.musicVolume * 100)}%</span><button class="btn small ghost" data-a="mvol" data-v="0.1">+</button></div></div>
           <div class="toggle"><span>Volume</span><div class="row"><button class="btn small ghost" data-a="vol" data-v="-0.1">−</button><span class="disp">${Math.round(s.volume * 100)}%</span><button class="btn small ghost" data-a="vol" data-v="0.1">+</button></div></div>
           ${tg('announcer', '🎙️ Announcer voice', 'Calls touchdowns, turns and winners using the device voice')}
@@ -5971,7 +6880,7 @@ const Screens = {
       home: () => Home.show(),
       tg: k => { s[k] = !(s[k] !== false && s[k]); Store.save(); Sound.vol(); if (k === 'music' && s.music) { Sound.unlock(); Sound.musicStart(); } if (k === 'reducedMotion') document.body.classList.toggle('rm', s.reducedMotion); Seasonal.apply(); this.settings(); },
       mvol: d => { s.musicVolume = clamp(Math.round((s.musicVolume + Number(d)) * 10) / 10, 0.1, 1); Store.save(); Sound.vol(); this.settings(); },
-      vault: () => PrizeShop.editor(),
+      vault: () => PrizeShop.editor(), radio: () => Radio.show(),
       vol: d => { s.volume = clamp(Math.round((s.volume + Number(d)) * 10) / 10, 0, 1); Store.save(); Sound.vol(); Sound.sfx('coin'); this.settings(); },
       testvoice: () => { Voice.say('Welcome to the Yeager Family Game Night!'); },
       howall: () => this.howtoMenu(),
