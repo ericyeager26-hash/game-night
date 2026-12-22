@@ -12266,7 +12266,7 @@ body.ingame.pk #toasts{z-index:9}
       if (v === 'col0' || v === 'col1') { o.colors = (o.colors || COASTERS[o.kind].colors).slice(); o.colors[+v[3]] = ds.c; W.dirty.objs.add(o.id); }
       if (v === 'colt') { o.trainColor = ds.c; W.dirty.objs.add(o.id); }
       if (v === 'rot' && o.t === 'shop') { o.r = (o.r + 1) % 4; W.ver++; W.dirty.objs.add(o.id); }
-      if (v === 'rename') { const n = prompt('Name this ride:', o.name); if (n && n.trim()) o.name = n.trim().slice(0, 24); }
+      if (v === 'rename') { this.renameId = o.id; this.modal(`<h2>✏️ Rename</h2><input id="pkrn" maxlength="24" value="${E(o.name)}" style="width:100%;font:800 18px Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid #5b8cff;background:#0e1430;color:#fff"><div class="btns"><button class="bt go" data-a="mod" data-v="rename">Save</button><button class="bt" data-a="mod" data-v="no">Cancel</button></div>`); setTimeout(() => { const i = document.getElementById('pkrn'); if (i) { i.focus(); i.select(); } }, 50); return; }
       if (v === 'demolish') { this.confirm(`Demolish ${E(o.name)}?`, `You get back ${money(this.refund(o))}.`, () => this.demolish(o)); return; }
       if (v === 'edit') { if (o.status === 'open' || o.st.phase === 'run') { o.status = 'closed'; } this.closeWin(); this.startTrack(o); return; }
       this.refresh(true);
@@ -12313,7 +12313,7 @@ body.ingame.pk #toasts{z-index:9}
     modal(html) { this.modalOpen = true; this.$('.modw').innerHTML = `<div class="mod"><div class="box gl">${html}</div></div>`; }
     closeModal() { this.modalOpen = false; this.$('.modw').innerHTML = ''; }
     confirm(t, p, yes) { this.onYes = yes; this.modal(`<h2>${t}</h2><p>${p}</p><div class="btns"><button class="bt no" data-a="mod" data-v="yes">Yes</button><button class="bt" data-a="mod" data-v="no">No</button></div>`); }
-    modAct(v) { if (v === 'yes' && this.onYes) { const f = this.onYes; this.onYes = null; this.closeModal(); f(); return; } if (v === 'menu') { this.closeModal(); J.stop(); J.menu.setup('park'); return; } this.closeModal(); }
+    modAct(v) { if (v === 'rename') { const i = document.getElementById('pkrn'), o = this.g.park.world.objs.get(this.renameId); if (i && o && i.value.trim()) o.name = i.value.trim().slice(0, 24); this.closeModal(); this.refresh(true); return; } if (v === 'yes' && this.onYes) { const f = this.onYes; this.onYes = null; this.closeModal(); f(); return; } if (v === 'menu') { this.closeModal(); J.stop(); J.menu.setup('park'); return; } this.closeModal(); }
     confirmRestart() { this.confirm('Start this park over?', 'Your saved progress in ' + E(this.g.park.name) + ' will be replaced with a brand new park.', () => { try { localStorage.removeItem(SKEY(this.g.park.scn.id)); } catch (e) { } const sc = this.g.park.scn.id; this.g.park = null; J.start(new ParkGame({ sc, fresh: true })); }); }
     intro() {
       const P = this.g.park, gp = P.goalProgress(); P.introShown = true;
