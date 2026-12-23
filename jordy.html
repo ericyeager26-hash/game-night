@@ -4377,7 +4377,7 @@ J.menu = (() => {
     const tg = (k, l, d) => `<label class="tog"><input type="checkbox" data-s="${k}" ${J.S[k] ? 'checked' : ''}><span></span><div><b>${l}</b><small>${d}</small></div></label>`;
     root.innerHTML = header('home') + `<main class="page"><h2>Settings</h2>
       <label class="field"><b>Player name</b><input id="nm" maxlength="14" value="${E(J.S.name)}"></label>
-      ${tg('sound', 'Sound effects', 'Blasts, boosts and explosions')}${tg('music', 'Music', 'Background tunes')}
+      ${tg('sound', 'Sound effects', 'Blasts, boosts and explosions')}${tg('voice', 'Announcer and crowd', 'Play-by-play calls, characters talking and the crowd')}${tg('music', 'Music', 'Background tunes')}
       <label class="range"><b>Volume</b><input type="range" id="vol" min="0" max="100" step="5" value="${Math.round(J.vol() * 100)}"></label>
       <div class="opt"><h3>Touch button size</h3>${seg('ctrl', ['Small', 'Normal', 'Big'], J.S.ctrlSize == null ? 1 : J.S.ctrlSize)}</div>
       <div class="opt"><h3>Home screen colors</h3>${seg('theme', J.THEMES.map(t => t[1]), Math.max(0, J.THEMES.findIndex(t => t[0] === J.S.theme)))}</div>
@@ -4385,7 +4385,8 @@ J.menu = (() => {
       ${tg('swap', 'Lefty controls', 'Swap the move and aim sides in Storm Drop Royale')}
       <h3>Backup</h3><p class="lead">Saved progress lives in this browser. Copy a backup code now and then, and paste it back here if your progress ever disappears.</p>
       <div class="bk"><button class="ghost" id="cp">Copy backup code</button><textarea id="bt" rows="3" placeholder="Paste a backup code here"></textarea><button class="ghost" id="ld">Restore from code</button></div>
-      <h3>Start over</h3><button class="danger" id="rs">Reset all progress</button></main>`;
+      <h3>Start over</h3><button class="danger" id="rs">Reset all progress</button>
+      <h3>Sound credits</h3><p class="lead">Announcer: Kokoro voices. Crowd, fireworks and thunder: free recordings from Freesound. Roller coaster lift and riders: OpenRCT2 OpenSoundEffects, CC BY 4.0, edited.</p></main>`;
     bind();
     $('vol').oninput = e => J.setVol(e.target.value / 100);
     $('vol').onchange = () => { J.au.init(); J.au.play('coin'); };
@@ -4413,11 +4414,12 @@ J.menu = (() => {
     J.paused = true; const id = J.scene.gid || lastSetup, gd = J.GAMES.find(x => x.id === id);
     showModal(`<h2>Paused</h2><p class="help">${E(HELP[id] || (gd && gd.help) || '')}</p>
       <div class="btns col"><button class="play" id="pr">Resume</button><button class="ghost" id="pa">Restart</button><button class="ghost" id="pq">Quit to menu</button></div>
-      <div class="mini"><label><input type="checkbox" id="ps" ${J.S.sound ? 'checked' : ''}> Sound</label><label><input type="checkbox" id="pm" ${J.S.music ? 'checked' : ''}> Music</label></div>`);
+      <div class="mini"><label><input type="checkbox" id="ps" ${J.S.sound ? 'checked' : ''}> Sound</label><label><input type="checkbox" id="pv" ${J.S.voice !== false ? 'checked' : ''}> Voices</label><label><input type="checkbox" id="pm" ${J.S.music ? 'checked' : ''}> Music</label></div>`);
     $('pr').onclick = resume;
     $('pa').onclick = () => { closeModal(); J.paused = false; if (J.scene && J.scene.restart) J.scene.restart(); else play(id); };
     $('pq').onclick = () => { closeModal(); J.stop(); home(); };
     $('ps').onchange = e => { J.S.sound = e.target.checked; J.store(); };
+    $('pv').onchange = e => { J.S.voice = e.target.checked; J.store(); if (!e.target.checked && J.snd) J.snd.hush(); };
     $('pm').onchange = e => { J.S.music = e.target.checked; J.store(); if (e.target.checked) J.mus.play(id); else J.mus.stop(true); };
   }
   function resume() { closeModal(); J.paused = false; J.au.init(); }
@@ -4526,6 +4528,7 @@ J.menu.home();
 
   const sfx = n => {
     const A = J.au; if (!A || !A.ctx || !J.S.sound) return;
+    if (J.snd && J.snd.bb(n)) return;
     try {
       switch (n) {
         case 'crack': A.noise(.1, .55, 2600, 'highpass'); A.tone(2100, .04, 'square', .07); A.tone(320, .09, 'triangle', .22, 140); break;
@@ -4553,7 +4556,7 @@ J.menu.home();
       const star = i >= 2 && i <= 4;
       out.push({ n: pk(F.split('')) + '. ' + ln, last: ln, num: 1 + Math.floor(R() * 69), con: .86 + R() * .22 + (star ? .06 : 0), pow: .84 + R() * .2 + (star ? .1 : 0), spd: .86 + R() * .26, hair: pk(HAIR), skin: pk(SKIN), curly: R() < .2 });
     }
-    if (mine) out[2] = { n: J.S.name, last: J.S.name, num: 3, con: 1.1, pow: 1.12, spd: 1.08, hair: '#d9471b', skin: '#f6c9a3', curly: true, me: true };
+    if (mine) out[2] = { n: J.S.name, last: J.S.name, num: 13, con: 1.1, pow: 1.12, spd: 1.08, hair: '#d9471b', skin: '#f6c9a3', curly: true, me: true };
     let pl; do pl = pk(LAST); while (used.has(pl));
     out.pitcher = { n: pk(F.split('')) + '. ' + pl, hair: pk(HAIR), skin: pk(SKIN) };
     return out;
@@ -4925,7 +4928,7 @@ J.menu.home();
       const pl = this.play, bt = this.batter, user = this.userBats, derby = this.mode === 'derby';
       if (derby) {
         const D = this.derby;
-        if (pl.kind === 'hr') { D.hr++; D.streak++; D.longest = Math.max(D.longest, pl.sim.dist); this.coins += 3 + (D.streak >= 3 ? 2 : 0); }
+        if (pl.kind === 'hr') { D.hr++; D.streak++; D.longest = Math.max(D.longest, pl.sim.dist); this.coins += 3 + (D.streak >= 3 ? 2 : 0); return this.endPA(.5); }
         return this.derbyOut('No homer.');
       }
       const willOuts = this.outs + pl.outsAdd;
@@ -9437,7 +9440,7 @@ void main(){gl_FragColor=vec4(mix(vC.rgb*uTint,uFC,vF),vC.a);}`;
   'use strict';
   if (!window.J || J.mega) return;
   const E = J.esc, $ = id => document.getElementById(id);
-  const VERSION = '5.1';
+  const VERSION = '5.2';
   const M = J.mega = { VERSION, pages: ['vault', 'pass', 'missions', 'stickers'] };
 
   /* ---------- new outfits: 8 for the Locker shop, 13 that only come from the vault, the pass or the birthday gift ---------- */
@@ -9789,13 +9792,13 @@ void main(){gl_FragColor=vec4(mix(vC.rgb*uTint,uFC,vF),vC.a);}`;
     bindBack();
   }
   function whatsNew() {
-    J.menu.showModal(`<h2>🎄 The Holiday Update is here!</h2><p>Version ${VERSION} brings a brand new game and a present:</p><div style="text-align:left;font-size:15px;line-height:1.5">
-      <p>🏈 <b>QB1 Flag Football:</b> you’re the quarterback! Call plays, throw to open receivers, juke defenders and go for two.</p>
-      <p>❄️ <b>Winter Season:</b> beat 5 teams to reach the Snow Bowl, played at night in the snow, for a special prize.</p>
-      <p>🎁 <b>Gift Toss:</b> a 60-second throwing challenge. Hit presents and running elves.</p>
-      <p>🎄 <b>A Christmas present</b> is waiting on the home screen from Christmas Eve to January 6.</p>
-      <p>Your coins, trophies, outfits and saved games are all still here!</p></div>
-      <div class="btns"><button class="play" id="wnok">Let’s go!</button></div>`);
+    J.menu.showModal(`<h2>🎙️ The Big Voice Update!</h2><p>Version ${VERSION} gives your games an announcer and a roaring crowd:</p><div style="text-align:left;font-size:15px;line-height:1.5">
+      <p>⚾ <b>Slugger Stadium</b> and 🏈 <b>QB1 Flag Football</b> now have play-by-play, and the crowd chants your name.</p>
+      <p>🏎️ <b>Karts</b>, 🎖️ <b>Base Commander</b>, 🌪️ <b>Royale 2</b> and 🎢 <b>Thrillworks</b> talk too, and ⛏️ <b>Blockhaven</b> animals moo, cluck and baa.</p>
+      <p>🏈 <b>Tougher passing:</b> defenders go for the ball now. Look for a green ring before you throw!</p>
+      <p>🏆 <b>Home Run Derby</b> is fixed: a homer no longer uses up one of your outs.</p>
+      <p>🎄 <b>Also new:</b> QB1 Flag Football, and a Christmas present on the home screen from Christmas Eve to January 6.</p>
+      <p>Too loud? Turn off <b>Announcer and crowd</b> in Settings.</p></div><div class="btns"><button class="play" id="wnok">Let’s go!</button></div>`);
     $('wnok').onclick = () => J.menu.closeModal();
   }
   M.whatsNew = whatsNew;
@@ -9828,7 +9831,7 @@ void main(){gl_FragColor=vec4(mix(vC.rgb*uTint,uFC,vF),vC.a);}`;
       <button class="pss" data-mgo="pass"><span>❄️</span><div><b>Winter Pass · Tier ${tier}</b><small>${tier >= 30 ? 'Complete!' : '⭐ ' + (S.stars - tier * PER) + ' / ' + PER + ' to the next tier'}</small><div class="bar2"><i style="width:${tier >= 30 ? 100 : Math.round((S.stars - tier * PER) / PER * 100)}%"></i></div></div>${passReady ? `<i class="dot">${passReady}</i>` : ''}</button>
       <button class="msn" data-mgo="missions"><span>✅</span><div><b>Daily Missions</b><small>${mDone} of 3 done today${T.all ? ' 🎉' : ''}</small><div class="bar2"><i style="width:${Math.round(mDone / 3 * 100)}%"></i></div></div></button></div>`;
     const ban = r.querySelector('.banner'); if (ban) ban.insertAdjacentHTML('afterend', html);
-    const foot = r.querySelector('.foot'); if (foot) foot.insertAdjacentHTML('beforeend', `<br><span class="vertag">Version ${VERSION} · Holiday Update</span>`);
+    const foot = r.querySelector('.foot'); if (foot) foot.insertAdjacentHTML('beforeend', `<br><span class="vertag">Version ${VERSION} · Big Voice Update</span>`);
     bindBack();
     const bd = $('mBday'); if (bd) bd.onclick = () => { J.au.init(); birthday(); };
     const xm = $('mXmas'); if (xm) xm.onclick = () => { J.au.init(); christmas(); };
@@ -13321,8 +13324,9 @@ body.ingame.pk #toasts{z-index:9}
         j.lgL.rotation.set(.42 + ez * .16, 0, .42); j.knL.rotation.z = -.62; j.ftL.rotation.z = .2; j.lgR.rotation.set(-.36, 0, .42 + ez * -.35); j.knR.rotation.z = -.62 - ez * .35; j.ftR.rotation.z = .2 - ez * .3; j.hip.children[0]; 
         j.head.rotation.y = 1.45 - (j.hip.rotation.y + j.chest.rotation.y) * .9; if (sw > .2) j.head.rotation.z = -.28 * ez;
         // hands: loaded by the back shoulder, through the ball, then around
-        const at = g.swing && g.swing.at ? g.swing.at : { y: 2.6 }, hy = clamp((at.y / .88 - 3.2) * .55 + .45, -.35, 1.1), K = [[.42, 1.32, .72], [1.25, hy + .28, -.1], [.5, 1.45, -.85]], u = sw <= 0 ? 0 : sw < 1 ? ez : 1 + f, a = K[Math.min(1, u | 0)], b = K[Math.min(2, (u | 0) + 1)], w = u - (u | 0), hx = lerp(a[0], b[0], w), hY = lerp(a[1], b[1], w) + (sw <= 0 ? Math.sin(t * 3.2) * .03 : 0), hz = lerp(a[2], b[2], w);
-        reach(j.shR, j.elR, hx, hY + .1, hz, .92, .88, [-.6, -.7, .8]); reach(j.shL, j.elL, hx, hY - .08, hz, .92, .88, [-.2, -1, -.5]);
+        const at = g.swing && g.swing.at ? g.swing.at : { y: 2.6 }, hy = clamp((at.y / .88 - 3.2) * .55 + .45, -.35, 1.1), K = [[.8, 1.36, .6], [1.25, hy + .28, -.1], [.86, 1.5, -.58]], u = sw <= 0 ? 0 : sw < 1 ? ez : 1 + f, a = K[Math.min(1, u | 0)], b = K[Math.min(2, (u | 0) + 1)], w = u - (u | 0), hx = lerp(a[0], b[0], w), hY = lerp(a[1], b[1], w) + (sw <= 0 ? Math.sin(t * 3.2) * .03 : 0), hz = lerp(a[2], b[2], w);
+        const pR = [[-.5, -.55, .9], [-.1, -1, .55], [.9, -.6, .5]], pL = [[.9, -.75, -.35], [.2, -1, -.5], [-.35, -.6, -.9]], mixP = P => { const A = P[Math.min(1, u | 0)], B = P[Math.min(2, (u | 0) + 1)]; return [lerp(A[0], B[0], w), lerp(A[1], B[1], w), lerp(A[2], B[2], w)]; };
+        reach(j.shR, j.elR, hx, hY + .1, hz, .92, .88, mixP(pR)); reach(j.shL, j.elL, hx, hY - .08, hz, .92, .88, mixP(pL));
         const dirs = [[-.18, .93, .42], [.86, -.12 + (hy - .5) * .15, -.35], [-.62, .5, -.62]], A = dirs[Math.min(1, u | 0)], Bb = dirs[Math.min(2, (u | 0) + 1)], d = this.dv || (this.dv = new T.Vector3()); let dx = lerp(A[0], Bb[0], w), dy = lerp(A[1], Bb[1], w), dz = lerp(A[2], Bb[2], w); if (u > 0 && u < 1) { const h = Math.sin(w * PI); dz += h * .75; dx += h * .1; dy -= h * .25; } d.set(dx, dy + (sw <= 0 ? Math.sin(t * 3.2) * .05 : 0), dz).normalize(); this.batM.position.set(hx, hY, hz).addScaledVector(d, -.34); this.batM.quaternion.setFromUnitVectors(this.up || (this.up = new T.Vector3(0, 1, 0)), d); void plate;
       }
       pitcher(w) {
@@ -13570,9 +13574,9 @@ body.ingame.pk #toasts{z-index:9}
     { n: 'Frost Giants', ic: '❄️', c: '#0d2c5a', c2: '#9fe8ff', p: '#bfe9ff', s: .92, boss: true }
   ];
   const DIFF = [
-    { n: 'Rookie', dsp: .92, react: .42, pull: .34, err: 1.1, rsp: 11.5, opp: -.12, pur: 1.08 },
-    { n: 'Pro', dsp: .96, react: .34, pull: .46, err: 1.9, rsp: 13.5, opp: 0, pur: 1.07 },
-    { n: 'All-Star', dsp: 1.0, react: .25, pull: .58, err: 2.6, rsp: 15.2, opp: .1, pur: 1.02 }
+    { n: 'Rookie', dsp: .92, react: 0.35, pull: .34, err: 1.7, rsp: 11.5, opp: -.12, pur: 1.08, trk: 1.11, cr: 3.6, cp: 0.24, op: 0.95, cb: 0.5 },
+    { n: 'Pro', dsp: .96, react: 0.26, pull: .46, err: 2.4, rsp: 13.5, opp: 0, pur: 1.07, trk: 1.17, cr: 4.0, cp: 0.18, op: 0.93, cb: 0.45 },
+    { n: 'All-Star', dsp: 1.0, react: 0.23, pull: .58, err: 2.8, rsp: 15.2, opp: .1, pur: 1.02, trk: 1.17, cr: 3.9, cp: 0.16, op: 0.93, cb: 0.46 }
   ];
   const WX = ['☀️ Sunny day', '🌙 Night lights', '❄️ Snow game'];
   const LEN = [2, 3, 4];
@@ -13743,7 +13747,7 @@ body.ingame.pk #toasts{z-index:9}
         if (d.role === 'blitz') { if (this.pt > .9 && this.ph === 'pre') this.moveTo(d, qb.x, qb.y, this.rush.spd * .95, dt); else this.moveTo(d, d.x, d.y, 0, dt, 4); continue; }
         const r = this.rec[d.man], k = 1 - Math.exp(-dt / D.react);
         d.px += (r.x - d.px) * k; d.py += (r.y - d.py) * k;
-        if (d.track && this.pt > d.trackAt) { this.moveTo(d, d.track.x, d.track.y, d.spd * 1.03, dt, 8); continue; }
+        if (d.track && this.pt > d.trackAt) { this.moveTo(d, d.track.x, d.track.y, d.spd * D.trk, dt, 8); continue; }
         if (d.role === 'deep') { const deep = this.rec.reduce((a, b) => b.y > a.y ? b : a); this.moveTo(d, deep.x * .7, Math.max(this.los + 34, deep.y + 12), d.spd * .9, dt); continue; }
         const cush = clamp(6 - this.pt * 2.2, 1.6, 6);
         this.moveTo(d, d.px - (r.side || 0) * 1.4 + r.vx * .12, d.py + cush + r.vy * .12, d.spd, dt);
@@ -13772,7 +13776,7 @@ body.ingame.pk #toasts{z-index:9}
       const d = Math.hypot(g.x - qb.x, g.y - qb.y), press = clamp(1 - dist(this.rush, qb) / 12, 0, 1), mv = clamp(Math.hypot(qb.vx, qb.vy) / 15, 0, 1);
       const e = D.err * (1 + press * 1.6 + mv * .8) * (.45 + d / 110) * Math.sqrt(Math.random()), a = Math.random() * TAU;
       const lx = clamp(g.x + Math.cos(a) * e, -FW - 4, FW + 4), ly = g.y + Math.sin(a) * e;
-      this.ball = { x0: qb.x + .8, y0: qb.y, x1: lx, y1: ly, tf, t: 0, peak: 2.5 + d * .075, to: i, x: qb.x, y: qb.y, h: 6.5, done: 0 };
+      this.ball = { x0: qb.x + .8, y0: qb.y, x1: lx, y1: ly, tf, t: 0, peak: 2.5 + d * .075, sep: this.sep(r), to: i, x: qb.x, y: qb.y, h: 6.5, done: 0 };
       r.track = { x: lx, y: ly };
       const md = this.def.find(q => q.man === i && q.role !== 'blitz'); const near = [...this.def].filter(q => q.role !== 'blitz').sort((a, b) => Math.hypot(a.x - lx, a.y - ly) - Math.hypot(b.x - lx, b.y - ly));
       for (const q of near.slice(0, 2)) if (Math.hypot(q.x - lx, q.y - ly) < 24 || q === md) { q.track = { x: lx, y: ly }; q.trackAt = this.pt + D.react * (q.role === 'deep' ? .6 : 1); }
@@ -13786,12 +13790,12 @@ body.ingame.pk #toasts{z-index:9}
     catchCheck() {
       const b = this.ball, r = this.rec[b.to], pt = { x: b.x1, y: b.y1 };
       const dR = dist(r, pt); let dd = 1e9, dfd = null; for (const d of this.def) { const q = dist(d, pt); if (q < dd) { dd = q; dfd = d; } }
-      const cont = dd < 2.8 && dd < dR + .6;
+      const D = this.D, far = Math.hypot(b.x1 - b.x0, b.y1 - b.y0), cont = dd < D.cr && dd < dR + 1.6;
       if (dR < 3.3) {
-        const p = cont ? .42 : .96, q = Math.random();
+        /* o = how open he was when the ball was thrown: 1 is a green ring, 0 is blanketed */ const o = clamp((b.sep - 2.5) / 6.5, 0, 1), p = cont ? D.cp + D.cb * o : D.op * (.72 + .28 * o) - .1 * clamp((far - 70) / 70, 0, 1), q = Math.random();
         if (q < p) return this.caught(r);
-        if (cont && q < p + .16 + this.away.s * .06) return this.picked(dfd);
-        return this.incomplete(cont ? 'Knocked away!' : 'Dropped it!');
+        if (cont && q < p + (.18 + this.away.s * .06) * (1 - .7 * o)) return this.picked(dfd);
+        return this.incomplete(cont || o < .4 ? 'Knocked away!' : 'Dropped it!');
       }
       if (dd < 2.6 && Math.random() < .34 + this.away.s * .1) return this.picked(dfd);
       this.incomplete(dR < 7 ? 'Just out of reach!' : 'Incomplete');
@@ -14384,4 +14388,424 @@ body.ingame.pk #toasts{z-index:9}
 })();
 
 </script><!--FLAG-END-->
+<!--SOUND-START--><script>
+/* ===== sound.js ===== */
+'use strict';
+/* ===== BIG VOICE UPDATE (v5.2): an announcer, a stadium crowd and recorded sound effects.
+   It listens to what each game already announces and plays a matching clip, so rules, controls and saves are unchanged.
+   The original Storm Drop Royale is skipped on purpose and keeps exactly the sounds it always had.
+   Clips load from jordy-sounds.json next to this page. If that file can't load, every game keeps its built-in sounds. ===== */
+(() => {
+  if (!window.J || !J.start || J.snd) return;
+  const FILE = 'jordy-sounds.json?v=3', PI = Math.PI;
+  const S = J.snd = { ready: false, pack: null, meta: {}, log: null };
+  const bufs = new Map(), wait = new Map();
+  const oops = (w, e) => { try { window.__errors.push('sound ' + w + ': ' + (e && e.stack || e)); } catch (_) { } };
+  const clamp = J.clamp, rnd = (a, b) => a + Math.random() * (b - a);
+  const on = () => !!(J.S && J.S.sound && J.au.ctx && S.ready && !(J.scene && J.scene.gid === 'royale'));
+  const talk = () => on() && J.S.voice !== false;
+  const isJordy = () => /^jordy$/i.test(String(J.S && J.S.name || '').trim());
+  const _defs = J.defaults; J.defaults = () => { const d = _defs(); d.voice = true; return d; };
+  if (J.S && J.S.voice == null) J.S.voice = true;
+
+  /* the start screen says so once the announcer is loaded */
+  const hint = document.createElement('small'), sp = document.getElementById('splash');
+  hint.textContent = '🔊 Announcer ready. Turn your sound up!'; hint.style.cssText = 'font:800 15px/1.3 Nunito,system-ui,sans-serif;color:#cfd6ff;opacity:0;transition:opacity .4s'; if (sp) sp.appendChild(hint);
+
+  /* ---------- loading and decoding ---------- */
+  let loading = null;
+  S.load = () => loading || (loading = fetch(FILE).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(d => {
+    S.pack = d.clips; S.meta = d.meta || {}; S.ready = true; if (J.S && J.S.sound && J.S.voice !== false) hint.style.opacity = 1; warm(J.scene ? J.scene.gid : 'menu'); return true;
+  }).catch(() => { loading = null; return false; }));
+  function decode(k) {
+    if (bufs.has(k)) return Promise.resolve(bufs.get(k));
+    if (wait.has(k)) return wait.get(k);
+    const b64 = S.pack && S.pack[k], c = J.au.ctx; if (!b64 || !c) return Promise.resolve(null);
+    const p = new Promise(res => {
+      const fail = () => { wait.delete(k); res(null); };
+      try {
+        const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        const q = c.decodeAudioData(u.buffer, b => { bufs.set(k, b); wait.delete(k); res(b); }, fail);
+        if (q && q.catch) q.catch(fail);
+      } catch (e) { fail(); }
+    });
+    wait.set(k, p); return p;
+  }
+  /* each game only keeps its own clips in memory */
+  const NEED = { menu: /^(hi|xmas|lvl|trophy|legend)/, baseball: /^(bb_|u_|cr_)/, flag: /^(fb_|qb_|cr_)/, kart: /^(kt_|cr_big|cr_mid|cr_amb)/, rts: /^r[tsmahj]_/, royale2: /^r2_/, park: /^(pk_|cr_amb|cr_whee|f_lift)/, blocks: /^bk_/ };
+  let warmId = 0;
+  function warm(id) {
+    if (!S.ready || !J.au.ctx || id === 'royale') return;
+    const my = ++warmId, re = NEED[id] || NEED.menu, all = Object.keys(S.pack);
+    for (const k of [...bufs.keys()]) if (!k.startsWith('f_') && !re.test(k) && k !== 'lvl' && k !== 'trophy') bufs.delete(k);
+    const list = all.filter(k => k.startsWith('f_') || re.test(k) || k === 'lvl' || k === 'trophy').filter(k => !bufs.has(k));
+    (async () => { for (const k of list) { if (my !== warmId) return; await decode(k); await new Promise(r => setTimeout(r, 3)); } })();
+  }
+
+  /* ---------- mixer ---------- */
+  const bus = {}; let lim = null;
+  const LEVEL = S.level = { fx: .85, voice: .47, crowd: .48 };
+  /* everything new runs through one limiter, so a cheer, a call and a boom at the same moment can't crackle */
+  function limiter(c) {
+    if (lim && lim.context === c) return lim; lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 3; lim.ratio.value = 16; lim.attack.value = .003; lim.release.value = .2;
+    const post = c.createGain(); post.gain.value = .82; /* cancels the limiter's own boost */ lim.connect(post); post.connect(J.au.out); return lim;
+  }
+  function out(n) {
+    const c = J.au.ctx; if (bus[n] && bus[n].context === c) return bus[n];
+    const g = c.createGain(); g.gain.value = LEVEL[n] || 1; g.connect(limiter(c)); return bus[n] = g;
+  }
+  function play(k, v = 1, r = 1, n = 'fx', at = 0) {
+    const b = bufs.get(k), c = J.au.ctx; if (!b) { decode(k); return null; }
+    const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = r; g.gain.value = v; s.connect(g); g.connect(out(n)); s.start(c.currentTime + at);
+    if (S.log) S.log.push({ k, n, t: c.currentTime }); return { s, g, d: b.duration / r };
+  }
+  const fade = (h, t = .12) => { if (!h) return; const c = J.au.ctx; try { h.g.gain.cancelScheduledValues(c.currentTime); h.g.gain.setTargetAtTime(0, c.currentTime, t / 3); h.s.stop(c.currentTime + t); } catch (e) { } };
+
+  /* ---------- the announcer: one line at a time, big moments cut in, small talk waits or is skipped ---------- */
+  const V = { cur: null, q: [], last: {}, prev: {}, n: 0 };
+  const pick = a => { if (!Array.isArray(a)) return a; if (a.length === 1) return a[0]; const id = a[0]; let k; do k = a[Math.floor(Math.random() * a.length)]; while (k === V.prev[id]); V.prev[id] = k; return k; };
+  function duck(d) {
+    const c = J.au.ctx; try { if (J.mus.gain) J.mus.gain.gain.setTargetAtTime(d ? .02 : .05, c.currentTime, .1); } catch (e) { }
+  }
+  /* o.p = importance 0-3, o.gap = seconds before the same call can repeat, o.q = wait your turn, o.at = delay */
+  function voice(keys, o = {}) {
+    if (!talk() || !keys) return false;
+    if (o.at) { const sc = J.scene, n = V.n; setTimeout(() => { if (J.scene === sc && V.n === n) voice(keys, { ...o, at: 0 }); }, o.at * 1000); return true; }
+    const c = J.au.ctx, now = c.currentTime, p = o.p == null ? 1 : o.p, id = o.id || (Array.isArray(keys) ? keys[0] : keys);
+    if (o.gap && V.last[id] != null && now - V.last[id] < o.gap) return false;
+    if (V.cur && now < V.cur.end) {
+      if (p > V.cur.p) { fade(V.cur.h, .1); V.cur = null; V.q = []; }
+      else if (o.q) { V.q.push({ keys, o: { ...o, q: 0 }, t: now }); if (V.q.length > 2) V.q.shift(); V.last[id] = now; return true; }
+      else return false;
+    }
+    V.last[id] = now; begin(pick(keys), p, o.v || 1); return true;
+  }
+  function begin(k, p, v) {
+    const c = J.au.ctx, sc = J.scene, me = V.cur = { k, p, end: c.currentTime + (p >= 2 ? 2.5 : 1), h: null };
+    const go = b => {
+      if (V.cur !== me) return; if (!b || !talk() || J.scene !== sc || c.currentTime > me.end) { V.cur = null; return; }
+      const h = play(k, v, 1, 'voice'); if (!h) { V.cur = null; return; }
+      me.h = h; me.end = c.currentTime + h.d + .06; duck(true);
+      h.s.onended = () => { if (V.cur === me) { V.cur = null; duck(false); next(); } };
+    };
+    if (bufs.has(k)) go(bufs.get(k)); else decode(k).then(go);
+  }
+  function next() { while (V.q.length) { const x = V.q.shift(); if (J.au.ctx.currentTime - x.t < 4) { voice(x.keys, x.o); return; } } }
+  function hush() { V.n++; V.q = []; if (V.cur) { fade(V.cur.h, .15); V.cur = null; try { duck(false); } catch (e) { } } }
+  S.voice = voice; S.play = play; S.hush = hush; S.V = V; S.bufs = bufs; S.decode = decode; S.warm = warm;
+
+  /* ---------- the crowd ---------- */
+  const C = { h: null, lvl: 0, boost: 0, last: {} };
+  function crowdTick() {
+    if (!J.au.ctx) return; const c = J.au.ctx, s = J.scene, want = on() && J.S.voice !== false && s && !J.paused && s.__crowd > 0 && !s.over;
+    if (want && !C.h && bufs.has('cr_amb')) {
+      const src = c.createBufferSource(), g = c.createGain(); src.buffer = bufs.get('cr_amb'); src.loop = true; src.loopStart = .1; src.loopEnd = .1 + (S.meta.amb || 6); g.gain.value = 0; src.connect(g); g.connect(out('crowd')); src.start(0, rnd(.1, 5)); C.h = { s: src, g };
+    }
+    C.boost *= .86;
+    if (C.h) { const v = want ? s.__crowd * (1 + C.boost) * (V.cur ? .55 : 1) : 0; C.h.g.gain.setTargetAtTime(v, c.currentTime, .25); if (!want && !s) { const h = C.h; C.h = null; fade(h, .6); } }
+  }
+  setInterval(() => { try { crowdTick(); } catch (e) { oops('crowd', e); } }, 180);
+  function crowd(k, v = 1, gap = 1.2, at = 0) {
+    if (!on() || J.S.voice === false) return false; const t = J.au.ctx.currentTime; if (C.last[k] != null && t - C.last[k] < gap) return false; C.last[k] = t;
+    const h = play(k, v, /jor|_go|_def/.test(k) ? 1 : rnd(.96, 1.05), 'crowd', at); if (h && /big|mid|ooh/.test(k)) C.boost = 1.6; return !!h;
+  }
+  const chant = (v = .8, at = 0, short = false) => crowd(isJordy() ? (short ? 'cr_jor3' : 'cr_jordy') : 'cr_go', v, 14, at);
+  S.crowd = crowd; S.C = C;
+
+  /* ---------- recorded effects in place of the built-in beeps (not in the original Storm Drop Royale) ---------- */
+  const FX = {
+    coin: ['f_coin', 0.48, 0.05], chest: ['f_chest', 0.38, 0.02], levelup: ['f_level', 0.56, 0], win: ['f_win', 0.55, 0], lose: ['f_lose', 0.44, 0], ready: ['f_ready', 0.33, 0.02], itemget: ['f_get', 0.41, 0.02], pickup: ['f_pick', 0.66, 0.12],
+    throw: ['f_throw', 0.39, 0.1], boost: ['f_boost', 0.35, 0.06], bump: ['f_bump', 0.86, 0.1], land: ['f_land', 0.29, 0.12], spin: ['f_spin', 0.45, 0.04], heal: ['f_heal', 0.53, 0.03], shieldhit: ['f_shield', 0.25, 0.05],
+    boom: ['f_boom1', 0.54, 0.14], cannon: ['f_cannon', 0.6, 0.12], rocket: ['f_rocket', 0.47, 0.08], storm: ['f_storm', 0.37, 0.05], alarm: ['f_alarm', 0.28, 0], place: ['f_place', 0.29, 0.06], build: ['f_build', 0.42, 0.1], chop: ['f_chop', 0.43, 0.14], break: ['f_break', 0.23, 0.1]
+  };
+  const firework = () => Math.random() < .5 ? fx('f_fw1', .9, rnd(.92, 1.08)) : fx('f_fw2', .55, rnd(.92, 1.08));
+  const SPECIAL = {
+    baseball: { boom: firework },
+    flag: { boom: firework, go: () => talk(), hit: () => { fx('f_flag', 0.65); fx('f_whistle1', 0.35, 1, .22); return true; }, coin: () => fx('f_mitt', 0.46, .9), lose: () => crowd('cr_groan', .9, 2) || true, levelup: () => { fx('f_whistle2', 0.19); return true; }, throw: () => fx('f_spiral', 0.49, rnd(.95, 1.05)), boost: () => fx('f_juke', 0.46, rnd(.95, 1.08)), bump: () => { fx('f_land', 0.37); return crowd('cr_ooh', .6, 3) || true; }, chest: () => { fx('f_jingle', 0.48); return fx('f_pop', 0.6, 1.1); }, land: () => fx('f_land', 0.29, 1.2) },
+    rts: { coin: ['f_coin', 0.31, .05] }, park: { coin: ['f_cash', 0.35, .03], place: ['f_build', 0.53, .08], chop: ['f_drill', 0.38, .1], boom: ['f_boom2', 0.33, .08], chest: ['f_level', 0.5, 0] }
+  };
+  const lastFx = {};
+  /* shortest time between repeats: scraping along a wall fires 'bump' twenty times a second */
+  const GAP = { bump: 280, land: 130, boom: 70, spin: 160, rocket: 90, break: 90, chop: 90, build: 90, place: 60, shieldhit: 90, storm: 900, alarm: 600 };
+  function fx(k, v = 1, r = 1, at = 0) { return on() && !!play(k, v, r, 'fx', at); }
+  const _play = J.au.play;
+  J.au.play = function (n, vol = 1) {
+    const s = J.scene, id = s ? s.gid : 'menu';
+    if (id === 'royale') return _play.call(this, n, vol);
+    try {
+      if (s && s.__heard) s.__heard(n, vol);
+      if (!s && n === 'win') voice('legend', { p: 2, at: .25 }); /* a rare prize box */
+      if (on()) {
+        const sp = SPECIAL[id] && n in SPECIAL[id] ? SPECIAL[id][n] : undefined, m = sp === undefined ? FX[n] : sp;
+        const now = performance.now(), soon = lastFx[n] && now - lastFx[n] < (GAP[n] || 45);
+        if (typeof m === 'function') { if (soon) return; if (m(vol)) { lastFx[n] = now; return; } }
+        else if (m && bufs.has(m[0])) { if (soon) return; lastFx[n] = now; play(m[0], m[1] * Math.max(.12, vol), 1 + rnd(-m[2], m[2]), 'fx'); return; }
+      }
+    } catch (e) { oops('play', e); }
+    return _play.call(this, n, vol);
+  };
+  /* Slugger Stadium has its own little sound list; it asks here first */
+  S.bb = n => {
+    if (!on()) return false; const s = J.scene, late = s && s.state === 'play';
+    switch (n) {
+      case 'crack': return late ? true : fx('f_bat1', 1.11, rnd(.94, 1.06));
+      case 'tip': return Math.random() < .5 ? fx('f_bat3', 1.11, rnd(.95, 1.1)) : fx('f_bat2', 0.57, rnd(.95, 1.1));
+      case 'mitt': return fx('f_mitt', 0.48, rnd(.92, 1.08));
+      case 'whoosh': return s && s.swing && s.swing.t === 0 ? fx('f_swing', 0.44, rnd(.92, 1.08)) : fx('f_throw', 0.28, rnd(.92, 1.08));
+      case 'perfect': return fx('f_perfect', 0.28);
+      case 'cheer': if (J.S.voice === false) return false; if (late && s.mode === 'derby' && s.play && s.play.kind !== 'hr') return crowd('cr_groan', .7, 1.5) || true;
+        return crowd(late && s.play && s.play.kind === 'hr' ? 'cr_big' : 'cr_mid', .9, .6);
+      case 'groan': return J.S.voice === false ? false : crowd('cr_groan', .8, 1.5);
+      case 'strike': case 'out': return talk();
+      case 'fanfare': return fx('f_organ', 0.43);
+    }
+    return false;
+  };
+
+  /* ---------- listening to each game ---------- */
+  const after = (o, m, fn) => { const f = o[m]; if (typeof f !== 'function') return; o[m] = function (...a) { const r = f.apply(this, a); try { fn.call(this, a, r); } catch (e) { oops(m, e); } return r; }; };
+  const before = (o, m, fn) => { const f = o[m]; if (typeof f !== 'function') return; o[m] = function (...a) { try { fn.call(this, a); } catch (e) { oops(m, e); } return f.apply(this, a); }; };
+  const HOOK = {};
+
+  HOOK.baseball = s => {
+    s.__crowd = .5; let first = true, jseen = 0, extra = false;
+    after(s, 'intro', function () {
+      if (this.bossBB) { voice('bb_boss' + Math.max(0, ['Lefty', 'The Knuckle', 'Captain', 'Big Bertha'].findIndex(x => this.bossBB.n.startsWith(x))), { p: 2 }); return; }
+      if (this.mode === 'derby') { voice('bb_derby', { p: 2 }); return; }
+      if (first) { first = false; voice(['bb_welcome1', 'bb_welcome2'], { p: 2 }); voice('u_play', { q: 1 }); crowd('cr_mid', .6, 1, .4); return; }
+      if (this.inning > this.innings && !extra) { extra = true; voice('bb_extra', { p: 2 }); return; }
+      if (this.inning <= 9) voice((this.half ? 'bb_bot' : 'bb_top') + this.inning, { p: 1, q: 1 });
+    });
+    after(s, 'newPA', function () {
+      const b = this.batter; if (!b) return;
+      if (this.mode === 'derby') { if (!jseen++) chant(.55, 1.2); return; }
+      if (b.me && this.userBats) { jseen++; if (isJordy()) voice(jseen === 1 ? 'bb_j1' : ['bb_j1', 'bb_j2', 'bb_j3'], { p: 1, q: 1, id: 'bbj' }); chant(jseen % 2 ? .75 : .5, 1.6); }
+      else if (S.pack && (this.userBats || Math.random() < .5)) { const k = ['bb_n_' + b.last, 'bb_n_' + String(b.n).split(' ').pop()].find(x => S.pack[x]); if (k) voice(k, { p: 0, q: 1, v: .85 }); }
+    });
+    after(s, 'contact', function () {
+      const h = this.hitView && this.hitView.sim; if (!h || h.foul) return; const d = Math.hypot(h.land.x, h.land.y);
+      if ((h.hr || d > 285) && h.la > 17) { if (this.userBats || h.hr) voice(['bb_deep1', 'bb_deep2', 'bb_deep3'], { p: 2, at: .12 }); crowd('cr_ooh', .7, 1.5, .15); }
+    });
+    after(s, 'say', function (a) {
+      const t = String(a[0]), u = this.userBats, me = u && this.batter && this.batter.me && isJordy(), pl = this.play; let m;
+      if (/^STRIKE THREE/.test(t)) {
+        voice('u_k', { p: 2 }); const look = /look/.test(t); voice(u ? (look ? 'bb_kl' : ['bb_ks1', 'bb_ks2']) : (look ? 'bb_kgl' : ['bb_kg1', 'bb_kg2', 'bb_kg3']), { p: 1, q: 1 }); if (u) crowd('cr_groan', .7, 2, .2); return;
+      }
+      if (t === 'STRIKE!') { voice('u_s' + clamp(this.strikes, 1, 2), { p: 1 }); }
+      else if (/^Swing and a miss/.test(t)) { if (u && Math.random() < .6) voice(['bb_miss1', 'bb_miss2', 'bb_miss3'], { p: 1 }); else if (this.mode !== 'derby') voice('u_s' + clamp(this.strikes, 1, 2), { p: 1 }); else voice(['bb_miss1', 'bb_miss2', 'bb_miss3'], { p: 1 }); }
+      else if ((m = /^Ball (\d)/.exec(t))) voice('u_b' + m[1], { p: 1 });
+      else if (/^Ball four/.test(t)) voice('u_bb', { p: 2 });
+      else if (/^FOUL/.test(t)) voice('u_foul', { p: 1 });
+      else if (/GRAND SLAM/.test(t)) { voice(u ? 'bb_slam' : 'bb_hro', { p: 3 }); if (u) { crowd('cr_big', 1, .5); chant(.9, 3.4, true); } }
+      else if (/INSIDE-THE-PARK/.test(t)) voice(u ? 'bb_itp' : 'bb_hro', { p: 3 });
+      else if (/HOME RUN/.test(t)) { const n = this.derby ? this.derby.streak : 0; voice(!u ? 'bb_hro' : me || (this.mode === 'derby' && isJordy() && Math.random() < .5) ? ['bb_hrj1', 'bb_hrj2', 'bb_hrj3'] : ['bb_hr1', 'bb_hr2', 'bb_hr3', 'bb_hr4'], { p: 3 }); if (this.mode === 'derby' && n >= 1) voice(n > 2 ? ['bb_fire1', 'bb_fire2'] : n === 2 ? 'bb_three' : 'bb_two', { p: 1, q: 1 }); if (me) chant(.9, 2.8, true); }
+      else if (/^(SINGLE|DOUBLE|TRIPLE)!/.test(t)) { const w = t[0]; voice(!u ? (w === 'S' ? 'bb_oh' : 'bb_ox') : w === 'S' ? ['bb_1b1', 'bb_1b2', 'bb_1b3'] : w === 'D' ? ['bb_2b1', 'bb_2b2'] : 'bb_3b', { p: 2 }); }
+      else if (/^DOUBLE PLAY/.test(t)) voice(u ? 'bb_dp' : 'bb_dpg', { p: 2 });
+      else if (/No homer$/.test(t) && /^(SINGLE|DOUBLE|TRIPLE)/.test(t)) voice(['bb_dn1', 'bb_dn2', 'bb_dn3'], { p: 1 });
+      else if (/^(Pop out|Line out|Fly out|Caught|Grounder|Out at first|Fielder)/.test(t)) {
+        if (!u) voice(['bb_def1', 'bb_def2'], { p: 1 });
+        else { const far = pl && Math.hypot(pl.fb.x, pl.fb.y) > 285; voice(/^Pop/.test(t) ? 'bb_pop' : /^Line/.test(t) ? 'bb_line' : /^(Fly|Caught)/.test(t) ? (far ? 'bb_wall' : 'bb_fly') : /^Fielder/.test(t) ? 'bb_fc' : 'bb_gout', { p: 1 }); if (far) crowd('cr_groan', .6, 2); }
+      }
+      else if (/^A run scores/.test(t)) { if (u) voice('bb_run1', { p: 1, q: 1 }); }
+      else if ((m = /^(\d) runs score/.exec(t))) { if (u) voice('bb_run' + clamp(+m[1], 2, 3), { p: 1, q: 1 }); }
+      if (!u && this.strikes === 2 && /STRIKE!|miss/.test(t)) crowd('cr_clap', .7, 15, .3);
+    });
+    after(s, 'stopMeter', function () { if (this.grade && this.grade.t === 'PERFECT!') voice('bb_perfect', { p: 0, gap: 14 }); });
+    before(s, 'finish', function () { this.__was = this.over; });
+    after(s, 'finish', function () {
+      if (this.__was || !this.over) return; const D = this.derby;
+      if (this.bossBB) { const w = D.hr >= this.bossBB.goal; voice(w ? 'bb_bosswin' : 'bb_dbad', { p: 3 }); if (w) crowd('cr_big', 1, .5); return; }
+      if (this.mode === 'derby') { voice(D.hr >= 5 ? 'bb_dgood' : 'bb_dbad', { p: 3 }); if (D.hr >= 5) crowd('cr_big', 1, .5); return; }
+      const w = this.score[1] > this.score[0], tie = this.score[0] === this.score[1];
+      voice(tie ? 'bb_tie' : !w ? 'bb_lose' : this.half === 1 && this.outs < 3 ? 'bb_walkoff' : isJordy() ? 'bb_winj' : 'bb_win1', { p: 3 }); if (w) { crowd('cr_big', 1, .5); chant(.8, 3, true); }
+    });
+  };
+
+  HOOK.flag = s => {
+    s.__crowd = s.mode === 'toss' ? 0 : .5;
+    const OPP = ['Thunderbirds', 'Ice Wolves', 'Lava Dogs', 'Rocket Raccoons', 'Polar Bears'];
+    after(s, 'enter', function () {
+      if (this.mode === 'toss') { voice('fb_toss', { p: 2 }); fx('f_sleigh', 0.46); return; }
+      if (this.away && this.away.boss) voice('fb_bowl', { p: 2 }); else { voice(isJordy() ? ['fb_hi1', 'fb_hi2'] : 'fb_hi2', { p: 2 }); const i = this.away ? OPP.indexOf(this.away.n) : -1; if (i >= 0) voice('fb_o' + i, { q: 1 }); }
+      crowd('cr_mid', .6, 1, .5);
+    });
+    after(s, 'choose', function () { if (this.ph === 'set') voice(['qb_set1', 'qb_set2', 'qb_set3'], { p: 2 }); if (this.down >= 3 && !this.pat) chant(.5, .2); });
+    after(s, 'snap', function () { voice(['qb_hike1', 'qb_hike2'], { p: 3 }); });
+    after(s, 'throwTo', function () { const b = this.ball; if (b && b.t === 0 && Math.hypot(b.x1 - b.x0, b.y1 - b.y0) > 78) voice(isJordy() ? ['fb_deep1', 'fb_deep2'] : 'fb_deep1', { p: 2 }); });
+    after(s, 'say', function (a) {
+      const t = String(a[0]); const M = { 'Caught!': 'fb_c1', 'Got it!': 'fb_c2', 'What a catch!': 'fb_c3', 'Complete!': 'fb_c4', 'Just out of reach!': 'fb_i1', 'Dropped it!': 'fb_i2', 'Knocked away!': 'fb_i3', 'Incomplete': 'fb_i4' };
+      if (M[t]) { voice(M[t], { p: 2 }); if (M[t][3] === 'c') crowd('cr_mid', .5, 1.5); }
+      else if (t === 'INTERCEPTED!') voice('fb_int', { p: 3 });
+      else if (t === 'Ankle breaker!') { voice(['fb_juke1', 'fb_juke2'], { p: 1 }); crowd('cr_ooh', .7, 2); }
+      else if (t === 'TOUCHDOWN!') { const g = this.gain; voice(g >= 90 ? 'fb_tdl' : isJordy() ? ['fb_td1', 'fb_td2', 'fb_td3'] : ['fb_td1', 'fb_td3'], { p: 3 }); crowd('cr_big', 1, .5); chant(.9, 2.2, true); }
+      else if (/^(\+|-)?\d+ yards$/.test(t)) { const y = parseInt(t, 10); if (y >= 12) { voice('fb_big', { p: 2 }); crowd('cr_mid', .7, 1.5); } else voice(y < 0 ? 'fb_loss' : 'fb_flag', { p: 1, gap: y < 0 ? 0 : 9 }); }
+      else if (/^FIRST DOWN/.test(t)) { voice('fb_first', { p: 2, q: 1 }); crowd('cr_mid', .6, 1.5); }
+      else if (/^SACKED/.test(t)) voice('fb_sack', { p: 2 });
+      else if (/^Too slow/.test(t)) voice('fb_clock', { p: 2 });
+      else if (/^TWO POINTS/.test(t)) { voice('fb_two', { p: 3 }); crowd('cr_big', .8, 1); }
+      else if (/^Extra point is good/.test(t)) { voice('fb_xp', { p: 2 }); crowd('cr_mid', .7, 1); }
+      else if (/^No good/.test(t)) voice('fb_nogood', { p: 2 });
+      else if (/^Going for two/.test(t)) voice('fb_go2', { p: 2 });
+      else if (/^Turnover on downs/.test(t)) voice('fb_downs', { p: 2 });
+      else if (/^Safety/.test(t)) voice('fb_safety', { p: 2 });
+      else if (/^OVERTIME/.test(t)) { voice('fb_ot', { p: 3 }); crowd('cr_big', .8, 1); }
+      else if (/Hot streak/.test(t)) voice('fb_t5', { p: 2 });
+    });
+    after(s, 'oppDrive', function () { voice('fb_def', { p: 1, q: 1 }); crowd('cr_def', .75, 12, .9); });
+    let shown = 0;
+    after(s, 'update', function () {
+      const O = this.opp; if (this.ph !== 'opp' || !O) { shown = 0; return; } if (O.shown === shown) return; shown = O.shown; const l = O.lines[O.shown - 1]; if (!l) return; const t = l[1];
+      if (/^SACK/.test(t)) { voice('fb_ds', { p: 2 }); crowd('cr_mid', .7, 1); } else if (/^INTERCEPTED/.test(t)) { voice('fb_di', { p: 3 }); crowd('cr_big', .9, 1); }
+      else if (/defense holds/.test(t)) { voice('fb_dh', { p: 2 }); crowd('cr_big', .7, 1); } else if (/^TOUCHDOWN/.test(t)) { voice('fb_otd', { p: 2 }); crowd('cr_groan', .8, 1); } else if (/STOPPED/.test(t)) crowd('cr_mid', .8, 1);
+    });
+    after(s, 'finish', function () {
+      const w = this.score[0] > this.score[1], tie = this.score[0] === this.score[1], j = isJordy();
+      voice(w ? (this.mode === 'season' && this.away.boss ? (j ? 'fb_champ' : 'fb_champg') : j ? 'fb_win' : 'fb_wing') : tie ? 'fb_tie' : 'fb_lose', { p: 3 }); if (w) { crowd('cr_big', 1, .5); chant(.9, 2.8, true); }
+    });
+    after(s, 'tossEnd', () => voice('fb_t6', { p: 3 }));
+    let hits = 0; after(s, 'updToss', function () { if (this.hits > hits) { hits = this.hits; const e = this.tg.find(t => t.k === 'elf' && t.hit && t.hit < .05); if (this.combo !== 3) voice(e ? 'fb_t4' : ['fb_t1', 'fb_t2', 'fb_t3'], { p: 1 }); } });
+  };
+
+  HOOK.kart = s => {
+    const TN = ['Sunny Speedway', 'Desert Dunes', 'Frosty Peaks', 'Green & Gold Stadium', 'Lava Castle', 'Candy Canyon', 'Ballpark Breeze', 'Starlight Skyway', 'Jungle Temple', 'Pirate Cove', 'Neon City'];
+    let pos = -1, chk = 0, hold = 0;
+    after(s, 'enter', function () {
+      hold = talk() && this.count > 3 ? 1.7 : 0; /* the lights wait while the announcer names the track */
+      const i = TN.indexOf(this.T && this.T.n); this.__crowd = i === 3 || i === 6 ? .45 : .15;
+      if (this.B) { const b = ['Big Bruno', 'Glacia', 'Robo Rex', 'King Krusher'].findIndex(x => this.B.n.startsWith(x)); voice('kt_b' + Math.max(0, b), { p: 2 }); } else if (i >= 0) voice('kt_t' + i, { p: 2 });
+    });
+    s.__heard = n => {
+      if (n === 'beep') { const c = Math.ceil(s.count - .6); if (c >= 1 && c <= 2) voice('kt_' + c, { p: 3 }); }
+      else if (n === 'go') { voice('kt_go', { p: 3 }); crowd('cr_mid', .7, 1); }
+      else if (n === 'itemget' && s.me && s.me.item) voice('kt_i_' + s.me.item, { p: 0, gap: 1 });
+    };
+    after(s, 'say', function (a) {
+      const t = String(a[0]);
+      if (/^FINAL LAP/.test(t)) voice('kt_final', { p: 3 }); else if (/^Lap 2/.test(t)) voice('kt_lap2', { p: 1 });
+      else if (/^ROCKET START/.test(t)) voice('kt_rocket', { p: 2, q: 1 }); else if (/^Too early/.test(t)) voice('kt_early', { p: 2, q: 1 });
+      else if (/^TRICK BOOST/.test(t)) voice('kt_trick', { p: 0, gap: 12 }); else if (/^Spun out/.test(t)) voice(['kt_sp1', 'kt_sp2', 'kt_sp3'], { p: 1, gap: 2 });
+      else if (/^ZAP BOLT/.test(t)) voice('kt_zapped', { p: 1 }); else if (/Space drone/.test(t)) voice('kt_fall', { p: 1 });
+      else if (/^YOU BEAT/.test(t)) { voice('kt_bw', { p: 3 }); crowd('cr_big', .9, 1); } else if (/won the race!$/.test(t)) voice('kt_bl', { p: 3 });
+    });
+    after(s, 'update', function () {
+      if (this.count > 0 || this.mode === 'tt' || this.B || !this.me || this.me.done || this.raceT < 6) return; if (this.t - chk < .4) return; chk = this.t;
+      const p = this.ranked().indexOf(this.me); if (pos > 0 && p === 0) voice(isJordy() && !(J.S.kartDriver > 0) ? ['kt_lead1', 'kt_lead2', 'kt_leadj'] : ['kt_lead1', 'kt_lead2'], { p: 1, gap: 12 }); else if (pos === 0 && p > 0) voice('kt_lost', { p: 1, gap: 16 }); pos = p;
+    });
+    after(s, 'update', function (a) {
+      if (hold <= 0) return; hold -= a[0]; if (hold > 0 && talk()) { this.count += a[0]; return; } hold = 0; J.au.play('beep'); voice('kt_3', { p: 3 });
+    });
+    after(s, 'playerDone', function () {
+      const p = this.me.place; if (this.B) return; if (this.mode === 'tt') voice('kt_tt', { p: 3 }); else voice(p === 1 ? (isJordy() && !(J.S.kartDriver > 0) ? ['kt_p1', 'kt_p1j'] : 'kt_p1') : 'kt_p' + clamp(p, 2, 8), { p: 3 }); if (p <= 3) crowd(p === 1 ? 'cr_big' : 'cr_mid', .9, .5);
+    });
+  };
+
+  HOOK.rts = s => {
+    const B = { Refinery: 'rt_ref', Barracks: 'rt_bar', 'War Factory': 'rt_fac', 'Gun Turret': 'rt_tur', Helipad: 'rt_pad' };
+    after(s, 'enter', () => voice(isJordy() ? 'rt_hi' : 'rt_hig', { p: 2 }));
+    s.__heard = n => {
+      if (n !== 'select' && n !== 'move' && n !== 'attack') return; const u = (s.sel || []).find(x => x.kind === 'u' && x.team === 0); if (!u) return;
+      if (u.type === 'hero') voice(['rj_1', 'rj_2', 'rj_3'], { p: 0, gap: 3, id: 'ack' });
+      else if (u.type === 'harv') voice(['rh_1', 'rh_2'], { p: 0, gap: 6, id: 'ack' });
+      else voice((n === 'select' ? ['rs_1', 'rs_2', 'rs_3', 'rs_4'] : n === 'move' ? ['rm_1', 'rm_2', 'rm_3', 'rm_4'] : ['ra_1', 'ra_2', 'ra_3', 'ra_4']), { p: 0, gap: 3, id: 'ack' });
+    };
+    after(s, 'say', function (a) {
+      const t = String(a[0]); let m;
+      if (/Captain Jordy is ready/.test(t)) voice('rj_1', { p: 2 }); else if ((m = /^(.+) ready!$/.exec(t))) voice(B[m[1]] || 'rt_unit', { p: 1, gap: 2, id: B[m[1]] || 'rt_unit' });
+      else if (/Thunder Strike is READY/.test(t)) voice('rt_sr', { p: 2, q: 1 }); else if (/THUNDER STRIKE incoming/.test(t)) { voice('rt_sl', { p: 2 }); fx('f_thunder', 0.46, 1, .5); }
+      else if (/^Our base is under/.test(t)) voice('rt_base', { p: 3, gap: 14 }); else if (/^Our units are under/.test(t)) voice('rt_units', { p: 2, gap: 14 });
+      else if (/^Enemy attack incoming/.test(t)) voice('rt_inc', { p: 2, gap: 8 }); else if (/ROBO-TITAN IS COMING/.test(t)) voice('rt_titan', { p: 3 }); else if (/ROBO-TITAN IS DOWN/.test(t)) voice('rt_tdown', { p: 3 });
+      else if (/^Not enough credits/.test(t)) voice('rt_cash', { p: 1, gap: 5 }); else if (/build there/.test(t)) voice('rt_noplace', { p: 1, gap: 5 }); else if (/^Mission complete/.test(t)) voice('rt_mission', { p: 2, q: 1 });
+      else if (/^Enemy .+ destroyed/.test(t)) voice('rt_ebld', { p: 1, gap: 6, q: 1 }); else if (/ destroyed!$/.test(t)) voice('rt_blost', { p: 2, gap: 6 }); else if (/ earned ★/.test(t)) voice('rt_rank', { p: 0, gap: 20 });
+    });
+    before(s, 'end', function () { this.__was = this.over; });
+    after(s, 'end', function (a) { if (!this.__was) voice(a[0] ? 'rt_win' : 'rt_lose', { p: 3 }); });
+  };
+
+  HOOK.royale2 = s => {
+    let left = 99, chk = 0, kt = -9;
+    after(s, 'enter', function () { if (!this.dead) voice('r2_hi', { p: 2, at: .6 }); });
+    after(s, 'say', function (a) { const t = String(a[0]); if (/^The storm is coming/.test(t)) voice('r2_s0', { p: 2 }); else if (/supply drop/i.test(t)) voice('r2_drop', { p: 1 }); else if (/was eliminated\. Keep going/.test(t)) voice('r2_buddy', { p: 2 }); });
+    after(s, 'toastB', function (a) {
+      const t = String(a[0]);
+      if (/STORM IS MOVING/.test(t)) voice('r2_s1', { p: 2 }); else if (/STORM RIFT/.test(t)) voice('r2_rift', { p: 2, q: 1 }); else if (/STORM CHAMPION/.test(t)) voice(isJordy() ? 'r2_winj' : 'r2_win', { p: 3 });
+      else if (/^ELIMINATED/.test(t)) { const d = this.t - kt < 5; kt = this.t; voice(this.me.kills === 5 ? 'r2_e5' : d ? 'r2_dbl' : ['r2_e1', 'r2_e2', 'r2_e3'], { p: 2, id: 'r2e' }); }
+      else if (/^MYTHIC/.test(t)) voice('r2_mythic', { p: 2 }); else if (/ATA PARTY/.test(t)) voice('r2_pin', { p: 1 }); else if (/^QUEST DONE/.test(t)) voice('r2_quest', { p: 1, q: 1 }); else if (/^BOSS DEFEATED/.test(t)) voice('r2_bdown', { p: 3 });
+      else if (this.bosses && this.bosses.some(b => t.toUpperCase().includes(String(b.name).toUpperCase()))) voice('r2_boss', { p: 2, gap: 20 });
+    });
+    after(s, 'update', function () {
+      if (this.t - chk < .5 || !this.F || this.dead) return; chk = this.t; if (!this.me.alive || this.ended) { if (this.ended && !this.won && left !== -1) { left = -1; voice('r2_lose', { p: 3 }); } return; }
+      const n = this.alive; if (n === left) return; for (const [k, v] of [[10, 'r2_10'], [5, 'r2_5'], [3, 'r2_3'], [2, 'r2_2']]) if (left > k && n <= k && n > k - 2) { voice(v, { p: 2, q: 1 }); break; } left = n;
+    });
+  };
+
+  HOOK.park = s => {
+    s.__crowd = .2; let known = null, chk = 0; const co = new Map(); let lift = null;
+    after(s, 'enter', function () {
+      if (!this.park) return; voice(['pk_hi1', 'pk_hi2'], { p: 2, at: .4 }); fx('f_chime', 0.34);
+      after(this.park, 'addNews', function (a) {
+        const t = String(a[1]);
+        const k = /has broken down/.test(t) ? 'pk_broke' : /is fixed/.test(t) ? 'pk_fixed' : /^New invention/.test(t) ? 'pk_inv' : /complaining about litter/.test(t) ? 'pk_litter' : /^Goal complete/.test(t) ? 'pk_goal' : /^Happy new y/i.test(t) ? 'pk_year' : /advertising campaign/.test(t) ? 'pk_ads' : null;
+        if (k) { if (voice(k, { p: k === 'pk_goal' ? 3 : 1, gap: k === 'pk_broke' || k === 'pk_litter' ? 60 : 20, q: 1 }) && k !== 'pk_goal') fx('f_chime', 0.27); }
+      });
+    });
+    after(s, 'update', function (a) {
+      if (!this.park || !this.view || !on()) return; chk += a[0]; const P = this.park, W = P.world, cam = this.view.camera && this.view.camera.position, guests = P.guests.length;
+      this.__crowd = clamp(.05 + guests / 900, .05, .35);
+      if (chk < .15) return; chk = 0;
+      const now = new Set(); let best = null, bd = 1e9;
+      for (const o of W.objs.values()) {
+        if (o.t !== 'ride' && o.t !== 'coaster') continue; if (o.status === 'open') { now.add(o.id); if (known && !known.has(o.id)) { if (voice(o.t === 'coaster' ? 'pk_coast' : 'pk_open', { p: 2, gap: 15, id: 'pkopen' })) fx('f_chime', 0.31); known.add(o.id); } }
+        if (o.t !== 'coaster' || !cam || !o.st || o.st.phase !== 'run' || !o.st.train) continue;
+        const rec = this.view.objG.get(o.id), car = rec && rec.train && rec.train.cars && rec.train.cars[0]; if (!car) continue; const e = car.matrixWorld.elements, d = Math.hypot(e[12] - cam.x, e[13] - cam.y, e[14] - cam.z), v = Math.abs(o.st.train.v), q = co.get(o.id) || { up: false, t: -9 }, vol = clamp(1 - d / 75, 0, 1);
+        /* clank-clank up the hill, then the riders yell on the way down; a log flume ends in a splash */
+        if (v < 1.6) { q.up = true; q.min = Math.min(q.min == null ? 9 : q.min, v); if (d < bd) { bd = d; best = vol; } }
+        else if (q.up && v > Math.max(2.05, q.min + .85)) { q.up = false; q.min = 9; if (o.riders && o.riders.length && vol > .06 && this.t - q.t > 5) { q.t = this.t; crowd('cr_whee', 1.1 * vol, 1.2); } }
+        q.top = Math.max(q.top || 0, v); if (o.kind === 'flume' && q.top > 2.2 && v < q.top - .3) { q.top = 0; if (vol > .06) fx('f_splash', .8 * vol, rnd(.92, 1.08)); }
+        co.set(o.id, q);
+      }
+      if (!known) known = now; for (const id of [...known]) if (!now.has(id) && !W.objs.get(id)) known.delete(id);
+      const c = J.au.ctx, want = best && !J.paused ? best * .33 : 0;
+      if (want > .01 && !lift && bufs.has('f_lift')) { const src = c.createBufferSource(), g = c.createGain(); src.buffer = bufs.get('f_lift'); src.loop = true; src.loopStart = .1; src.loopEnd = .1 + (S.meta.lift || 1); g.gain.value = 0; src.connect(g); g.connect(out('fx')); src.start(0, .1); lift = { s: src, g }; if (S.log) S.log.push({ k: 'f_lift', n: 'fx', t: c.currentTime }); }
+      if (lift) lift.g.gain.setTargetAtTime(want, c.currentTime, .1);
+    });
+    before(s, 'exit', () => { fade(lift, .1); lift = null; });
+  };
+
+  HOOK.blocks = s => {
+    let night = null, chk = 0, call = 5, air = 9; const PET = { moo: 'f_moo', cluck: 'f_cluck', fluff: 'f_baa' };
+    /* real animals: Moobells moo, Cluckers cluck and Fluffles baa, when tapped and now and then when you walk by */
+    const _sfx = s.sfx; s.sfx = function (n, id) { if (n === 'moo' && PET[id] && fx(PET[id], .55, rnd(.93, 1.08))) return; return _sfx.apply(this, arguments); };
+    after(s, 'update', function (a) {
+      if (!this.ready || !this.pl || !on()) return; const p = this.pl;
+      if ((call -= a[0]) <= 0) { call = rnd(6, 14); const near = (this.mobs || []).map(m => [m, Math.hypot(m.x - p.x, m.z - p.z)]).filter(q => PET[q[0].t] && q[1] < 16); if (near.length) { const q = near[Math.floor(Math.random() * near.length)]; fx(PET[q[0].t], .42 * (1 - q[1] / 19), rnd(.9, 1.1)); } }
+      if ((air -= a[0]) <= 0) { air = rnd(9, 20); if (typeof this.dayLight === 'function') fx(this.dayLight() < .3 ? 'f_cricket' : 'f_bird', .13, rnd(.94, 1.06)); }
+    });
+    after(s, 'enter', function () { voice(this.sv && this.sv.day > 1 ? 'bk_hi2' : 'bk_hi1', { p: 1, at: .8 }); });
+    after(s, 'update', function (a) { chk += a[0]; if (chk < 1 || typeof this.dayLight !== 'function' || !this.sv) return; chk = 0; const n = this.dayLight() < .3; if (night !== null && n !== night) voice(n ? 'bk_night' : 'bk_day', { p: 1 }); night = n; });
+  };
+
+  const _start = J.start;
+  J.start = s => {
+    hush();
+    try { if (s && s.gid !== 'royale' && HOOK[s.gid] && !s.__snd) { s.__snd = 1; HOOK[s.gid](s); } if (s) { S.load(); warm(s.gid); } } catch (e) { oops('attach', e); }
+    return _start(s);
+  };
+  const _stop = J.stop; J.stop = () => { hush(); const r = _stop(); try { warm('menu'); } catch (e) { } return r; };
+
+  /* ---------- home screen: a hello, trophies, level-ups and prizes ---------- */
+  let greeted = false;
+  function greet() {
+    if (greeted || J.scene || !talk()) return; greeted = true; const d = new Date(), x = d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25), j = isJordy();
+    const k = x ? (j ? 'xmas1' : 'xmas2') : j ? ['hi1', 'hi2', 'hi3', 'hi4'] : ['hig1', 'hig2']; if (x) fx('f_jingle', 0.48); voice(k, { p: 2 });
+  }
+  const _init = J.au.init;
+  J.au.init = function () { const had = !!this.ctx, r = _init.apply(this, arguments); try { if (!had && this.ctx) S.load().then(ok => { if (!ok) return; warm(J.scene ? J.scene.gid : 'menu'); const t = Date.now(), w = () => { if (greeted || J.scene || Date.now() - t > 6000) return; if (['hi1', 'hig1', 'xmas1'].some(k => bufs.has(k))) greet(); else setTimeout(w, 120); }; setTimeout(w, 350); }); } catch (e) { oops('init', e); } return r; };
+  const _ach = J.achieve; J.achieve = id => { const had = J.S.ach[id], r = _ach(id); try { if (!had && J.S.ach[id]) voice('trophy', { p: 0, gap: 25 }); } catch (e) { } return r; };
+  const _xp = J.addXP; if (_xp) J.addXP = n => { const a = J.level().l, r = _xp(n); try { if (J.level().l > a) voice('lvl', { p: 0, gap: 10, q: 1 }); } catch (e) { } return r; };
+  if (J.menu && J.menu.results) { const _res = J.menu.results; J.menu.results = o => { try { if (o && o.game === 'kart' && /Champion!/.test(String(o.title))) { voice('kt_cup', { p: 3 }); } } catch (e) { } return _res(o); }; }
+  /* start decoding a game's clips as soon as its card is tapped, so they are ready when it opens */
+  document.addEventListener('click', e => { try { const b = e.target.closest && e.target.closest('[data-play]'); if (b && !J.scene) setTimeout(() => warm(b.dataset.play), 60); } catch (_) { } }, true);
+  setTimeout(() => S.load(), 700);
+})();
+</script><!--SOUND-END-->
 </body></html>
